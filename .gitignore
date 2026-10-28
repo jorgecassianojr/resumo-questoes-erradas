@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 # Resumos gerados pela skill: ficam só no PC
 Resumo * (Claude).html
+# Exports soltos na raiz: ficam só no PC (as cópias de teste estão em amostras/)
+/*.html
+/*.md
+!/CLAUDE.md
