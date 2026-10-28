@@ -67,7 +67,7 @@ Os subagentes concentram a maior parte do consumo. O esforço de cada subagente 
 
 ## Um export por execução
 
-- **Um export → um resumo.** Dois exports diferentes (ex.: o de erradas e o de dúvidas) = duas execuções completas, uma depois da outra, cada uma com seu diretório de trabalho, seu plano para aprovar e sua entrega. Termine a primeira antes de começar a segunda.
+- **Um export → um resumo.** Dois exports diferentes (ex.: o de erradas e o de dúvidas) = duas execuções completas, uma depois da outra, cada uma com seu diretório de trabalho, seu plano e sua entrega. Termine a primeira antes de começar a segunda.
 - **Mesmo caderno em .html e .md** é o mesmo export em dois formatos: use um só (o `.md` é o recomendado). Não estando claro qual o usuário quer, pergunte.
 - **Exceção: Markdown dividido em partes.** A extensão parte o `.md` acima de 80.000 caracteres (cerca de 24 questões) e grava, numa subpasta `{base}\`, os arquivos `{base} - parte N.md` (N com zero à esquerda quando há 10 partes ou mais: `parte 01`) e `{base} - índice.md`. No frontmatter de cada parte, `parte` e `partes`, o mesmo `caderno_id` e o mesmo `titulo` (o título base; só o `# título` do corpo diz "— parte i de n"). As partes do mesmo export são **um** export: passe todas juntas, numa chamada só, sem o índice e em qualquer ordem (vale a numeração do frontmatter):
   `python "{DIR_SKILL}\scripts\extrair_tec.py" "{DIR_TRABALHO}\questoes.json" "<… - parte 1.md>" "<… - parte 2.md>" …`
@@ -81,7 +81,7 @@ Chame `{DIR_SKILL}` o diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.
 
 Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, sem `model`, com `effort` igual ao esforço da conversa (seção "Modelo e esforço"), com o prompt da seção correspondente de `referencia/prompts-agentes.md` **copiado literalmente**, trocando só os campos entre chaves (tabela "Campos dos prompts", no fim). Os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
 
-Pausas obrigatórias: **início** (Etapa 0), **plano** (Etapa 2) e **entrega**. Fora delas, pergunte só diante de ambiguidade real (tipo do export, divergência que muda o conteúdo).
+**Sempre prossiga até o resumo final** (regra do usuário). Terminou uma etapa, comece a seguinte: nunca pare só para perguntar se pode seguir para os próximos agentes. Pergunte só o que for muito relevante e mudar a estrutura ou o conteúdo do resumo, no início (Etapa 0) ou no meio da execução, quando surgir: tipo do export indefinido, parte faltando, regra mudou ou divergência que muda o que se ensina. O plano (Etapa 2) é mostrado e a execução segue; a entrega (Etapa 7) a encerra.
 
 ### Etapa 0 — Preparar
 
@@ -143,7 +143,7 @@ Export incompleto: diga nas premissas o que falta (o resumo cobre só as questõ
 python -c "import json,os,sys;[print('ok' if os.path.isdir(p['caminho']) else 'NÃO EXISTE','|',p['apelido'],'|',p['caminho']) for p in json.load(open(sys.argv[1],encoding='utf-8'))]" "{DIR_SKILL}\pastas-fixas.json"
 ```
 
-**0.6 Premissas (pausa 1).** Declare e espere a resposta: o export e o tipo (o tipo vale para o arquivo inteiro); se ele está incompleto (o "export incompleto" do retrato); o número de questões (C/E × ME, sem comentário, com imagem omitida ou embutida, resposta do aluno real, inferida ou desconhecida); as pastas (fixas + "quer incluir outras ou deixar alguma de fora?"), lembrando que a web completa o que elas não cobrirem; a estimativa de agentes por etapa (seção "Escala"); o modelo · esforço de cada agente; o nome e a pasta do arquivo final (Etapa 7); o diretório de trabalho.
+**0.6 Premissas.** Declare o export e o tipo (o tipo vale para o arquivo inteiro); se ele está incompleto (o "export incompleto" do retrato); o número de questões (C/E × ME, sem comentário, com imagem omitida ou embutida, resposta do aluno real, inferida ou desconhecida); as pastas (fixas + "quer incluir outras ou deixar alguma de fora?"), lembrando que a web completa o que elas não cobrirem; a estimativa de agentes por etapa (seção "Escala"); o modelo · esforço de cada agente; o nome e a pasta do arquivo final (Etapa 7); o diretório de trabalho. Pergunte, de uma vez só, apenas o que muda o resumo (pastas da vez, o perfil de erro do aluno quando ajudar a dar a ênfase, modelo ou esforço quando a sugestão diferir, export incompleto). Sem pergunta, siga direto para a Etapa 1.
 
 ### Etapa 1 — Diagnóstico (paralelo)
 
@@ -286,7 +286,7 @@ for g, assuntos in sorted(grupos.items()):
 EOF
 ```
 
-**2.9 Plano (pausa 2).** Mostre ao usuário a tabela tema → assuntos (peso, itens, cobertura preliminar das pastas), os alertas de gabarito ("Regra mudou": o que mudou, e que o resumo ensina a regra atual), as lacunas (questão sem comentário, imagem que não abriu) e a estimativa de agentes (pesquisa e redação: um por grupo; revisores: um a cada dois grupos). **Espere a aprovação.** Pedido de mudança (juntar, separar, renomear, reordenar): ajuste os três arquivos, rode o 2.8 de novo e mostre outra vez.
+**2.9 Plano.** Mostre ao usuário a tabela tema → assuntos (peso, itens, cobertura preliminar das pastas), os alertas de gabarito ("Regra mudou": o que mudou, e que o resumo ensina a regra atual), as lacunas (questão sem comentário, imagem que não abriu) e a estimativa de agentes (pesquisa e redação: um por grupo; revisores: um a cada dois grupos) e **siga direto para a Etapa 3**, sem esperar aprovação. Pedido de mudança que chegar depois (juntar, separar, renomear, reordenar): ajuste os três arquivos, rode o 2.8 de novo e refaça só os agentes dos assuntos afetados.
 
 ### Etapa 3 — Pesquisa (paralelo)
 
@@ -348,7 +348,7 @@ print(destino)
 EOF
 ```
 
-`JÁ EXISTE`: pergunte se pode sobrescrever; com o sim, rode de novo com `--sobrescrever` depois do caminho do export. Depois, a mensagem da seção "Entrega" (pausa 3). O diretório de trabalho fica em `%TEMP%`, para depuração.
+`JÁ EXISTE`: pergunte se pode sobrescrever; com o sim, rode de novo com `--sobrescrever` depois do caminho do export. Depois, a mensagem da seção "Entrega", que encerra a execução. O diretório de trabalho fica em `%TEMP%`, para depuração.
 
 ## Escala
 

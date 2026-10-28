@@ -147,7 +147,7 @@ Gerado por `extensao-chrome\src\render\markdown.js`. Amostras reais: os arquivos
 
 ### 4.2 Um resumo por arquivo e o tipo do arquivo
 
-- **Cada export vira um resumo separado**, sempre. Erros e dúvidas nunca se misturam no mesmo documento (decisão do usuário: juntar faz perder o foco). Se o usuário passar dois arquivos de uma vez, a skill faz **duas execuções completas, uma depois da outra**, cada uma com seu plano para aprovar.
+- **Cada export vira um resumo separado**, sempre. Erros e dúvidas nunca se misturam no mesmo documento (decisão do usuário: juntar faz perder o foco). Se o usuário passar dois arquivos de uma vez, a skill faz **duas execuções completas, uma depois da outra**, cada uma com seu plano.
   - **Exceção: as partes de um export Markdown** (§4.1.2) são um export só. O `extrair_tec.py` aceita vários arquivos só quando são partes do mesmo export (mesmo `caderno_id`, `titulo`, `escopo` e `partes`, sem parte repetida), junta-as na ordem das partes (a do frontmatter, não a dos argumentos) e só então numera as questões. Arquivos de exports diferentes → `ERRO: um export por resumo` (saída 1); o índice → erro específico ("passe as partes"); parte faltando, inclusive uma parte sozinha → `AVISO: faltam as partes …` e saída 0, e a skill pergunta ao usuário. O nome-base é o das partes sem o " - parte N" (= subpasta = índice); arquivos renomeados, sem base comum: o `titulo` sanitizado como no `sanitizeFilename` da extensão. **[ruling da construção]**
   - **O mesmo caderno em `.html` e `.md`** é um export em dois formatos: usa um só (o `.md` é o recomendado) e pergunta qual, se não estiver claro; o script recusa os dois juntos. **[ruling da construção]**
 - O **tipo vale para o arquivo inteiro** (`erradas` ou `duvidas`). Ordem de decisão:
@@ -306,7 +306,7 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 |---|---|---|---|
 | 0 · Preparar | Orquestrador + `extrair_tec.py` | Exports | `questoes.json`; premissas declaradas |
 | 1 · Diagnóstico | 1 agente a cada ~15 questões, em paralelo | Lote de `questoes.json` | `diagnostico\lote-N.json` |
-| 2 · Plano | Orquestrador | Todos os lotes | `plano.json`, `plano.md`, `config.json` → **aprovação do usuário** |
+| 2 · Plano | Orquestrador | Todos os lotes | `plano.json`, `plano.md`, `config.json` → mostrado ao usuário, e a execução segue |
 | 3 · Pesquisa | 1 agente por grupo de assuntos, em paralelo | Diagnóstico do grupo + pastas + web | `dossies\{assunto}.md` |
 | 4 · Redação | 1 agente a cada ~5 assuntos, em paralelo | Diagnóstico + dossiês + guia | `fragmentos\grupo-N.html` |
 | 5 · Montagem | `montar.py` + `verificar.py` | Fragmentos + plano | `resumo.html` + relatório |
@@ -333,7 +333,7 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 - Repartir os assuntos em **grupos de até 5** (equilibrando pelo nº de itens), que servem tanto para a pesquisa quanto para a redação. O comando 2.8 do `SKILL.md` confere `plano.json` × `plano.md` (itens, peso, o grupo de cada assunto, no máximo 5 por grupo) antes de preparar os grupos.
 - Busca rápida nas pastas (nomes de arquivo e termos-chave) para uma **cobertura preliminar** por assunto **[construtor: forma da busca]**.
 - Gerar `doc_id` (slug + 4 dígitos), `config.json` (título, subtítulo, disciplina(s), marca_sub) e `plano.md`.
-- **Apresentar ao usuário e esperar aprovação:** tabela tema → assuntos (peso, nº de itens, cobertura das pastas), alertas de gabarito e estimativa de agentes.
+- **Apresentar ao usuário e seguir:** tabela tema → assuntos (peso, nº de itens, cobertura das pastas), alertas de gabarito e estimativa de agentes. Desde 2026-10-28 não se espera aprovação (§12).
 
 ### Etapa 3 — Pesquisa (paralelo)
 - Um agente por grupo. Lê o diagnóstico do grupo, procura nas pastas (somente leitura), confere online o **texto literal** de cada dispositivo citado e a jurisprudência, e levanta dicas, esquemas, tabelas, mnemônicos, pegadinhas e conexos que o diagnóstico não trouxe. O que as pastas não cobrem, completa pela web sem perguntar (§5.3).
@@ -470,12 +470,12 @@ Mesma regra do `resumo-material-pdf` (seção "Modelo e esforço" do SKILL.md de
 
 ## 12. Interação com o usuário
 
-Pausas obrigatórias:
-1. **Início:** premissas + pastas (fixas e "quer incluir outras?") + modelo/esforço.
-2. **Plano:** aprovação antes da pesquisa e da redação.
-3. **Entrega.**
+**Sempre prosseguir até o resumo final** (pedido do usuário, 2026-10-28). Terminada uma etapa, começa a seguinte, sem perguntar se pode seguir para os próximos agentes. Perguntas só para o que for muito relevante e mudar a estrutura ou o conteúdo do resumo:
+1. **Início:** premissas, com as perguntas que mudam o resumo (pastas da vez, perfil de erro, modelo/esforço quando a sugestão diferir), de uma vez só.
+2. **No meio, quando surgir:** tipo de export indefinido, parte faltando, regra mudou ou divergência que muda o que se ensina.
+3. **Entrega**, que encerra a execução.
 
-Perguntar sempre que houver ambiguidade real (tipo de export, divergência que muda o conteúdo). Comandos de manutenção de pastas: §5.3.
+O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de manutenção de pastas: §5.3.
 
 **Gatilhos do `SKILL.md`** **[construtor: redação final]**: "resumo-questoes-erradas", "resumo das questões erradas", "revisão dos erros", "resumo do caderno de erradas", "questões que errei", "questões com dúvida", export do TEC enviado com pedido de resumo/revisão. **Não usar** para resolver questões, livro didático, resumo de PDF de aula ou videoaula.
 
@@ -492,6 +492,7 @@ Perguntar sempre que houver ambiguidade real (tipo de export, divergência que m
 - Véspera da prova com os matadores em checklist.
 - Sem limite mínimo ou máximo de tamanho; qualidade acima de tudo.
 - Pastas: fixas + da vez; aviso antes de iniciar; caminho colado; só leitura; vault Obsidian fixo.
+- **Sempre prosseguir (2026-10-28):** a execução vai até o resumo final sem pausa para pedir licença entre etapas; perguntas só no início ou no meio, para o que mudar a estrutura (§12). Substitui a pausa de aprovação do plano.
 - **Fontes da pesquisa (2026-10-28):** vault Obsidian + conhecimento verificado + web quando o vault não tiver o conteúdo, como regra fixa, sem perguntar a cada execução (§5.3).
 - Só export do TEC (extensão própria), em **HTML e Markdown** (os dois formatos suportados).
 - **Um resumo por arquivo**: erros e dúvidas sempre separados, nunca juntar arquivos.
@@ -509,7 +510,7 @@ Perguntar sempre que houver ambiguidade real (tipo de export, divergência que m
 - Disciplinas como partes.
 - Arquivo único; nome e local do arquivo; título "Revisão dos Erros".
 - Véspera gerada automaticamente; `.neg` aplicado pelo script.
-- Tamanhos de lote; pausa de aprovação do plano; diretório de trabalho em `%TEMP%`; skill no projeto com junção.
+- Tamanhos de lote; diretório de trabalho em `%TEMP%`; skill no projeto com junção.
 
 **Construtor** — tudo marcado **[construtor]** acima, mais: implementação dos scripts, ajuste do JS do template para a véspera agrupada (vários grupos, numeração contínua, um único progresso) e para o sumário por temas, paleta de partes, ferramentas de leitura de PDF nas pastas, forma da busca rápida da etapa 2.
 
