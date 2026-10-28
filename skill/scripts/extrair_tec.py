@@ -138,7 +138,9 @@ def _espacos(texto: str) -> str:
 
 # Textos da etiqueta do aluno (src/lib/resposta-aluno.js da extensão): `span.ec-tag-aluno`
 # no HTML e o que vem depois de "(gabarito … ✓|✗) — " no Markdown. As quatro primeiras vão
-# numa alternativa incorreta; a de acerto com dúvida, só nos exports de dúvidas, na correta.
+# numa alternativa incorreta ("você também já marcou" só nos exports anteriores a 2026-10-25);
+# a de acerto com dúvida vai na correta quando a última resolução foi acerto: antes de
+# 2026-10-25, só nos exports de dúvidas; desde então, em qualquer export.
 _ETIQUETAS_ALUNO = {
     "sua resposta — errou": "errou",
     "você já errou esta (depois acertou)": "errou_depois_acertou",
@@ -152,6 +154,8 @@ _ETIQUETAS_ERRO = frozenset({"errou", "errou_depois_acertou", "errou_neste_cader
 # (vence um erro antigo); depois o erro que ele marcou; por último a segunda marcação.
 _PRIORIDADE_DA_RESPOSTA = (("acertou_duvida",), ("errou", "errou_depois_acertou", "errou_neste_caderno"),
                            ("tambem_marcou",))
+# Nas erradas o resumo parte do erro: o acerto com dúvida só diz que a última resolução foi acerto.
+_PRIORIDADE_NAS_ERRADAS = _PRIORIDADE_DA_RESPOSTA[1:]
 
 _ESCOPOS = frozenset({"erros", "duvidas", "filtrado"})
 
@@ -172,8 +176,8 @@ def _formato_da_questao(alternativas: list[dict]) -> str:
     return "CE" if textos and textos <= {"certo", "errado"} else "ME"
 
 
-def _resposta_pela_etiqueta(alternativas: list[dict]) -> str | None:
-    for grupo in _PRIORIDADE_DA_RESPOSTA:
+def _resposta_pela_etiqueta(alternativas: list[dict], prioridade: tuple = _PRIORIDADE_DA_RESPOSTA) -> str | None:
+    for grupo in prioridade:
         for alt in alternativas:
             if alt["aluno"] in grupo:
                 return alt["letra"]
@@ -507,6 +511,12 @@ def _decidir_tipo(nome_arquivo: str, titulo: str, escopo: str | None, questoes: 
     return None
 
 
+def _resposta_nas_erradas(questao: dict) -> dict:
+    """Nas erradas, a resposta do aluno é o erro que ele marcou, e não o acerto com dúvida."""
+    resposta = _resposta_pela_etiqueta(questao["alternativas"], _PRIORIDADE_NAS_ERRADAS)
+    return {**questao, "resposta_aluno": resposta, "resposta_origem": "etiqueta" if resposta else None}
+
+
 def _inferir_resposta(questao: dict) -> dict:
     """Em C/E de erradas sem etiqueta, a resposta do aluno é o oposto do gabarito."""
     if questao["formato"] != "CE" or questao["resposta_aluno"] or questao["gabarito"] not in ("C", "E"):
@@ -544,6 +554,8 @@ def _com_tipo(lido: dict, tipo_forcado: str | None) -> dict:
     """`lido` com o tipo (forçado ou detectado) e, no HTML legado de erradas, a resposta inferida."""
     tipo = tipo_forcado or _decidir_tipo(lido["arquivo"], lido["titulo"], lido["escopo"], lido["questoes"])
     questoes = lido["questoes"]
+    if tipo == "erradas":
+        questoes = [_resposta_nas_erradas(q) for q in questoes]
     if lido["formato_export"] == "html-legado" and tipo == "erradas":
         questoes = [_inferir_resposta(q) for q in questoes]
     return {**lido, "tipo": tipo, "questoes": questoes}

@@ -42,9 +42,12 @@ def test_md_schema_desconhecido(tmp_path, ti):
 def test_sinteticas_erros(sinteticas, ext):
     qs = {q["tec_id"]: q for q in extrair_arquivo(sinteticas / f"Revisão Erradas Sintética (Erros).{ext}")["questoes"]}
     assert qs["9000001"]["formato"] == "ME" and qs["9000001"]["gabarito"] == "C" and qs["9000001"]["resposta_aluno"] == "E"
-    assert len(qs["9000001"]["alternativas"]) == 5
-    assert {a["letra"]: a["aluno"] for a in qs["9000002"]["alternativas"] if a["aluno"]} == {"A": "errou", "D": "tambem_marcou"}
-    assert any(a["aluno"] == "errou_depois_acertou" for a in qs["9000003"]["alternativas"])
+    # desde 2026-10-25 a extensão exporta só o gabarito e o erro mais recente, sem "você também já marcou"
+    assert len(qs["9000001"]["alternativas"]) == 2
+    assert {a["letra"]: a["aluno"] for a in qs["9000002"]["alternativas"] if a["aluno"]} == {"A": "errou"}
+    # errou e depois acertou com dúvida: a correta leva o acerto, mas nas erradas a resposta é o erro
+    assert {a["letra"]: a["aluno"] for a in qs["9000003"]["alternativas"]} == {"C": "errou_depois_acertou", "E": "acertou_duvida"}
+    assert qs["9000003"]["resposta_aluno"] == "C"
 
 
 @pytest.mark.parametrize("ext", ["md", "html"])
@@ -144,6 +147,15 @@ def test_md_acerto_com_duvida_vence_o_erro_antigo(tmp_path):
             "- **E)** Errado (gabarito incorreto ✗) — você já errou esta (depois acertou)")
     q = _ler_md(tmp_path, _md(_questao(alts), FM_DUVIDAS))["questoes"][0]
     assert q["resposta_aluno"] == "C"
+
+
+def test_md_nas_erradas_o_erro_vence_o_acerto_com_duvida(tmp_path):
+    # desde 2026-10-25 a extensão marca o acerto com dúvida em qualquer arquivo: nas erradas vale o erro
+    alts = (f"- **C)** Certo (gabarito correto ✓) — {ACERTOU_DUVIDA}\n"
+            "- **E)** Errado (gabarito incorreto ✗) — você já errou esta (depois acertou)")
+    fm = 'schema_version: 1\ntitulo: "Caderno"\nescopo: "erros"'
+    q = _ler_md(tmp_path, _md(_questao(alts), fm))["questoes"][0]
+    assert (q["resposta_aluno"], q["resposta_origem"]) == ("E", "etiqueta")
 
 
 def test_md_tipo_pelas_etiquetas_conta_so_as_de_erro(tmp_path):

@@ -14,6 +14,7 @@ Uma skill do Claude Code que transforma **exports do TEC Concursos** (questões 
 - 2026-10-24/25: skill construída (plano `docs/superpowers/plans/2026-10-24-resumo-questoes-erradas.md`, 7 tarefas + revisão final + onda de correção). Suíte: `python -m pytest testes -q` (inclui os testes `lento`, no Chromium).
 - 2026-10-28: primeira execução real: erradas de TI, 10 questões C/E de Engenharia de Software, de ponta a ponta. A verificação saiu sem falhas e a revisão sem reprovações. Números e achados no design §14.
 - 2026-10-28: segunda execução real: erradas de TI, 8 questões C/E de Segurança da Informação (ISO/IEC 27001 e 27005, keylogger, eavesdropping). Também saiu sem falhas e sem reprovações. Achados no design §14 (normas ISO/ABNT sem texto oficial acessível; regra do usuário de pesquisar na web quando o vault não tiver).
+- 2026-10-28: regra de pesquisa escrita na skill; contrato com a extensão de 2026-10-25 atualizado (etiquetas e alternativas; nas erradas o erro vence o acerto com dúvida) e amostras regeneradas; projeto versionado em `github.com/jorgecassianojr/resumo-questoes-erradas` (privado; `.gitattributes` guarda os arquivos byte a byte). Questões discursivas da extensão: ainda não tratadas.
 - **Próximo passo:** testar com um export grande e com um export atual da extensão (a amostra de 14 questões também serve) e, com isso, calibrar lotes e limiares (design §14).
 - Atualize esta seção a cada marco (primeiro uso real, calibração).
 
