@@ -16,7 +16,8 @@ Uma skill do Claude Code que transforma **exports do TEC Concursos** (questões 
 - 2026-10-28: segunda execução real: erradas de TI, 8 questões C/E de Segurança da Informação (ISO/IEC 27001 e 27005, keylogger, eavesdropping). Também saiu sem falhas e sem reprovações. Achados no design §14 (normas ISO/ABNT sem texto oficial acessível; regra do usuário de pesquisar na web quando o vault não tiver).
 - 2026-10-28: regra de pesquisa escrita na skill; contrato com a extensão de 2026-10-25 atualizado (etiquetas e alternativas; nas erradas o erro vence o acerto com dúvida) e amostras regeneradas; projeto versionado em `github.com/jorgecassianojr/resumo-questoes-erradas` (privado; `.gitattributes` guarda os arquivos byte a byte). Questões discursivas da extensão: ainda não tratadas.
 - 2026-10-28: regra do usuário escrita na skill: sempre prosseguir até o resumo final, sem pausa para pedir licença entre etapas; perguntas só no início ou no meio, para o que mudar a estrutura (design §12).
-- **Próximo passo:** testar com um export grande e com um export atual da extensão (a amostra de 14 questões também serve) e, com isso, calibrar lotes e limiares (design §14).
+- 2026-10-28: primeiro export grande (73 questões de Ciência de Dados e IA, 32 assuntos, 23 agentes): 0 falhas, 0 reprovações, 80 páginas. A tabela de escala bastou (design §14).
+- **Próximo passo:** testar com um export atual da extensão (Markdown em partes, com as etiquetas de 2026-10-25) e decidir o que fazer com o caderno de questões discursivas (design §14).
 - Atualize esta seção a cada marco (primeiro uso real, calibração).
 
 ## Onde está cada coisa
