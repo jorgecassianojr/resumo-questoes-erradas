@@ -1,0 +1,179 @@
+[
+  {
+    "id": "E2",
+    "disciplina": "Direito Administrativo",
+    "tema": "Atos administrativos",
+    "assunto": "Ato administrativo: o que é, o que não é e o que não se revoga",
+    "ponto_cobrado": "Distinguir ato político (de governo) de ato administrativo de controle.",
+    "itens": [
+      {
+        "tipo": "armadilha",
+        "antes": "Sanção e veto de projeto de lei são atos ",
+        "trocado": "administrativos de controle",
+        "correto": "políticos, de governo",
+        "depois": ".",
+        "por_que": "Neles o chefe do Executivo atua no processo legislativo. Ato de controle é a Administração revendo os próprios atos: anulação e revogação.",
+        "excecoes": [],
+        "numeros": []
+      }
+    ],
+    "regra_que_decide": "Ato de governo (sanção, veto, declaração de guerra) é ato político, da função de dirigir o Estado; ato de controle é a Administração revendo os próprios atos, por autotutela.",
+    "base_legal": [
+      {
+        "norma": "Constituição Federal",
+        "dispositivo": "art. 66",
+        "texto": "",
+        "fonte_do_texto": "",
+        "url": "",
+        "verificar": true
+      }
+    ],
+    "apoio": [
+      "Atos de governo: sanção, promulgação, publicação e veto de leis; apresentação ou retirada de projeto de lei; declaração de guerra.",
+      "Atos de controle: anulação, revogação e revisão, todos por autotutela.",
+      "Governo: estrutura constitucional do Estado e poder político, estudado no Direito Constitucional; em regra é do Executivo, mas também do Legislativo."
+    ],
+    "conexos": [
+      "Função administrativa × função política",
+      "Autotutela: anular e revogar os próprios atos"
+    ],
+    "alerta_gabarito": null,
+    "imagens": [],
+    "observacoes": ""
+  },
+  {
+    "id": "E3",
+    "disciplina": "Direito Administrativo",
+    "tema": "Atos administrativos",
+    "assunto": "Ato administrativo: o que é, o que não é e o que não se revoga",
+    "ponto_cobrado": "A certidão é ato enunciativo e não se revoga.",
+    "itens": [
+      {
+        "tipo": "armadilha",
+        "antes": "A certidão ",
+        "trocado": "pode ser revogada",
+        "correto": "não pode ser revogada",
+        "depois": " por conveniência e oportunidade.",
+        "por_que": "É ato enunciativo: seus efeitos vêm da lei, e não da vontade da Administração.",
+        "excecoes": [
+          "Em regra o ato discricionário pode ser revogado; não se revogam os vinculados, os consumados, os que geraram direito adquirido, os enunciativos e os que integram procedimento já precluso."
+        ],
+        "numeros": []
+      }
+    ],
+    "regra_que_decide": "Só se revoga o ato discricionário cujos efeitos dependem da vontade da Administração; o enunciativo só atesta um fato ou direito.",
+    "base_legal": [
+      {
+        "norma": "Súmula 473 do STF",
+        "dispositivo": "",
+        "texto": "",
+        "fonte_do_texto": "",
+        "url": "",
+        "verificar": true
+      }
+    ],
+    "apoio": [
+      "Atos enunciativos: certidões, atestados, declarações, informações; só atestam ou declaram um direito ou situação.",
+      "Não se revogam: atos vinculados, atos que exauriram os efeitos, atos de competência já exaurida, meros atos (certidão, atestado, voto), atos de procedimento após a preclusão e atos que geraram direito adquirido."
+    ],
+    "conexos": [
+      "Limites da revogação (atos irrevogáveis)"
+    ],
+    "alerta_gabarito": null,
+    "imagens": [],
+    "observacoes": ""
+  },
+  {
+    "id": "E4",
+    "disciplina": "Direito Administrativo",
+    "tema": "Atos administrativos",
+    "assunto": "Ato administrativo: o que é, o que não é e o que não se revoga",
+    "ponto_cobrado": "O que fica fora dos atos administrativos propriamente ditos.",
+    "itens": [
+      {
+        "tipo": "armadilha",
+        "antes": "Atos materiais, enunciativos e de opinião ",
+        "trocado": "são",
+        "correto": "não são",
+        "depois": " atos administrativos propriamente ditos.",
+        "por_que": "Eles não produzem efeito jurídico imediato: só executam, atestam ou opinam.",
+        "excecoes": [],
+        "numeros": []
+      }
+    ],
+    "regra_que_decide": "Só é ato administrativo propriamente dito o que manifesta vontade e produz efeito jurídico imediato.",
+    "base_legal": [],
+    "apoio": [
+      "Fora dos propriamente ditos: atos materiais de simples execução (reforma de prédio, limpeza de ruas), despachos de encaminhamento, atos enunciativos (certidão, atestado) e atos de opinião (parecer, laudo).",
+      "Ato administrativo: declaração jurídica do Estado (ou de quem o represente), sob regime de direito público, sujeita a controle judicial."
+    ],
+    "conexos": [],
+    "alerta_gabarito": null,
+    "imagens": [],
+    "observacoes": ""
+  },
+  {
+    "id": "E13",
+    "disciplina": "Direito Administrativo",
+    "tema": "Atos administrativos",
+    "assunto": "Prazo para anular: cinco anos e o primeiro pagamento",
+    "ponto_cobrado": "Termo inicial da decadência para anular quando os efeitos patrimoniais são contínuos.",
+    "itens": [
+      {
+        "tipo": "armadilha",
+        "antes": "Com efeitos patrimoniais contínuos, os cinco anos para anular contam ",
+        "trocado": "da data em que o ato foi praticado",
+        "correto": "da percepção do primeiro pagamento",
+        "depois": ".",
+        "por_que": "A data da prática do ato é a regra geral do art. 54. Para efeitos contínuos, o § 1º manda contar do primeiro pagamento.",
+        "excecoes": [
+          "salvo comprovada má-fé"
+        ],
+        "numeros": [
+          "5 anos: prazo para anular ato que gerou efeito favorável ao destinatário"
+        ]
+      }
+    ],
+    "regra_que_decide": "Anular ato favorável ao destinatário decai em cinco anos da prática do ato; com efeitos patrimoniais contínuos, conta-se da percepção do primeiro pagamento.",
+    "base_legal": [
+      {
+        "norma": "Lei 9.784/1999",
+        "dispositivo": "art. 54, caput",
+        "texto": "O direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em cinco anos, contados da data em que foram praticados, salvo comprovada má-fé.",
+        "fonte_do_texto": "comentario",
+        "url": "",
+        "verificar": true
+      },
+      {
+        "norma": "Lei 9.784/1999",
+        "dispositivo": "art. 54, § 1º",
+        "texto": "No caso de efeitos patrimoniais contínuos, o prazo de decadência contar-se-á da percepção do primeiro pagamento.",
+        "fonte_do_texto": "comentario",
+        "url": "",
+        "verificar": true
+      }
+    ],
+    "apoio": [
+      "Súmulas 346 e 473 do STF: a Administração pode anular os próprios atos ilegais."
+    ],
+    "conexos": [
+      "Autotutela: Súmulas 346 e 473 do STF"
+    ],
+    "alerta_gabarito": null,
+    "imagens": [
+      {
+        "url": "https://cdn.tecconcursos.com.br/figuras/d53aba36-8e64-4899-8d21-4489bc03f636",
+        "arquivo": "",
+        "situacao": "não necessária",
+        "conteudo": ""
+      },
+      {
+        "url": "https://cdn.tecconcursos.com.br/figuras/effcc9c5-2c3d-41fe-bb51-8649fdbf985c",
+        "arquivo": "",
+        "situacao": "não necessária",
+        "conteudo": ""
+      }
+    ],
+    "observacoes": "As imagens não foram baixadas: o item e o comentário se resolvem pelo art. 54, que o comentário transcreve."
+  }
+]

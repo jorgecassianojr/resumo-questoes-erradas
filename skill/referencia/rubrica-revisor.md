@@ -1,0 +1,43 @@
+# Rubrica do revisor
+
+Aplicada pelo revisor de qualidade (Etapa 6) e, depois, pelo orquestrador ao decidir o que fazer com cada relatório.
+
+Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● aprovado pelo aluno) e o primeiro bloco ●●● do próprio documento. O objetivo é qualidade uniforme: o último bloco com a mesma profundidade e precisão do primeiro.
+
+## Reprovação — o bloco volta ao redator
+
+1. **Item do cartão que não corresponde ao erro real da questão, ou questão sem item.**
+   O erro real: na C/E com gabarito Errado, o trecho que tornava a afirmação falsa; na C/E com gabarito Certo, a versão falsa plausível em que o aluno acreditou; na ME, a alternativa que ele marcou (ou as erradas tentadoras, quando a resposta é desconhecida); nas dúvidas, a ideia que fazia a afirmação parecer duvidosa. Item que ensina outro ponto do assunto, ainda que certo, não serve.
+2. **Erro técnico:** afirmação incorreta de lei, doutrina ou jurisprudência; regra revogada ensinada como atual.
+3. **Texto entre aspas que não é literal**, ou norma, súmula ou julgado inexistente. Literal é o que está no dossiê como "Texto legal verificado", igual letra por letra; paráfrase entre aspas reprova, mesmo que o sentido esteja certo.
+4. **Bloco abaixo do mínimo do peso ou visivelmente mais raso que o bloco de referência.**
+   Mais raso: faltam componentes que o conteúdo pedia, as tabelas têm linhas que não ensinam, o "Por quê" repete a afirmação em vez de explicar, faltam os conexos sem os quais o aluno erra de novo.
+5. **Texto corrido ou conteúdo desnecessário em escala** — um padrão, não uma ocorrência isolada: parágrafos longos em sequência, explicação em prosa onde cabia tabela ou bullet, partes inteiras que não ajudam a acertar a questão.
+
+## Ajuste — o orquestrador corrige por localizar e substituir
+
+- Termo proibido (banca, órgão, ano, número de questão, cursinho ou plataforma, "professor", "comentário", "gabarito", "enunciado", "julgue o item", autor como fonte, dado pessoal). Exceções que o `verificar.py` só avisa e você julga: "professor", "gabarito" e "enunciado" dentro da transcrição literal entre aspas da "Regra que decide" (é o texto da lei: fica) e "comentário" usado como conteúdo, como o comentário de código em TI (fica). Quando o aviso aponta a origem da informação, é ajuste.
+- Exceção ou ressalva sem `<span class="excecao">`.
+- "Por quê" ausente ou longo (mais de duas frases).
+- Matador que é pergunta ou tem mais de uma linha.
+- Tabela comparativa com menos de 3 linhas de dados.
+- Informação repetida entre blocos (fica no de maior impacto).
+- Preâmbulo ("como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar").
+- Conexo que não ajuda a acertar a questão.
+- "Ponto de atenção" faltando onde houve alerta de gabarito ou divergência.
+
+Ajuste que exige reescrever mais que uma ou duas frases vira reprovação.
+
+Cada ajuste traz o arquivo do fragmento, o trecho atual exato (copiado do fragmento, único no arquivo) e o trecho novo. O orquestrador aplica com a ferramenta Edit, que só aceita trecho único (o equivalente a `assert s.count(antigo) == 1`); trecho que não se acha ou se repete é localizado no bloco e ajustado à mão, com o mesmo cuidado.
+
+## Rodadas
+
+- **Rodada 1:** os revisores leem todos os blocos, em lotes de ~10 (dois grupos). Os ajustes são aplicados nos fragmentos. Cada reprovação volta ao redator do grupo com o mesmo prompt, só os blocos reprovados e o texto exato da reprovação. Depois, montagem e verificação de novo.
+- **Rodada 2:** só os blocos reescritos são revistos, contra a reprovação da rodada 1. Os ajustes são aplicados; o que ainda for reprovado volta ao redator uma última vez.
+- **Sem terceira rodada de reescrita.** Depois da reescrita da rodada 2, o orquestrador remonta, verifica, confere ele mesmo os blocos reescritos contra a reprovação e entrega. O que não ficou resolvido vira pendência, declarada ao usuário em uma frase.
+
+## Depois das rodadas: a passada entre blocos
+
+Só o orquestrador vê o documento inteiro. Antes da entrega, ele lê a Véspera da prova (todos os matadores) e a regra que decide de cada bloco, procurando:
+- informação repetida em vários blocos: fica no de maior impacto, sai dos outros;
+- contradições entre blocos: vale a regra atual verificada; o bloco errado é corrigido.

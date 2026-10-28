@@ -1,0 +1,37 @@
+{
+  "doc_id": "dir-adm-erros-4821",
+  "disciplinas": [
+    {
+      "nome": "Direito Administrativo",
+      "cor": 1,
+      "temas": [
+        {
+          "num": 2,
+          "nome": "Atos administrativos",
+          "assuntos": [
+            {
+              "id": "a2-1",
+              "num": "2.1",
+              "titulo": "Ato administrativo: o que é, o que não é e o que não se revoga",
+              "resumo": "Ato propriamente dito, ato político e atos irrevogáveis.",
+              "peso": 3,
+              "questoes": ["E2", "E3", "E4"],
+              "itens": 3,
+              "grupo": 1
+            },
+            {
+              "id": "a2-2",
+              "num": "2.2",
+              "titulo": "Prazo para anular: cinco anos e o primeiro pagamento",
+              "resumo": "Decadência de cinco anos e o termo inicial nos efeitos contínuos.",
+              "peso": 1,
+              "questoes": ["E13"],
+              "itens": 1,
+              "grupo": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

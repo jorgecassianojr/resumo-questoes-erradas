@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bloco do assunto (Modelo A consolidado) — aprovado</title><style>body{margin:0;background:#f5f5f7;padding:2rem 1rem;font-family:"Segoe UI",system-ui,sans-serif;color:#1c2130}body>h2{max-width:960px;margin:0 auto .3rem}.subtitle{max-width:960px;margin:0 auto 1rem;color:#4a5266}</style></head><body><style>
+.rq{--ink:#1c2130;--ink-2:#4a5266;--ink-3:#7a8296;--linha:#dfe3ea;--linha-2:#eef0f4;
+  --acc:#1e6b52;--acc-bg:#e8f4ef;--acc-bd:#bcdccd;
+  --nc:#9b2c2c;--nc-bg:#fbeeee;--nc-bd:#ecc4c4;
+  --regra:#1f4e79;--regra-bg:#eaf1f9;--regra-bd:#c3d5ea;
+  --num:#5b3a9c;--num-bg:#f1ecfa;--num-bd:#d5c7ee;--ok:#1e6b52;--erro:#9b2c2c;
+  background:#fff;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif;
+  padding:1.3rem 1.6rem 1.5rem;border-radius:12px;border:1px solid var(--linha);text-align:left;max-width:900px;margin:.8rem auto 0}
+.rq h2{font-size:1.35rem;line-height:1.2;margin:0 0 .8rem;padding:.5rem 0 .5rem .8rem;border-left:6px solid var(--acc);
+  background:linear-gradient(90deg,var(--acc-bg),transparent 70%);border-radius:0 8px 8px 0;color:var(--ink)}
+.rq h4{font-size:.98rem;margin:1.2rem 0 .35rem;color:var(--acc)}
+.rq p{margin:.4rem 0}
+.rq .peso{font-size:.72em;letter-spacing:.06em;margin-left:.35rem;color:var(--erro);font-weight:600}
+.rq p.definicao{padding:.6rem .9rem;border:1px solid var(--acc-bd);background:var(--acc-bg);border-radius:10px;margin:.5rem 0 .9rem}
+.rq .bullets{margin:.3rem 0 .6rem;padding-left:1.2rem}.rq .bullets li{margin:.25rem 0}.rq .bullets li::marker{color:var(--acc)}
+.rq .destaque{background:linear-gradient(transparent 55%,rgba(30,107,82,.2) 55%);font-weight:600;padding:0 .1em}
+.rq .chip{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .42rem;border-radius:999px;margin-right:.35rem;vertical-align:middle;white-space:nowrap}
+.rq .chip.ok{background:#e3f3ec;color:var(--ok);border:1px solid #b9dfcc}
+.rq .chip.erro{background:#fbe9e9;color:var(--erro);border:1px solid #ecc4c4}
+.rq .tabela-scroll{overflow-x:auto;margin:.7rem 0 1rem;border:1px solid var(--linha);border-radius:10px}
+.rq table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.4}
+.rq caption{caption-side:top;text-align:left;font-weight:700;font-size:.78rem;padding:.5rem .75rem;color:var(--acc);background:var(--acc-bg);border-bottom:1px solid var(--acc-bd)}
+.rq table.comp caption{color:var(--num);background:var(--num-bg);border-bottom-color:var(--num-bd)}
+.rq th,.rq td{padding:.45rem .65rem;border-bottom:1px solid var(--linha-2);border-right:1px solid var(--linha-2);vertical-align:top;text-align:left}
+.rq thead th{background:#f6f7fa;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);border-bottom:2px solid var(--linha)}
+.rq table.comp thead th:not(:first-child){color:var(--num)}
+.rq tbody th{font-weight:700;background:#fbfbfd;width:20%}
+.rq .box{margin:.8rem 0 1rem;padding:.65rem .9rem .6rem;border:1px solid var(--bx-bd);background:var(--bx-bg);border-left-width:5px;border-radius:10px}
+.rq .box-t{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bx);margin-bottom:.25rem}
+.rq .box-nc{--bx:var(--nc);--bx-bg:var(--nc-bg);--bx-bd:var(--nc-bd)}
+.rq .box-regra{--bx:var(--regra);--bx-bg:var(--regra-bg);--bx-bd:var(--regra-bd)}
+/* erro consolidado */
+.rq .erro-card{border:1px solid var(--nc-bd);border-left:5px solid var(--nc);background:linear-gradient(90deg,#fdf3f3,#fff 85%);border-radius:10px;padding:.65rem .9rem .3rem;margin:.4rem 0 .9rem}
+.rq .erro-card .t{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nc);margin-bottom:.2rem}
+.rq .erro-card ol{list-style:none;margin:0;padding:0;counter-reset:e}
+.rq .erro-card li{counter-increment:e;position:relative;padding:.5rem 0 .5rem 2.1rem;border-top:1px dashed var(--nc-bd)}
+.rq .erro-card li:first-child{border-top:0}
+.rq .erro-card li::before{content:counter(e);position:absolute;left:0;top:.5rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--nc);color:#fff;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.rq .erro-card li p{margin:.1rem 0}
+/* matadores */
+.rq .matadores{margin:1.2rem 0 .2rem;border-radius:12px;background:#1c2130;color:#eef0f4;padding:.85rem 1.05rem .6rem}
+.rq .matadores .t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d24a;margin-bottom:.2rem}
+.rq .matadores ul{list-style:none;padding:0;margin:0}
+.rq .matadores li{position:relative;padding:.42rem 0 .42rem 1.6rem;border-top:1px solid rgba(255,255,255,.1)}
+.rq .matadores li:first-child{border-top:0}
+.rq .matadores li::before{content:"➜";position:absolute;left:.15rem;color:#f3d24a}
+.rq .matadores strong{color:#ffe58a}
+.rq .tag{font-size:.72rem;color:var(--ink-3);font-weight:600;margin:-.4rem 0 .6rem .9rem}
+.legenda-lateral{max-width:900px;margin:.2rem auto 0;font-size:.85rem}
+
+/* marcas de leitura */
+.rq .neg{color:var(--erro);font-weight:700}
+.rq s.trocado{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--erro);text-decoration-thickness:2px}
+.rq .certo{color:var(--ok);font-weight:700}
+.rq .excecao{background:linear-gradient(transparent 52%,rgba(243,170,40,.38) 52%);text-decoration:underline;text-decoration-color:#c77700;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600;padding:0 .1em}
+.rq .matadores .neg{color:#ff9d9d}
+.rq .matadores .excecao{background:rgba(243,210,74,.22);text-decoration-color:#f3d24a;color:#fff}
+.rq .porque{font-size:.88rem;color:var(--ink);background:var(--regra-bg);border-left:3px solid var(--regra);border-radius:0 8px 8px 0;padding:.35rem .6rem;margin:.35rem 0 .1rem!important}
+.rq .porque b{display:inline-block;background:var(--regra);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .45rem;border-radius:999px;margin-right:.45rem;vertical-align:middle}
+.rq .legenda-marcas{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.78rem;color:var(--ink-2);background:#fafbfd;border:1px dashed var(--linha);border-radius:8px;padding:.45rem .7rem;margin:0 0 1rem}
+</style>
+
+<h2>Modelo A consolidado: "Por quê" em destaque azul</h2>
+<p class="subtitle">É o mesmo bloco, com três marcas novas: o conceito trocado aparece riscado e o correto vem ao lado, entre parênteses; "não" e "nunca" ficam em vermelho; e as exceções ganham grifo com sublinhado.</p>
+
+<div class="rq">
+  <div class="legenda-marcas"><span>Como ler: <s class="trocado">trocado</s> <span class="certo">(correto)</span></span><span><span class="neg">não</span> / <span class="neg">nunca</span> em vermelho</span><span><span class="excecao">exceção</span> grifada e sublinhada</span></div>
+
+  <h2>1.2 Ato administrativo: o que é, o que não é e o que não se revoga <span class="peso">●●●</span></h2>
+  <div class="tag">3 armadilhas neste assunto</div>
+
+  <p class="definicao"><strong>Ato administrativo</strong> é a declaração do Estado (ou de quem o represente) que <span class="destaque">produz efeitos jurídicos imediatos</span>, sob regime de direito público e sujeita a controle judicial.</p>
+
+  <div class="erro-card"><div class="t">Onde você errou</div>
+    <ol>
+      <li><p><span class="chip erro">Armadilha</span>Sanção e veto de projeto de lei são atos <s class="trocado">administrativos de controle</s> <span class="certo">(políticos, de governo)</span>.</p>
+          <p class="porque"><b>Por quê</b>Neles o chefe do Executivo atua no processo legislativo. Ato de controle é a Administração revendo os próprios atos: anulação e revogação.</p></li>
+      <li><p><span class="chip erro">Armadilha</span>Atos materiais, enunciativos e de opinião <s class="trocado">são</s> <span class="certo">(não são)</span> atos administrativos propriamente ditos.</p>
+          <p class="porque"><b>Por quê</b>Eles <span class="neg">não</span> produzem efeito jurídico imediato: só executam, atestam ou opinam.</p></li>
+      <li><p><span class="chip erro">Armadilha</span>A certidão <s class="trocado">pode ser revogada</s> <span class="certo">(não pode ser revogada)</span> por conveniência e oportunidade.</p>
+          <p class="porque"><b>Por quê</b>É ato enunciativo: seus efeitos vêm da lei, e <span class="neg">não</span> da vontade da Administração.</p></li>
+    </ol>
+  </div>
+
+  <div class="box box-regra"><div class="box-t">★ Regra que decide</div>
+    <p>Só é ato administrativo propriamente dito o que <strong>manifesta vontade e produz efeito jurídico imediato</strong>. Quem só executa, encaminha, atesta ou opina <span class="neg">não</span> decide nada.</p></div>
+
+  <div class="tabela-scroll"><table>
+    <caption>Explicativa: é ato administrativo propriamente dito?</caption>
+    <thead><tr><th>Tipo</th><th>Exemplos</th><th>É?</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><th>Ato material</th><td>Reforma de prédio, limpeza de ruas</td><td><span class="chip erro">Não</span></td><td>Só executa</td></tr>
+      <tr><th>Despacho de encaminhamento</th><td>Envio do processo a outro setor</td><td><span class="chip erro">Não</span></td><td>Só movimenta papéis</td></tr>
+      <tr><th>Ato enunciativo</th><td>Certidão, atestado, declaração</td><td><span class="chip erro">Não</span></td><td>Só atesta um fato ou direito</td></tr>
+      <tr><th>Ato de opinião</th><td>Parecer, laudo</td><td><span class="chip erro">Não</span></td><td>Só opina</td></tr>
+      <tr><th>Ato que decide</th><td>Licença, autorização, multa</td><td><span class="chip ok">Sim</span></td><td>Cria, modifica ou extingue direitos</td></tr>
+    </tbody></table></div>
+
+  <div class="tabela-scroll"><table class="comp">
+    <caption>Comparativa: ato administrativo × ato político (de governo)</caption>
+    <thead><tr><th></th><th>Ato administrativo</th><th>Ato político</th></tr></thead>
+    <tbody>
+      <tr><th>Função</th><td>Administrativa (executar a lei)</td><td>Política (dirigir o Estado)</td></tr>
+      <tr><th>Quem pratica</th><td>Qualquer agente com competência</td><td>Alto escalão: em regra o chefe do Executivo, <span class="excecao">mas também o Legislativo</span></td></tr>
+      <tr><th>Exemplos</th><td>Anulação, revogação, licença, multa</td><td>Sanção, veto, promulgação, declaração de guerra</td></tr>
+      <tr><th>Estudado em</th><td>Direito Administrativo</td><td>Direito Constitucional</td></tr>
+    </tbody></table></div>
+
+  <div class="box box-nc"><div class="box-t">⚠ Não confunda</div>
+    <p><strong>Ato de controle</strong> (anulação, revogação): a Administração revendo os próprios atos, por autotutela. <strong>Ato político</strong> (sanção, veto): o chefe do Executivo atuando junto ao Legislativo. Um <span class="neg">nunca</span> é o outro.</p></div>
+
+  <h4>Para fechar o assunto: atos que não se revogam</h4>
+  <p>Em regra, o ato discricionário pode ser revogado. As <span class="excecao">exceções</span> são:</p>
+  <ul class="bullets">
+    <li><strong>Vinculados</strong>: <span class="neg">não</span> há juízo de conveniência a refazer.</li>
+    <li><strong>Consumados</strong>: já esgotaram seus efeitos.</li>
+    <li><strong>Que geraram direito adquirido</strong> (Súmula 473 do STF).</li>
+    <li><strong>Enunciativos</strong> (certidão, atestado): os efeitos vêm da lei, <span class="neg">não</span> da vontade da Administração.</li>
+    <li><strong>Integrantes de procedimento</strong>, <span class="excecao">depois de ocorrida a preclusão</span>.</li>
+  </ul>
+
+  <div class="matadores"><div class="t">⚡ Bulletpoints matadores</div>
+    <ul>
+      <li><strong>Sanção e veto</strong>: atos políticos, <span class="neg">nunca</span> atos administrativos de controle.</li>
+      <li><strong>Propriamente dito</strong>: só o ato que produz efeito jurídico imediato.</li>
+      <li><strong>Certidão e atestado</strong>: enunciativos, <span class="neg">não</span> são atos propriamente ditos e <span class="neg">não</span> se revogam.</li>
+      <li><strong>Revogação</strong>: cabe em ato discricionário, <span class="excecao">salvo se consumado, se gerou direito adquirido ou se o procedimento já precluiu</span>.</li>
+      <li><strong>Atos de controle</strong>: anulação e revogação, ambos por autotutela.</li>
+    </ul>
+  </div>
+</div>
+</body></html>

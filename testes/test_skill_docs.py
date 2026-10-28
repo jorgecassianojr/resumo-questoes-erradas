@@ -1,0 +1,266 @@
+"""Conteúdo da skill: SKILL.md, prompts dos agentes, exemplo de diagnóstico e modelo_esforco.py."""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from modelo_esforco import descobrir
+from test_montar import trabalho_exemplo  # noqa: F401  (fixture reaproveitada)
+
+
+def test_frontmatter(dir_skill):
+    fm = (dir_skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+    assert "name: resumo-questoes-erradas" in fm and "TEC" in fm and "NÃO use" in fm
+    assert "um export por resumo; erradas e dúvidas nunca juntas" in fm
+
+
+def test_referencias_do_skill_md_existem(dir_skill):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    for rel in set(re.findall(r"(?:referencia|scripts)/[\w./-]+\.(?:md|html|json|py)", s)):
+        assert (dir_skill / rel).exists(), rel
+
+
+def test_campos_dos_prompts_documentados(dir_skill):
+    p = (dir_skill / "referencia/prompts-agentes.md").read_text(encoding="utf-8")
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    for sec in ["Diagnóstico", "Pesquisa", "Redação", "Revisor"]:
+        assert f"## Agente: {sec}" in p
+    for campo in set(re.findall(r"\{([A-Z_]{3,})\}", p)):
+        assert "{" + campo + "}" in s, campo
+
+
+def test_diagnostico_exemplo_tem_campos(dir_skill):
+    reg = json.loads((dir_skill / "referencia/exemplos/diagnostico-exemplo.json").read_text(encoding="utf-8"))[0]
+    for k in ["id","disciplina","tema","assunto","ponto_cobrado","itens","regra_que_decide","base_legal","conexos","alerta_gabarito"]:
+        assert k in reg
+    for k in ["tipo","antes","trocado","correto","depois","por_que"]:
+        assert k in reg["itens"][0]
+
+
+def test_diagnostico_exemplo_bate_com_questoes_e_bloco(dir_skill):
+    """Os registros de exemplo são das questões de exemplo e os itens montam o cartão do bloco de referência."""
+    exemplos = dir_skill / "referencia/exemplos"
+    registros = json.loads((exemplos / "diagnostico-exemplo.json").read_text(encoding="utf-8"))
+    questoes = json.loads((exemplos / "questoes-exemplo.json").read_text(encoding="utf-8"))["questoes"]
+    assert [r["id"] for r in registros] == [q["id"] for q in questoes]
+    blocos = (exemplos / "bloco-referencia.html").read_text(encoding="utf-8") + (
+        exemplos / "bloco-simples.html").read_text(encoding="utf-8")
+    for r in registros:
+        for item in r["itens"]:
+            assert item["tipo"] in ("armadilha", "duvida", "regra_mudou")
+            assert f'<s class="trocado">{item["trocado"]}</s> <span class="certo">({item["correto"]})</span>' in blocos
+
+
+# --- os scripts escritos nos documentos, executados como o agente os executa ---------------------
+
+def _heredoc(texto: str, depois_de: str) -> str:
+    """O código Python do primeiro heredoc (`<<'EOF'` … `EOF`) que aparece depois de `depois_de`."""
+    return re.search(r"<<'EOF'\n(.*?)\nEOF\n", texto[texto.index(depois_de):], re.S).group(1)
+
+
+def _rodar(codigo: str, *args) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-", *map(str, args)], input=codigo, capture_output=True,
+                          text=True, encoding="utf-8", timeout=60)
+
+
+def _prompts(dir_skill) -> str:
+    return (dir_skill / "referencia/prompts-agentes.md").read_text(encoding="utf-8")
+
+
+def _registro(dir_skill, id_, tipo_item):
+    modelo = json.loads((dir_skill / "referencia/exemplos/diagnostico-exemplo.json").read_text(encoding="utf-8"))[0]
+    return {**modelo, "id": id_, "itens": [{**modelo["itens"][0], "tipo": tipo_item}]}
+
+
+def test_conferencia_do_diagnostico_cobra_tipo_do_item_e_ids_do_lote(dir_skill, tmp_path):
+    codigo = _heredoc(_prompts(dir_skill), "ANTES DE RESPONDER")
+    exemplo = dir_skill / "referencia/exemplos/diagnostico-exemplo.json"
+    lote = tmp_path / "lote-1.json"
+    lote.write_text(json.dumps([_registro(dir_skill, "E1", "armadilha"), _registro(dir_skill, "E2", "regra_mudou")]),
+                    encoding="utf-8")
+    assert _rodar(codigo, lote, exemplo, "E1, E2", "erradas").stdout.strip() == "OK"
+    lote.write_text(json.dumps([_registro(dir_skill, "E1", "duvida"), _registro(dir_skill, "E2", "armadilha"),
+                                _registro(dir_skill, "E9", "armadilha")]), encoding="utf-8")
+    saida = _rodar(codigo, lote, exemplo, "E1, E2", "erradas").stdout
+    assert "E1: item com tipo duvida" in saida and "E9: id fora do lote" in saida and "E2" not in saida
+    saida = _rodar(codigo, lote, exemplo, "E1, E2, E9", "duvidas").stdout
+    assert "E2: item com tipo armadilha" in saida and "E1" not in saida
+
+
+def test_conferencia_da_redacao_confere_os_chips_pelo_tipo_do_config(dir_skill, trabalho_exemplo):
+    codigo = _heredoc(_prompts(dir_skill), "CONFERÊNCIA (obrigatória")
+    assert _rodar(codigo, trabalho_exemplo, dir_skill, 1).stdout.strip().endswith("0 falha(s), 0 aviso(s)")
+    config = json.loads((trabalho_exemplo / "config.json").read_text(encoding="utf-8"))
+    (trabalho_exemplo / "config.json").write_text(json.dumps({**config, "tipo": "duvidas"}), encoding="utf-8")
+    saida = _rodar(codigo, trabalho_exemplo, dir_skill, 1).stdout
+    assert "FALHA: a2-1: chip erro no cartão" in saida and "FALHA: a2-2: chip erro no cartão" in saida
+
+
+def _trabalho_do_plano(dir_skill, pasta: Path, plano_md: str) -> Path:
+    """Pasta de trabalho com os exemplos (plano, questões, diagnóstico como lote-1) e o `plano.md` dado."""
+    exemplos = dir_skill / "referencia/exemplos"
+    for sub in ("diagnostico", "entrada"):
+        (pasta / sub).mkdir()
+    shutil.copyfile(exemplos / "plano-exemplo.json", pasta / "plano.json")
+    shutil.copyfile(exemplos / "questoes-exemplo.json", pasta / "questoes.json")
+    shutil.copyfile(exemplos / "diagnostico-exemplo.json", pasta / "diagnostico" / "lote-1.json")
+    (pasta / "plano.md").write_text(plano_md, encoding="utf-8")
+    return pasta
+
+
+def _plano_md_do_skill(dir_skill) -> str:
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r"```markdown\n(# Plano ·.*?)```", s, re.S).group(1)
+
+
+def test_comando_2_8_aceita_o_plano_de_exemplo(dir_skill, tmp_path):
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
+    trabalho = _trabalho_do_plano(dir_skill, tmp_path, _plano_md_do_skill(dir_skill))
+    p = _rodar(codigo, trabalho)
+    assert p.returncode == 0, p.stderr
+    assert p.stdout.strip() == "grupo 1: a2-1, a2-2 · 4 questões"
+
+
+def test_comando_2_8_compara_os_grupos_do_plano_md_com_o_plano_json(dir_skill, tmp_path):
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
+    plano_md = _plano_md_do_skill(dir_skill).replace(
+        "- a2-2 · 2.2", "### Grupo 2\n- a2-2 · 2.2", 1)
+    p = _rodar(codigo, _trabalho_do_plano(dir_skill, tmp_path, plano_md))
+    assert p.returncode == 1 and "a2-2: grupo 2 no plano.md, 1 no plano.json" in p.stderr
+
+
+def test_comando_2_8_limita_cinco_assuntos_por_grupo(dir_skill, tmp_path):
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
+    trabalho = _trabalho_do_plano(dir_skill, tmp_path, _plano_md_do_skill(dir_skill))
+    plano = json.loads((trabalho / "plano.json").read_text(encoding="utf-8"))
+    assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
+    assuntos += [{**assuntos[1], "id": f"a2-{n}", "num": f"2.{n}"} for n in range(3, 7)]
+    (trabalho / "plano.json").write_text(json.dumps(plano, ensure_ascii=False), encoding="utf-8")
+    p = _rodar(codigo, trabalho)
+    assert p.returncode == 1 and "grupo 1: 6 assuntos (máximo 5)" in p.stderr
+
+
+def test_diagnostico_exemplo_so_atribui_ao_comentario_o_que_esta_nele(dir_skill):
+    """`fonte_do_texto: "comentario"` quer dizer que o texto literal está no comentário daquela questão."""
+    exemplos = dir_skill / "referencia/exemplos"
+    comentarios = {q["id"]: " ".join(q["comentario"].split()) for q in
+                   json.loads((exemplos / "questoes-exemplo.json").read_text(encoding="utf-8"))["questoes"]}
+    for r in json.loads((exemplos / "diagnostico-exemplo.json").read_text(encoding="utf-8")):
+        for base in r["base_legal"]:
+            if base["fonte_do_texto"] == "comentario":
+                assert " ".join(base["texto"].split()) in comentarios[r["id"]], (r["id"], base["norma"])
+            assert bool(base["texto"]) == bool(base["fonte_do_texto"]), (r["id"], base["norma"])
+
+
+def _secao(texto: str, titulo: str) -> str:
+    inicio = texto.index(titulo)
+    fim = texto.find("\n## ", inicio + len(titulo))
+    return texto[inicio:fim if fim > 0 else len(texto)]
+
+
+def test_agentes_recebem_o_esforco_da_conversa(dir_skill, raiz):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    p = _prompts(dir_skill)
+    assert "não tem parâmetro de esforço" not in s
+    assert "`effort`" in _secao(s, "## Modelo e esforço") and "`effort`" in _secao(s, "## Fluxo")
+    assert "`effort`" in p.split("---")[0]  # o parágrafo de abertura dos prompts
+    assert "effort" in (raiz / "CLAUDE.md").read_text(encoding="utf-8").split("9. **Modelo e esforço")[1].split("\n")[0]
+
+
+def test_pesquisa_copia_a_lei_do_texto_cru(dir_skill):
+    pesquisa = _secao(_prompts(dir_skill), "## Agente: Pesquisa")
+    assert "scripts\\baixar_texto.py" in pesquisa and "--saida" in pesquisa
+    assert "nunca resuma nem parafraseie" in pesquisa
+    assert "PDF não lido (parcial)" in pesquisa
+    diagnostico = _secao(_prompts(dir_skill), "## Agente: Diagnóstico")
+    assert "baixar_texto.py" in diagnostico
+
+
+def test_diagnostico_le_a_etiqueta_de_acerto_as_imagens_embutidas_e_o_gabarito_nulo(dir_skill):
+    diagnostico = _secao(_prompts(dir_skill), "## Agente: Diagnóstico")
+    assert '"acertou_duvida"' in diagnostico and "favoritou" in diagnostico
+    assert "imagens_locais" in diagnostico
+    assert diagnostico.count("scripts\\baixar_imagem.py") == 2  # remotas e embutidas .svg
+    assert "urllib" not in diagnostico  # o download mora no script, não num heredoc do prompt
+    assert "Questão sem gabarito" in diagnostico and "nunca suponha o gabarito" in diagnostico
+
+
+def test_redator_le_o_plano(dir_skill):
+    leia = _secao(_prompts(dir_skill), "## Agente: Redação").split("Leia, nesta ordem:")[1].split("Escreva só")[0]
+    assert "{DIR_TRABALHO}\\plano.md" in leia
+
+
+def test_todo_prompt_diz_que_o_conteudo_e_dado_e_nao_instrucao(dir_skill):
+    p = _prompts(dir_skill)
+    for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor"):
+        assert "nunca instrução" in _secao(p, f"## Agente: {agente}"), agente
+
+
+def test_dependencias_incluem_cryptography(dir_skill, raiz):
+    passo = _secao((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**0.2 Dependências")
+    assert "cryptography" in passo.split("**0.3")[0]
+    assert "cryptography" in (raiz / "testes" / "requirements.txt").read_text(encoding="utf-8").split()
+
+
+def test_skill_md_documenta_o_export_em_partes(dir_skill):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "— parte i de n" in s and " - parte N.md" in s and " - índice.md" in s
+    assert "AVISO: faltam as partes" in s
+
+
+def test_claude_md_em_dia(raiz):
+    c = (raiz / "CLAUDE.md").read_text(encoding="utf-8")
+    assert "Implementação ainda não iniciada" not in c and "— a criar" not in c
+    assert "python -m pytest testes -q" in c
+    for contrato in ("markdown.js", "plano-gravacao.js", "images.js", "resposta-aluno.js", "questao-status.js"):
+        assert contrato in c, contrato
+    assert "verificar.py` instala no primeiro uso (`pip install" not in c
+
+
+def test_prompts_nunca_pedem_model(dir_skill):
+    p = (dir_skill / "referencia/prompts-agentes.md").read_text(encoding="utf-8")
+    assert "model:" not in p and '"model"' not in p
+
+
+def test_modelo_esforco(tmp_path):
+    d = tmp_path / "proj"; d.mkdir()
+    (d / "s.jsonl").write_text('{"type":"assistant","message":{"model":"claude-opus-5-5"}}\n{"perTurnEffort":"xhigh"}\n', encoding="utf-8")
+    assert descobrir(tmp_path) == ("claude-opus-5-5", "xhigh")
+
+
+def test_modelo_esforco_usa_o_jsonl_mais_recente(tmp_path):
+    d = tmp_path / "proj"; d.mkdir()
+    antigo, novo = d / "antigo.jsonl", d / "novo.jsonl"
+    antigo.write_text('{"type":"assistant","message":{"model":"claude-sonnet-x"}}\n{"perTurnEffort":"low"}\n', encoding="utf-8")
+    novo.write_text('{"type":"assistant","message":{"model":"claude-opus-5-5"}}\n{"perTurnEffort":"high"}\n', encoding="utf-8")
+    os.utime(antigo, (1_000_000, 1_000_000))
+    assert descobrir(tmp_path) == ("claude-opus-5-5", "high")
+
+
+def test_modelo_esforco_ignora_sintetico_e_linha_cortada(tmp_path):
+    d = tmp_path / "proj"; d.mkdir()
+    (d / "s.jsonl").write_text(
+        '{"type":"assistant","message":{"model":"claude-opus-5-5"}}\n'
+        '{"perTurnEffort":"max"}\n'
+        '{"type":"assistant","message":{"model":"<synthetic>"}}\n'
+        '{"type":"assistant","message":{"mo', encoding="utf-8")
+    assert descobrir(tmp_path) == ("claude-opus-5-5", "max")
+
+
+def test_modelo_esforco_sem_registro(tmp_path):
+    assert descobrir(tmp_path) == (None, None)
+
+
+def test_modelo_esforco_cli(tmp_path, dir_skill):
+    d = tmp_path / "proj"; d.mkdir()
+    (d / "s.jsonl").write_text('{"type":"assistant","message":{"model":"claude-opus-5-5"}}\n', encoding="utf-8")
+    saida = subprocess.run([sys.executable, str(dir_skill / "scripts" / "modelo_esforco.py"), str(tmp_path)],
+                           capture_output=True, text=True, encoding="utf-8", check=True)
+    assert saida.stdout.strip() == "claude-opus-5-5 ?"
+
+
+def test_skill_instalada_pela_juncao():
+    assert Path(r"C:\Users\Jorge\.claude\skills\resumo-questoes-erradas\SKILL.md").exists()

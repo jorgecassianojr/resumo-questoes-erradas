@@ -1,0 +1,109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documento inteiro (capa, mapa, véspera) — aprovado</title><style>body{margin:0;background:#f5f5f7;padding:2rem 1rem;font-family:"Segoe UI",system-ui,sans-serif;color:#1c2130}body>h2{max-width:960px;margin:0 auto .3rem}.subtitle{max-width:960px;margin:0 auto 1rem;color:#4a5266}</style></head><body><style>
+.dc{--ink:#1c2130;--ink-2:#4a5266;--ink-3:#7a8296;--linha:#dfe3ea;--linha-2:#eef0f4;
+  --acc:#1e6b52;--acc-bg:#e8f4ef;--acc-bd:#bcdccd;--t3:#8a4b00;--t3-bg:#fbf1e3;--t3-bd:#ecd2a9;
+  --erro:#9b2c2c;--ok:#1e6b52;--at:#8a5a00;
+  font:14.5px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);text-align:left;max-width:960px;margin:.6rem auto 0;background:#eceef3;border-radius:12px;padding:0 0 1rem;overflow:hidden;border:1px solid var(--linha)}
+.dc .topo{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.95);border-bottom:1px solid var(--linha);padding:.45rem .8rem;position:relative}
+.dc .topo .marca{flex:1;font-weight:700;font-size:.82rem}.dc .topo .marca small{display:block;font-weight:500;font-size:.68rem;color:var(--ink-3)}
+.dc .topo .pct{font-size:.75rem;background:var(--linha-2);border-radius:999px;padding:.15rem .55rem}
+.dc .btn{border:1px solid var(--linha);background:#fff;font-size:.72rem;font-weight:600;padding:.28rem .5rem;border-radius:7px}
+.dc .btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dc .prog{position:absolute;left:0;bottom:-1px;height:3px;width:34%;background:linear-gradient(90deg,var(--acc),var(--t3))}
+.dc .folha{background:#fff;margin:1rem auto 0;max-width:880px;border-radius:12px;border:1px solid var(--linha);overflow:hidden}
+.dc .capa{padding:2.2rem 2rem 1.6rem;position:relative;border-bottom:1px solid var(--linha)}
+.dc .capa::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--acc),#3f8f6f 55%,var(--t3))}
+.dc .sobre{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.dc h1{font-size:2.1rem;line-height:1.08;margin:.4rem 0 .5rem}
+.dc .sub{color:var(--ink-2);margin:0 0 1.1rem;max-width:60ch}
+.dc .partes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.dc .partes a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.7rem .85rem;text-decoration:none;color:inherit}
+.dc .partes b{display:block;font-size:.93rem}.dc .partes span{font-size:.76rem;color:var(--ink-2)}
+.dc .partes a.a b{color:var(--acc)}.dc .partes a.v b{color:var(--t3)}
+.dc .marcas{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.76rem;color:var(--ink-2);background:#fafbfd;border:1px dashed var(--linha);border-radius:8px;padding:.45rem .7rem}
+.dc .marcas .rt{font-weight:800;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dc s{color:var(--ink-3);text-decoration-color:var(--erro);text-decoration-thickness:2px}
+.dc .certo{color:var(--ok);font-weight:700}.dc .neg{color:var(--erro);font-weight:700}
+.dc .excecao{background:linear-gradient(transparent 52%,rgba(243,170,40,.38) 52%);text-decoration:underline;text-decoration-color:#c77700;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+.dc .dicas{margin-top:.8rem;font-size:.74rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.dc kbd{font:inherit;font-size:.68rem;border:1px solid var(--linha);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;background:#fff}
+.dc .cont{padding:1.4rem 2rem 1.6rem}
+.dc h2{font-size:1.3rem;margin:0 0 .7rem;padding:.45rem 0 .45rem .8rem;border-left:6px solid var(--acc);background:linear-gradient(90deg,var(--acc-bg),transparent 70%);border-radius:0 8px 8px 0}
+.dc p.definicao{padding:.55rem .85rem;border:1px solid var(--acc-bd);background:var(--acc-bg);border-radius:10px;margin:.4rem 0 .9rem;font-size:.92rem}
+.dc .peso{font-size:.72em;letter-spacing:.06em;font-weight:600;color:var(--ink-3)}.dc .peso.p3{color:var(--erro)}.dc .peso.p2{color:var(--at)}
+.dc .tema{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:1rem 0 .4rem;display:flex;align-items:center;gap:.5rem}
+.dc .tema::after{content:"";flex:1;height:1px;background:var(--linha)}
+.dc .mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.5rem}
+.dc .mapa a{display:flex;gap:.6rem;border:1px solid var(--linha);border-radius:10px;padding:.55rem .7rem;text-decoration:none;color:inherit;background:#fff}
+.dc .mapa .n{font-weight:800;color:var(--acc);font-size:.8rem;min-width:2rem}
+.dc .mapa b{display:block;font-size:.88rem}.dc .mapa small{color:var(--ink-3);font-size:.74rem}
+.dc .mapa .arm{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.05rem .4rem;margin-top:.25rem;margin-right:.25rem}
+.dc .arm.e{background:#fbe9e9;color:var(--erro);border:1px solid #ecc4c4}.dc .arm.d{background:#fff4dc;color:var(--at);border:1px solid #f0d9a3}
+.dc .ptitulo{margin:1.8rem 0 .6rem;padding:.9rem 1.1rem;border-radius:12px;color:#fff;background:var(--acc)}
+.dc .ptitulo.v{background:var(--t3)}
+.dc .ptitulo .num{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;display:block}
+.dc .ptitulo .nome{font-size:1.35rem;font-weight:700}
+.dc .ptitulo .desc{display:block;font-size:.8rem;opacity:.92;margin-top:.2rem}
+.dc .resto{font-size:.8rem;color:var(--ink-3);text-align:center;padding:.6rem;border:1px dashed var(--linha);border-radius:10px;margin:.5rem 0}
+.dc .vgrupo{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:.9rem 0 .3rem}
+.dc .checklist{list-style:none;padding:0;margin:0;counter-reset:cl}
+.dc .checklist li{position:relative;padding:.55rem .8rem .55rem 2.9rem;margin:.35rem 0;border:1px solid var(--linha);border-radius:10px;counter-increment:cl;font-size:.9rem}
+.dc .checklist li::before{content:counter(cl);position:absolute;left:.8rem;top:.55rem;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--t3);color:var(--t3);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
+.dc .checklist li.feito{background:#f4faf7;border-color:var(--acc-bd)}
+.dc .checklist li.feito::before{content:"✓";background:var(--acc);border-color:var(--acc);color:#fff}
+.dc .rod{font-size:.76rem;color:var(--ink-3);display:flex;justify-content:space-between;margin-top:.4rem}
+</style>
+
+<h2>O documento inteiro: o que fica em volta dos blocos</h2>
+<p class="subtitle">Montei com os 14 assuntos reais do seu caderno, consolidados. A sequência é: capa, mapa dos assuntos, os blocos aprovados (aqui resumidos) e, no fim, a Véspera da prova.</p>
+
+<div class="dc">
+  <div class="topo"><span class="btn">☰</span><div class="marca">Direito Administrativo · Revisão dos Erros<small>Revisão de questões · atos, controle, improbidade</small></div><span class="pct"><b>34%</b> lido</span><span class="btn">🔍 Buscar</span><span class="btn">🔖 Marcar aqui</span><span class="btn p">⎙ PDF A4</span><div class="prog"></div></div>
+
+  <div class="folha">
+    <div class="capa">
+      <div class="sobre">Direito Administrativo</div>
+      <h1>Revisão dos Erros</h1>
+      <p class="sub">Cada assunto começa pelo ponto exato em que você errou ou hesitou e vai até a regra que decide a questão.</p>
+      <div class="partes">
+        <a class="a" href="#"><b>Assuntos · 11 blocos</b><span>Do erro à regra: armadilhas, tabelas, "Não confunda", conexos e matadores.</span></a>
+        <a class="v" href="#"><b>Véspera da prova · 38 matadores</b><span>Todos os bulletpoints matadores num checklist marcável.</span></a>
+      </div>
+      <div class="marcas"><span class="rt">Como ler as marcas</span><span><s>trocado</s> <span class="certo">(correto)</span></span><span><span class="neg">não</span> / <span class="neg">nunca</span> em vermelho</span><span><span class="excecao">exceção</span> grifada e sublinhada</span></div>
+      <div class="dicas"><span><kbd>/</kbd> busca qualquer termo</span><span><kbd>M</kbd> marca onde parou</span><span>a leitura é retomada sozinha ao reabrir</span><span><kbd>PDF A4</kbd> imprime paginado</span></div>
+    </div>
+
+    <div class="cont">
+      <h2>Mapa dos assuntos</h2>
+      <p class="definicao">Os assuntos vêm em ordem didática e agrupados por tema. O peso mostra onde você mais escorregou: <span class="peso p3">●●●</span> três ou mais armadilhas, <span class="peso p2">●●</span> duas, <span class="peso">●</span> uma.</p>
+
+      <div class="tema">Princípios e poderes</div>
+      <div class="mapa">
+        <a href="#"><span class="n">1.1</span><span><b>Publicidade: publicar não basta <span class="peso">●</span></b><small>Publicação é só uma das formas de concretizar o princípio.</small><br><span class="arm e">1 armadilha</span></span></a>
+        <a href="#"><span class="n">1.2</span><span><b>Poder regulamentar <span class="peso">●</span></b><small>Limites do decreto regulamentar e do decreto autônomo.</small><br><span class="arm e">1 armadilha</span></span></a>
+      </div>
+      <div class="tema">Atos administrativos</div>
+      <div class="mapa">
+        <a href="#"><span class="n">2.1</span><span><b>O que é, o que não é e o que não se revoga <span class="peso p3">●●●</span></b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small><br><span class="arm e">3 armadilhas</span></span></a>
+        <a href="#"><span class="n">2.2</span><span><b>Anular, revogar, convalidar: prazos <span class="peso">●</span></b><small>Decadência de 5 anos e o primeiro pagamento.</small><br><span class="arm e">1 armadilha</span></span></a>
+      </div>
+      <div class="tema">Organização · Controle · Improbidade · Processo · Licitações</div>
+      <div class="resto">… mais 7 assuntos no mesmo formato (terceiro setor, autocontrole, TCU × improbidade, declaração de bens, remessa necessária na LIA, Lei 9.784, instrução da licitação). Um item vindo do export de dúvidas aparece assim: <span class="arm d">1 dúvida</span></div>
+
+      <div class="ptitulo"><span class="num">Assuntos</span><span class="nome">Do erro à regra</span><span class="desc">Os 11 blocos no formato aprovado.</span></div>
+      <div class="resto">[ blocos 1.1 a 7.1, no modelo A consolidado ]</div>
+
+      <div class="ptitulo v"><span class="num">Fechamento</span><span class="nome">Véspera da prova</span><span class="desc">Todos os matadores, agrupados por assunto. Clique para marcar o que você já domina; o progresso fica salvo.</span></div>
+      <div class="vgrupo">2.1 · Ato administrativo</div>
+      <ul class="checklist">
+        <li class="feito"><strong>Sanção e veto</strong>: atos políticos, <span class="neg">nunca</span> atos administrativos de controle.</li>
+        <li><strong>Certidão e atestado</strong>: enunciativos, <span class="neg">não</span> são atos propriamente ditos e <span class="neg">não</span> se revogam.</li>
+      </ul>
+      <div class="vgrupo">2.2 · Anular, revogar, convalidar</div>
+      <ul class="checklist">
+        <li><strong>Decadência</strong>: 5 anos para anular ato favorável, <span class="excecao">salvo comprovada má-fé</span>; com efeitos contínuos, conta do 1º pagamento.</li>
+      </ul>
+      <div class="rod"><span>1 de 38 dominados</span><span class="btn">Limpar marcações</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

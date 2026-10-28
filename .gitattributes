@@ -1,0 +1,2 @@
+# Guardar os arquivos byte a byte (as amostras e os exports são comparados assim nos testes)
+* -text

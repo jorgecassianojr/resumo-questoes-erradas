@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}} · Resumo de questões</title>
+<style>
+:root{
+  --ink:#1c2130; --ink-2:#4a5266; --ink-3:#7a8296;
+  --paper:#ffffff; --bg:#eceef3; --linha:#dfe3ea; --linha-2:#eef0f4;
+  /* cor de destaque da parte (verde por padrão; muda pela paleta das partes, no fim do CSS) */
+  --acc:#1e6b52; --acc-bg:#e8f4ef; --acc-bd:#bcdccd;
+  --t3:#8a4b00;
+  --nc:#9b2c2c; --nc-bg:#fbeeee; --nc-bd:#ecc4c4;
+  --regra:#1f4e79; --regra-bg:#eaf1f9; --regra-bd:#c3d5ea;
+  --at:#8a5a00; --at-bg:#fff7e6; --at-bd:#f0d9a3;
+  --num:#5b3a9c; --num-bg:#f1ecfa; --num-bd:#d5c7ee;
+  --ok:#1e6b52; --erro:#9b2c2c;
+  --marc:#f3d24a;
+  --fs:clamp(14.5px,1vw + 11px,16.5px);
+  --barra:48px; --sidebar:270px; --folha-max:1040px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;padding-top:var(--barra)}
+a{color:var(--acc)}
+
+/* ---------- BARRA SUPERIOR ---------- */
+#topo{position:fixed;inset:0 0 auto 0;height:var(--barra);z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:.5rem;padding:0 calc(.75rem + env(safe-area-inset-right)) 0 calc(.75rem + env(safe-area-inset-left))}
+#topo .marca{font-weight:700;font-size:.86rem;letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#topo .marca small{display:block;font-weight:500;font-size:.7rem;color:var(--ink-3);line-height:1.1}
+#topo .pct{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-2);background:var(--linha-2);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+#topo .pct b{color:var(--ink)}
+#topo .ferramentas{display:flex;gap:.3rem;align-items:center}
+.btn{appearance:none;border:1px solid var(--linha);background:#fff;color:var(--ink);font:inherit;font-size:.78rem;font-weight:600;padding:.34rem .6rem;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;line-height:1;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--linha-2);border-color:#cfd5df}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn.primario{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primario:hover{background:#2a3145}
+.btn.ativo{background:var(--marc);border-color:#d9b92c;color:#3a2f00}
+.btn .ico{font-size:.95rem;line-height:1}
+.btn .txt{display:inline}
+#btnIrMarcador[hidden]{display:none}
+#progresso{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--t3));transition:width .12s linear}
+
+/* ---------- LAYOUT: SUMÁRIO + FOLHA ---------- */
+.layout{display:flex;justify-content:center;gap:1.4rem;padding:1.4rem calc(.6rem + env(safe-area-inset-right)) 4rem calc(.6rem + env(safe-area-inset-left))}
+.sidebar{width:var(--sidebar);flex:none;position:sticky;top:calc(var(--barra) + 1.4rem);max-height:calc(100vh - var(--barra) - 2.8rem);overflow:auto;background:var(--paper);border:1px solid var(--linha);border-radius:12px;padding:.9rem .8rem;font-size:.8rem}
+.sidebar h4{margin:.2rem 0 .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sidebar .toc-grupo{margin-bottom:.4rem}
+.sidebar .parte{margin:.8rem 0 .3rem;font-weight:700;font-size:.78rem;padding:.25rem .5rem;border-radius:6px;color:#fff;background:var(--acc)}
+.sidebar .toc-tema{margin:.55rem .5rem .15rem;font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sidebar ul{list-style:none;margin:0;padding:0}
+.sidebar li a{display:block;color:var(--ink-2);text-decoration:none;padding:.22rem .5rem;border-radius:6px;border-left:3px solid transparent}
+.sidebar li a:hover{background:var(--linha-2);color:var(--ink)}
+.sidebar li a.atual{background:var(--acc-bg);color:var(--acc);border-left-color:var(--acc);font-weight:600}
+.sidebar .lido{margin-top:.8rem;padding-top:.6rem;border-top:1px solid var(--linha);font-size:.72rem;color:var(--ink-3)}
+.sidebar .lido i{display:block;height:5px;background:var(--linha-2);border-radius:3px;margin-top:.3rem;overflow:hidden}
+.sidebar .lido i b{display:block;height:100%;width:0;background:var(--acc)}
+#fundoMenu{display:none}
+.folha{width:100%;max-width:var(--folha-max);background:var(--paper);border:1px solid var(--linha);border-radius:12px;box-shadow:0 1px 2px rgba(20,25,40,.05),0 12px 40px -20px rgba(20,25,40,.25);position:relative;min-width:0}
+.conteudo{padding:clamp(1.1rem,3vw,2.6rem) clamp(1rem,4vw,3rem) 3rem}
+
+@media (max-width:1100px){
+  .sidebar{position:fixed;top:var(--barra);left:0;bottom:0;max-height:none;width:min(84vw,320px);border-radius:0 12px 12px 0;transform:translateX(-105%);transition:transform .22s ease;z-index:45;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  body.menu-aberto .sidebar{transform:none}
+  #fundoMenu{position:fixed;inset:var(--barra) 0 0 0;background:rgba(20,25,40,.35);z-index:44}
+  body.menu-aberto #fundoMenu{display:block}
+  .layout{gap:0}
+}
+@media (max-width:900px){
+  .layout{padding:0}
+  .folha{border:0;border-radius:0;box-shadow:none;max-width:none}
+}
+@media (max-width:640px){
+  .btn .txt{display:none}
+  .btn{padding:.4rem .5rem}
+  #topo .marca small{display:none}
+  #topo .pct{font-size:.72rem}
+}
+
+/* ---------- CAPA ---------- */
+.capa{padding:clamp(2rem,6vw,4.5rem) clamp(1.2rem,5vw,3.5rem) clamp(1.6rem,4vw,3rem);border-bottom:1px solid var(--linha);position:relative;overflow:hidden;border-radius:12px 12px 0 0}
+.capa::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,#1e6b52,#3f8f6f 55%,#8a4b00)}
+.capa .sobre{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.capa h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;margin:.5rem 0 .6rem;letter-spacing:-.01em}
+.capa .sub{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--ink-2);max-width:60ch;margin:0 0 1.4rem}
+.capa .partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;margin-top:1.2rem}
+.capa .partes a{display:block;text-decoration:none;color:inherit;border:1px solid var(--linha);border-radius:10px;padding:.8rem .9rem;background:#fff}
+.capa .partes a b{display:block;font-size:.95rem;margin-bottom:.15rem;color:var(--acc)}
+.capa .partes a span{font-size:.78rem;color:var(--ink-2)}
+.capa .partes a:hover{border-color:#bcc4d2}
+.capa .marcas{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.8rem;color:var(--ink-2);background:#fafbfd;border:1px dashed var(--linha);border-radius:8px;padding:.5rem .75rem}
+.capa .marcas .rt{font-weight:800;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+/* na legenda o riscado é um <s> simples: assim o primeiro s.trocado do documento é sempre de um bloco */
+.capa .marcas s{color:var(--ink-3);text-decoration-color:var(--erro);text-decoration-thickness:2px}
+.capa .dicas{margin-top:.9rem;font-size:.78rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.capa .dicas kbd{font:inherit;font-size:.7rem;border:1px solid var(--linha);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;background:#fff}
+
+/* ---------- TIPOGRAFIA DO CONTEÚDO ---------- */
+.conteudo h2{font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.2;margin:2.6rem 0 .9rem;padding:.55rem 0 .55rem .9rem;border-left:6px solid var(--acc);background:linear-gradient(90deg,var(--acc-bg),transparent 70%);border-radius:0 8px 8px 0;letter-spacing:-.005em;scroll-margin-top:calc(var(--barra) + var(--busca-h,0px) + .8rem)}
+.conteudo h2:first-of-type{margin-top:.4rem}
+.conteudo h4{font-size:.98rem;margin:1.2rem 0 .35rem}
+.conteudo h4.fechar{color:var(--acc)}
+.conteudo p{margin:.5rem 0}
+.peso{font-size:.72em;letter-spacing:.06em;vertical-align:middle;margin-left:.35rem;color:var(--ink-3);font-weight:600}
+.peso.p3{color:var(--erro)} .peso.p2{color:var(--at)}
+.tag{font-size:.74rem;color:var(--ink-3);font-weight:600;margin:-.5rem 0 .6rem .95rem}
+p.definicao{font-size:1.02rem;padding:.7rem 1rem;border:1px solid var(--acc-bd);background:var(--acc-bg);border-radius:10px;margin:.5rem 0 1rem}
+.bullets{margin:.4rem 0 .9rem;padding-left:1.2rem}
+.bullets li{margin:.3rem 0;padding-left:.15rem}
+.bullets li::marker{color:var(--acc)}
+
+/* ---------- TÍTULOS DE PARTE E DE TEMA (gerados pelo montar.py) ---------- */
+.parte-titulo{margin:3.2rem 0 .4rem;padding:1.1rem 1.2rem;border-radius:12px;color:#fff;background:var(--acc);display:flex;flex-direction:column;gap:.15rem;scroll-margin-top:calc(var(--barra) + var(--busca-h,0px) + .8rem)}
+.parte-titulo .num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.parte-titulo .nome{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:700;line-height:1.15}
+.parte-titulo .desc{font-size:.85rem;opacity:.92;margin-top:.3rem;max-width:70ch}
+.tema-titulo{display:flex;align-items:center;gap:.6rem;margin:3rem 0 .2rem;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);scroll-margin-top:calc(var(--barra) + var(--busca-h,0px) + .8rem)}
+.tema-titulo::after{content:"";flex:1;height:2px;background:var(--acc-bd)}
+.tema-titulo .num{background:var(--acc);color:#fff;border-radius:999px;padding:.12rem .55rem;letter-spacing:.04em}
+.parte-titulo + .tema-titulo{margin-top:1.6rem}
+.tema-titulo + h2{margin-top:.9rem}
+
+/* ---------- ETIQUETAS (chips) ---------- */
+.chip{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .42rem;border-radius:999px;vertical-align:middle;margin-right:.35rem;white-space:nowrap}
+.chip.erro{background:#fbe9e9;color:var(--erro);border:1px solid #ecc4c4}
+.chip.duvida{background:#fff4dc;color:var(--at);border:1px solid var(--at-bd)}
+.chip.regra{background:var(--num-bg);color:var(--num);border:1px solid var(--num-bd)}
+.chip.ok{background:#e3f3ec;color:var(--ok);border:1px solid #b9dfcc}
+
+/* ---------- MARCAS DE LEITURA ---------- */
+.neg{color:var(--erro);font-weight:700}
+s.trocado{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--erro);text-decoration-thickness:2px}
+.certo{color:var(--ok);font-weight:700}
+.excecao{background:linear-gradient(transparent 52%,rgba(243,170,40,.38) 52%);text-decoration:underline;text-decoration-color:#c77700;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600;padding:0 .1em}
+.destaque{background:linear-gradient(transparent 55%,rgba(30,107,82,.2) 55%);font-weight:600;padding:0 .1em}
+mark{background:#fff0a0;color:inherit;border-radius:2px;padding:0 .1em}
+.porque{font-size:.9rem;color:var(--ink);background:var(--regra-bg);border-left:3px solid var(--regra);border-radius:0 8px 8px 0;padding:.35rem .6rem;margin:.35rem 0 .1rem!important}
+.porque b{display:inline-block;background:var(--regra);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .45rem;border-radius:999px;margin-right:.45rem;vertical-align:middle}
+
+/* ---------- ONDE VOCÊ ERROU (cartão de itens) ---------- */
+.erro-card{border:1px solid var(--nc-bd);border-left:5px solid var(--nc);background:linear-gradient(90deg,#fdf3f3,#fff 85%);border-radius:10px;padding:.65rem .95rem .3rem;margin:.4rem 0 1rem}
+.erro-card .t{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nc);margin-bottom:.2rem}
+.erro-card ol{list-style:none;margin:0;padding:0;counter-reset:e}
+.erro-card li{counter-increment:e;position:relative;padding:.5rem 0 .5rem 2.1rem;border-top:1px dashed var(--nc-bd)}
+.erro-card li:first-child{border-top:0}
+.erro-card li::before{content:counter(e);position:absolute;left:0;top:.5rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--nc);color:#fff;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.erro-card li p{margin:.1rem 0}
+
+/* ---------- TABELAS ---------- */
+.tabela-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.8rem 0 1.2rem;border:1px solid var(--linha);border-radius:10px;background:#fff}
+.tab{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.4;min-width:520px}
+.tab caption{caption-side:top;text-align:left;font-weight:700;font-size:.8rem;letter-spacing:.02em;padding:.55rem .8rem;color:var(--acc);background:var(--acc-bg);border-bottom:1px solid var(--acc-bd)}
+.tab th,.tab td{padding:.5rem .7rem;border-bottom:1px solid var(--linha-2);border-right:1px solid var(--linha-2);vertical-align:top;text-align:left}
+.tab th:last-child,.tab td:last-child{border-right:0}
+.tab thead th{background:#f6f7fa;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);border-bottom:2px solid var(--linha)}
+.tab tbody th{font-weight:700;background:#fbfbfd;width:22%}
+.tab tbody tr:last-child td,.tab tbody tr:last-child th{border-bottom:0}
+.tab tbody tr:nth-child(even) td{background:#fcfcfd}
+.tab-exp caption{color:var(--acc)}
+.tab-comp caption{color:var(--num);background:var(--num-bg);border-bottom-color:var(--num-bd)}
+.tab-comp thead th:not(:first-child){color:var(--num)}
+
+/* ---------- CAIXAS ---------- */
+.box{margin:1rem 0 1.2rem;padding:.7rem .95rem .65rem;border:1px solid var(--bx-bd);background:var(--bx-bg);border-left-width:5px;border-radius:10px}
+.box .box-t{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bx);margin-bottom:.25rem}
+.box p{margin:.3rem 0}
+.box .bullets{margin:.3rem 0 .2rem}
+.box-regra{--bx:var(--regra);--bx-bg:var(--regra-bg);--bx-bd:var(--regra-bd)}
+.box-nc{--bx:var(--nc);--bx-bg:var(--nc-bg);--bx-bd:var(--nc-bd)}
+.box-atencao{--bx:var(--at);--bx-bg:var(--at-bg);--bx-bd:var(--at-bd)}
+.box-numeros{--bx:var(--num);--bx-bg:var(--num-bg);--bx-bd:var(--num-bd)}
+
+/* ---------- BULLETPOINTS MATADORES ---------- */
+.matadores{margin:1.3rem 0 .4rem;border-radius:12px;background:#1c2130;color:#eef0f4;padding:.85rem 1.1rem .6rem}
+.matadores .t{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d24a;margin-bottom:.2rem}
+.matadores ul{list-style:none;padding:0;margin:0}
+.matadores li{position:relative;padding:.45rem 0 .45rem 1.6rem;border-top:1px solid rgba(255,255,255,.1)}
+.matadores li:first-child{border-top:0}
+.matadores li::before{content:"➜";position:absolute;left:.15rem;color:#f3d24a}
+.matadores strong{color:#ffe58a}
+.matadores .neg{color:#ff9d9d}
+.matadores .excecao{background:rgba(243,210,74,.22);text-decoration-color:#f3d24a;color:#fff}
+
+/* ---------- MAPA DOS ASSUNTOS (gerado pelo montar.py) ---------- */
+.mapa-disciplina{margin:1.6rem 0 .2rem;padding-bottom:.25rem;font-weight:800;font-size:.95rem;color:var(--acc);border-bottom:2px solid var(--acc-bd)}
+.mapa-tema{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:1.1rem 0 .45rem;display:flex;align-items:center;gap:.5rem}
+.mapa-tema::after{content:"";flex:1;height:1px;background:var(--linha)}
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.55rem;margin:0 0 .6rem}
+.mapa a{display:flex;gap:.6rem;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--linha);border-radius:10px;padding:.6rem .75rem;background:#fff}
+.mapa a:hover{border-color:#bcc4d2;background:#fbfbfd}
+.mapa .n{font-weight:800;color:var(--acc);font-size:.82rem;min-width:2.2rem}
+.mapa b{display:block;font-size:.9rem}
+.mapa small{color:var(--ink-3);font-size:.76rem}
+.arm{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.05rem .4rem;margin-top:.3rem;margin-right:.25rem}
+.arm.e{background:#fbe9e9;color:var(--erro);border:1px solid #ecc4c4}
+.arm.d{background:#fff4dc;color:var(--at);border:1px solid var(--at-bd)}
+
+/* ---------- VÉSPERA DA PROVA (gerada pelo montar.py) ---------- */
+/* numeração contínua: o contador nasce no título da véspera e passa por todas as listas */
+#parte-vespera{counter-reset:cl}
+.vgrupo{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:1.1rem 0 .3rem}
+.parte-titulo + .vgrupo{margin-top:1.4rem}
+.checklist{list-style:none;padding:0;margin:0 0 .6rem}
+.checklist li{position:relative;padding:.6rem .9rem .6rem 3.1rem;margin:.4rem 0;border:1px solid var(--linha);border-radius:10px;background:#fff;counter-increment:cl;cursor:pointer;transition:background .15s}
+.checklist li:hover{border-color:var(--acc-bd)}
+.checklist li::before{content:counter(cl);position:absolute;left:.85rem;top:.6rem;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--acc);color:var(--acc);font-weight:800;font-size:.74rem;display:flex;align-items:center;justify-content:center;background:#fff}
+.checklist li.feito{background:#f4faf7;border-color:#bcdccd}
+.checklist li.feito::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}
+.checklist li.feito strong{color:var(--ok)}
+.checklist-rodape{margin-top:.6rem;font-size:.8rem;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.checklist-rodape button{font-size:.75rem}
+
+/* ---------- MARCADOR / AVISOS ---------- */
+.conteudo > .marcado{background:linear-gradient(90deg,rgba(243,210,74,.28),rgba(243,210,74,.06));box-shadow:-10px 0 0 rgba(243,210,74,.28),10px 0 0 rgba(243,210,74,.28);border-radius:6px;position:relative}
+.conteudo > .marcado::after{content:"Parei aqui";position:absolute;right:-6px;top:-.95rem;background:var(--marc);color:#3a2f00;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.14rem .5rem;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+body.modo-marcar .conteudo > *{cursor:crosshair}
+body.modo-marcar .conteudo > *:hover{outline:2px dashed var(--marc);outline-offset:4px;border-radius:6px}
+#aviso{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-size:.82rem;padding:.6rem .9rem;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:.7rem;z-index:60;max-width:min(92vw,560px);transition:opacity .2s,transform .2s}
+#aviso.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#aviso button{appearance:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:.76rem;font-weight:600;padding:.28rem .55rem;border-radius:7px;cursor:pointer;white-space:nowrap}
+#aviso button:hover{background:rgba(255,255,255,.12)}
+.rodape{border-top:1px solid var(--linha);padding:1rem clamp(1rem,4vw,3rem) 1.4rem;font-size:.76rem;color:var(--ink-3)}
+
+/* ---------- BUSCA ---------- */
+#buscaPainel{position:fixed;top:var(--barra);left:0;right:0;z-index:48;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linha);box-shadow:0 10px 28px -18px rgba(20,25,40,.4)}
+#buscaPainel[hidden]{display:none}
+.busca-linha{display:flex;align-items:center;gap:.35rem;max-width:880px;margin:0 auto;padding:.45rem calc(.75rem + env(safe-area-inset-right)) .35rem calc(.75rem + env(safe-area-inset-left))}
+#buscaInput{flex:1;min-width:0;font:inherit;font-size:16px;padding:.36rem .65rem;border:1px solid #cfd5df;border-radius:8px;background:#fff;color:var(--ink)}
+#buscaInput:focus{outline:2px solid var(--regra);outline-offset:1px}
+#buscaInput::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#buscaConta{font-size:.74rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.2rem;text-align:center}
+.busca-escopo{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;max-width:880px;margin:0 auto;padding:0 calc(.75rem + env(safe-area-inset-right)) .45rem calc(.75rem + env(safe-area-inset-left))}
+.busca-escopo button{appearance:none;border:1px solid var(--linha);background:#fff;font:inherit;font-size:.72rem;font-weight:600;padding:.18rem .55rem;border-radius:999px;cursor:pointer;color:var(--ink-2)}
+.busca-escopo button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.busca-escopo button i{font-style:normal;opacity:.7;margin-left:.3rem;font-variant-numeric:tabular-nums}
+.busca-escopo .dica{margin-left:auto;font-size:.7rem;color:var(--ink-3)}
+#buscaLista{list-style:none;margin:0 auto;padding:.1rem calc(.75rem + env(safe-area-inset-right)) .6rem calc(.75rem + env(safe-area-inset-left));max-width:880px;max-height:min(46vh,420px);overflow:auto;border-top:1px solid var(--linha-2)}
+#buscaLista[hidden]{display:none}
+#buscaLista .grupo{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:.6rem 0 .15rem;color:var(--ink-3)}
+#buscaLista .grupo.g-assuntos{color:var(--ok)} #buscaLista .grupo.g-vespera{color:var(--t3)}
+#buscaLista button{display:block;width:100%;text-align:left;appearance:none;border:0;border-left:3px solid transparent;background:none;font:inherit;font-size:.8rem;color:var(--ink-2);padding:.28rem .55rem;border-radius:0 6px 6px 0;cursor:pointer;line-height:1.35}
+#buscaLista button:hover,#buscaLista button.atual{background:var(--linha-2);color:var(--ink);border-left-color:#e07b00}
+#buscaLista b{background:#ffe1b3;color:var(--ink);border-radius:2px;padding:0 .1em}
+#buscaLista .vazio{font-size:.8rem;color:var(--ink-3);padding:.6rem 0}
+mark.busca{background:#ffe1b3;color:inherit;border-radius:2px;padding:0;box-shadow:0 0 0 1px #f0bd72}
+mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
+.sidebar li a .n-busca{float:right;font-size:.66rem;font-weight:800;line-height:1.5;background:#ffe1b3;color:#7a3e00;border-radius:999px;padding:0 .42rem;margin-left:.3rem}
+@media (max-width:640px){ .busca-escopo .dica{display:none} #buscaConta{min-width:3.4rem} }
+
+/* ---------- PALETA DAS PARTES ----------
+   .cor-1 a .cor-6 e .vespera definem a cor de destaque no próprio elemento (cartão da capa,
+   grupo do sumário, grade do mapa). No título de parte, valem também para tudo o que vem
+   depois dele em main.conteudo (regra "~ *"). Quando dois títulos de parte precedem um
+   elemento, vence a regra que está por último aqui: por isso as cores seguem a ordem das
+   partes no documento (a disciplina i usa cor-i) e a véspera fica por último. */
+.cor-1,.parte-titulo.cor-1,.parte-titulo.cor-1 ~ *{--acc:#1e6b52;--acc-bg:#e8f4ef;--acc-bd:#bcdccd}
+.cor-2,.parte-titulo.cor-2,.parte-titulo.cor-2 ~ *{--acc:#0f6674;--acc-bg:#e6f2f4;--acc-bd:#b8d8dd}
+.cor-3,.parte-titulo.cor-3,.parte-titulo.cor-3 ~ *{--acc:#2f5d8a;--acc-bg:#eaf0f7;--acc-bd:#c3d2e3}
+.cor-4,.parte-titulo.cor-4,.parte-titulo.cor-4 ~ *{--acc:#4b5563;--acc-bg:#eff1f3;--acc-bd:#cdd1d7}
+.cor-5,.parte-titulo.cor-5,.parte-titulo.cor-5 ~ *{--acc:#7a3b69;--acc-bg:#f5ecf2;--acc-bd:#dcc5d6}
+.cor-6,.parte-titulo.cor-6,.parte-titulo.cor-6 ~ *{--acc:#3f6212;--acc-bg:#eef3e6;--acc-bd:#cbd8b9}
+.vespera,.parte-titulo.vespera,.parte-titulo.vespera ~ *{--acc:#8a4b00;--acc-bg:#fbf1e3;--acc-bd:#ecd2a9}
+
+/* ---------- IMPRESSÃO A4 ---------- */
+@media print{
+  @page{size:A4;margin:15mm 14mm 16mm 14mm}
+  :root{--fs:10pt}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  body{font-size:10pt;line-height:1.4;color:#000}
+  #topo,#aviso,.sidebar,#fundoMenu,.rodape,.no-print,.checklist-rodape,.capa .dicas,#buscaPainel{display:none!important}
+  mark.busca,mark.busca.atual{background:none!important;box-shadow:none!important;color:inherit!important}
+  .layout{display:block;padding:0}
+  .folha{max-width:none;border:0;border-radius:0;box-shadow:none}
+  .conteudo{padding:0}
+  .capa{padding:40mm 0 0;border:0;border-radius:0;page-break-after:always;break-after:page;min-height:0}
+  .capa::before{display:none}
+  .capa h1{font-size:30pt}
+  .capa .partes a{border:1px solid #bbb}
+  .parte-titulo{page-break-before:always;break-before:page;margin-top:0;border-radius:6px}
+  #parte-d1{page-break-before:auto;break-before:auto;margin-top:1.6rem}
+  .conteudo h2{page-break-after:avoid;break-after:avoid;margin-top:1.4rem;font-size:15pt}
+  .conteudo h2 + *,.tema-titulo + *,.vgrupo + *{page-break-before:avoid;break-before:avoid}
+  .tema-titulo,.vgrupo,.mapa-tema,.mapa-disciplina,.conteudo h4{page-break-after:avoid;break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .tabela-scroll{overflow:visible;border-radius:4px;margin:.5rem 0 .8rem;page-break-inside:auto}
+  .tab{min-width:0;font-size:8.6pt;width:100%;table-layout:auto}
+  .tab th,.tab td{padding:.28rem .4rem}
+  .tab thead{display:table-header-group}
+  .tab caption{padding:.3rem .5rem;font-size:8.2pt}
+  .tab tr{page-break-inside:avoid;break-inside:avoid}
+  .box,p.definicao,.mapa a,.checklist li,.erro-card li,.matadores li{page-break-inside:avoid;break-inside:avoid}
+  .box{margin:.55rem 0 .7rem;padding:.45rem .7rem .4rem;border-radius:4px}
+  .mapa{grid-template-columns:1fr 1fr;gap:.35rem}
+  .checklist li{padding:.4rem .6rem .4rem 2.4rem;margin:.3rem 0;cursor:default}
+  .checklist li::before{width:1.3rem;height:1.3rem;top:.4rem;left:.6rem;font-size:7.5pt}
+  .checklist li.feito{background:#fff;border-color:#bbb}
+  .checklist li.feito::before{content:counter(cl);background:#fff;color:var(--acc);border-color:var(--acc)}
+  .checklist li.feito strong{color:inherit}
+  .conteudo > .marcado{background:none;box-shadow:none;border-left:3px solid #bbb;padding-left:.4rem}
+  .conteudo > .marcado::after{display:none}
+  .matadores,.chip,.arm,.porque,.porque b,.parte-titulo,.erro-card li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-doc-id="{{DOC_ID}}">
+
+<header id="topo" role="toolbar" aria-label="Ferramentas de leitura">
+  <button class="btn" id="btnMenu" title="Sumário" aria-label="Abrir sumário"><span class="ico">☰</span></button>
+  <div class="marca">{{TITULO}}<small>Revisão de questões · {{MARCA_SUB}}</small></div>
+  <div class="pct" id="pctBox" title="Percentual do documento já rolado"><b id="pct">0%</b> lido</div>
+  <div class="ferramentas">
+    <button class="btn" id="btnBusca" title="Buscar no resumo (tecla /)" aria-label="Buscar no resumo" aria-expanded="false" aria-controls="buscaPainel"><span class="ico">🔍</span><span class="txt">Buscar</span></button>
+    <button class="btn" id="btnIrMarcador" title="Ir ao ponto onde você parou" hidden><span class="ico">⤵</span><span class="txt">Ir ao marcador</span></button>
+    <button class="btn" id="btnMarcar" title="Marcar onde parou (tecla M). Clique e depois toque no trecho, ou dê dois cliques direto no trecho."><span class="ico">🔖</span><span class="txt">Marcar aqui</span></button>
+    <button class="btn primario" id="btnPdf" title="Imprimir / salvar em PDF (A4)"><span class="ico">⎙</span><span class="txt">PDF A4</span></button>
+  </div>
+  <div id="progresso" aria-hidden="true"></div>
+</header>
+<div id="buscaPainel" role="search" hidden>
+  <div id="buscaFixa">
+    <div class="busca-linha">
+      <input id="buscaInput" type="search" placeholder="Buscar termo, sigla, número…" aria-label="Termo a buscar" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span id="buscaConta" aria-live="polite"></span>
+      <button class="btn" id="buscaAnt" title="Anterior (Shift+Enter)" aria-label="Resultado anterior">▲</button>
+      <button class="btn" id="buscaProx" title="Próximo (Enter)" aria-label="Próximo resultado">▼</button>
+      <button class="btn" id="buscaVerLista" title="Mostrar ou ocultar a lista de resultados" aria-pressed="false">Lista</button>
+      <button class="btn" id="buscaFechar" title="Fechar (Esc)" aria-label="Fechar busca">✕</button>
+    </div>
+    <div class="busca-escopo" id="buscaEscopo">
+      <button type="button" data-filtro="tudo" aria-pressed="true">Tudo<i></i></button>
+      <button type="button" data-filtro="assuntos" aria-pressed="false">Assuntos<i></i></button>
+      <button type="button" data-filtro="vespera" aria-pressed="false">Véspera<i></i></button>
+      <span class="dica">ignora acentos e maiúsculas · Enter próximo · Esc fecha</span>
+    </div>
+  </div>
+  <ul id="buscaLista" hidden></ul>
+</div>
+<div id="fundoMenu"></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Sumário">
+  <h4>Sumário</h4>
+  <ul><li><a href="#mapa">Mapa dos assuntos</a></li></ul>
+  {{TOC}}
+  <div class="lido">Progresso de leitura<i><b id="lidoBarra"></b></i></div>
+</nav>
+
+<div class="folha">
+<div class="capa">
+  <div class="sobre">{{DISCIPLINA}}</div>
+  <h1>{{TITULO}}</h1>
+  <p class="sub">{{SUBTITULO}}</p>
+  <div class="partes">{{CAPA_CARTOES}}</div>
+  <div class="marcas"><span class="rt">Como ler as marcas</span><span><s>trocado</s> <span class="certo">(correto)</span></span><span><span class="neg">não</span> / <span class="neg">nunca</span> em vermelho</span><span><span class="excecao">exceção</span> grifada e sublinhada</span></div>
+  <div class="dicas no-print">
+    <span><kbd>/</kbd> busca qualquer termo</span><span><kbd>M</kbd> marca onde parou</span><span>dois cliques em um trecho também marcam</span><span>a leitura é retomada sozinha ao reabrir</span><span><kbd>PDF A4</kbd> imprime paginado</span>
+  </div>
+</div>
+
+<main class="conteudo">
+
+<h2 id="mapa">Mapa dos assuntos</h2>
+<p class="definicao">Os assuntos vêm em ordem didática, agrupados por tema. O peso mostra quantos pontos de cada assunto pegaram você: <span class="peso p3">●●●</span> três ou mais, <span class="peso p2">●●</span> dois, <span class="peso">●</span> um.</p>
+{{MAPA}}
+
+{{ASSUNTOS}}
+
+{{VESPERA}}
+<div class="checklist-rodape no-print"><span id="clStatus">0 de {{N_MATADORES}} dominados</span><button class="btn" id="clReset">Limpar marcações</button></div>
+
+</main>
+<div class="rodape">Revisão de questões · {{TITULO}}. Marcador de leitura, retomada automática e checklist ficam salvos no navegador em que este arquivo foi aberto.</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var docId = document.body.getAttribute('data-doc-id') || 'resumo';
+  var K = 'resumo:' + docId + ':';
+  var mem = {};
+  function get(k){ try{ var v = localStorage.getItem(K+k); return v===null? (mem[k]===undefined?null:mem[k]) : v; }catch(e){ return mem[k]===undefined?null:mem[k]; } }
+  function set(k,v){ mem[k]=v; try{ localStorage.setItem(K+k,v); }catch(e){} }
+  function del(k){ delete mem[k]; try{ localStorage.removeItem(K+k); }catch(e){} }
+  var storageOk = (function(){ try{ localStorage.setItem(K+'_t','1'); localStorage.removeItem(K+'_t'); return true; }catch(e){ return false; } })();
+
+  // todo elemento de conteúdo é filho direto de main.conteudo: marcador, retomada e busca usam essa lista
+  var conteudo = document.querySelector('.conteudo');
+  var blocos = Array.prototype.slice.call(conteudo.children);
+  var barra = document.getElementById('topo');
+  var alturaBarra = function(){ var pb = document.getElementById('buscaPainel'); return barra.offsetHeight + (pb && !pb.hidden ? document.getElementById('buscaFixa').offsetHeight : 0) + 8; };
+
+  /* ---------- progresso ---------- */
+  var prog = document.getElementById('progresso'), pct = document.getElementById('pct'), lidoBarra = document.getElementById('lidoBarra');
+  function progresso(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max>0 ? Math.min(100, Math.max(0, Math.round(h.scrollTop / max * 100))) : 100;
+    prog.style.width = p+'%'; pct.textContent = p+'%'; lidoBarra.style.width = p+'%';
+    return p;
+  }
+
+  /* ---------- bloco no topo da tela ---------- */
+  function blocoNoTopo(){
+    var y = alturaBarra() + 4, melhor = null, melhorD = Infinity;
+    for(var i=0;i<blocos.length;i++){
+      var r = blocos[i].getBoundingClientRect();
+      if(r.bottom < y) continue;
+      var d = Math.abs(r.top - y);
+      if(d < melhorD){ melhorD = d; melhor = i; }
+      if(r.top > y) break;
+    }
+    return melhor;
+  }
+  function rolarPara(el, suave){
+    var top = el.getBoundingClientRect().top + window.pageYOffset - alturaBarra() - 6;
+    window.scrollTo({top: top, behavior: suave? 'smooth' : 'auto'});
+  }
+  function assinatura(el){ return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60); }
+
+  /* ---------- aviso (toast) ---------- */
+  var aviso = document.getElementById('aviso'), avisoT;
+  function mostrarAviso(html, botoes, ms){
+    aviso.innerHTML = '<span>'+html+'</span>';
+    (botoes||[]).forEach(function(b){ var bt=document.createElement('button'); bt.textContent=b[0]; bt.onclick=function(){ esconderAviso(); b[1](); }; aviso.appendChild(bt); });
+    aviso.classList.add('on'); clearTimeout(avisoT);
+    if(ms) avisoT = setTimeout(esconderAviso, ms);
+  }
+  function esconderAviso(){ aviso.classList.remove('on'); }
+
+  /* ---------- marcador manual ---------- */
+  var btnMarcar = document.getElementById('btnMarcar'), btnIr = document.getElementById('btnIrMarcador');
+  var modoMarcar = false;
+  function marcadorAtual(){ return document.querySelector('.conteudo > .marcado'); }
+  function aplicarMarcador(idx, silencioso){
+    var atual = marcadorAtual(); if(atual) atual.classList.remove('marcado');
+    var el = blocos[idx]; if(!el) return;
+    el.classList.add('marcado');
+    set('marcador', JSON.stringify({i: idx, s: assinatura(el)}));
+    btnIr.hidden = false;
+    if(!silencioso) mostrarAviso('Marcador salvo aqui.'+(storageOk?'':' (armazenamento bloqueado: vale só nesta sessão)'), [], 2200);
+  }
+  function removerMarcador(){
+    var atual = marcadorAtual(); if(atual) atual.classList.remove('marcado');
+    del('marcador'); btnIr.hidden = true;
+  }
+  function entrarModoMarcar(){ modoMarcar = true; document.body.classList.add('modo-marcar'); btnMarcar.classList.add('ativo'); mostrarAviso('Toque no trecho onde você parou. <kbd>Esc</kbd> cancela.', [['Marcar no topo da tela', function(){ var i=blocoNoTopo(); if(i!==null) aplicarMarcador(i); sairModoMarcar(); }]]); }
+  function sairModoMarcar(){ modoMarcar = false; document.body.classList.remove('modo-marcar'); btnMarcar.classList.remove('ativo'); esconderAviso(); }
+  btnMarcar.addEventListener('click', function(){ modoMarcar ? sairModoMarcar() : entrarModoMarcar(); });
+  conteudo.addEventListener('click', function(e){
+    if(!modoMarcar) return;
+    var el = e.target; while(el && blocos.indexOf(el)===-1) el = el.parentElement;
+    if(!el) return;
+    e.preventDefault();
+    var i = blocos.indexOf(el);
+    if(el.classList.contains('marcado')){ removerMarcador(); mostrarAviso('Marcador removido.', [], 1800); }
+    else aplicarMarcador(i);
+    sairModoMarcar();
+  });
+  conteudo.addEventListener('dblclick', function(e){
+    if(window.getSelection && String(window.getSelection()).length>0) return;
+    var el = e.target; while(el && blocos.indexOf(el)===-1) el = el.parentElement;
+    if(!el || el.classList.contains('checklist')) return;
+    if(el.classList.contains('marcado')){ removerMarcador(); mostrarAviso('Marcador removido.', [], 1800); }
+    else aplicarMarcador(blocos.indexOf(el));
+  });
+  btnIr.addEventListener('click', function(){ var m = marcadorAtual(); if(m) rolarPara(m, true); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if(e.key==='Escape' && modoMarcar) sairModoMarcar();
+    else if(e.key==='Escape' && window.__fecharBusca) window.__fecharBusca();
+    if((e.key==='m' || e.key==='M') && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); var i=blocoNoTopo(); if(i!==null){ if(blocos[i].classList.contains('marcado')){ removerMarcador(); mostrarAviso('Marcador removido.', [], 1800);} else aplicarMarcador(i); } }
+  });
+  // restaurar o marcador salvo
+  (function(){
+    var m = get('marcador'); if(!m) return;
+    try{ m = JSON.parse(m); }catch(e){ return; }
+    var el = blocos[m.i];
+    if(!el || assinatura(el)!==m.s){ // procurar pela assinatura se o índice mudou
+      var achou = -1; for(var i=0;i<blocos.length;i++){ if(assinatura(blocos[i])===m.s){ achou=i; break; } }
+      if(achou<0){ del('marcador'); return; } m.i = achou;
+    }
+    aplicarMarcador(m.i, true);
+  })();
+
+  /* ---------- retomada automática ---------- */
+  var salvarT;
+  function salvarPosicao(){
+    clearTimeout(salvarT);
+    salvarT = setTimeout(function(){
+      var i = blocoNoTopo(); if(i===null) return;
+      var el = blocos[i]; var off = alturaBarra() + 4 - el.getBoundingClientRect().top;
+      set('posicao', JSON.stringify({i:i, s:assinatura(el), off:Math.round(off), p:progresso(), t:Date.now()}));
+    }, 250);
+  }
+  window.addEventListener('scroll', function(){ progresso(); salvarPosicao(); }, {passive:true});
+  window.addEventListener('resize', progresso);
+  window.addEventListener('load', function(){
+    progresso();
+    if(location.hash && document.querySelector(location.hash)) return; // âncora explícita tem prioridade
+    var p = get('posicao'); if(!p) return;
+    try{ p = JSON.parse(p); }catch(e){ return; }
+    if(!p || p.i<3) return; // ainda no início do mapa: não interrompe
+    var el = blocos[p.i];
+    if(!el || assinatura(el)!==p.s){ var achou=-1; for(var i=0;i<blocos.length;i++){ if(assinatura(blocos[i])===p.s){achou=i;break;} } if(achou<0) return; el=blocos[achou]; }
+    var top = el.getBoundingClientRect().top + window.pageYOffset - alturaBarra() - 4 + (p.off||0);
+    window.scrollTo(0, Math.max(0, top));
+    progresso();
+    var bts = [['Ir ao início', function(){ window.scrollTo({top:0, behavior:'smooth'}); }]];
+    if(marcadorAtual()) bts.unshift(['Ir ao marcador', function(){ rolarPara(marcadorAtual(), true); }]);
+    mostrarAviso('Retomando de onde você parou ('+(p.p||0)+'% lido).', bts, 6000);
+  });
+
+  /* ---------- busca ---------- */
+  (function(){
+    var painel = document.getElementById('buscaPainel'), fixa = document.getElementById('buscaFixa');
+    var entrada = document.getElementById('buscaInput'), conta = document.getElementById('buscaConta');
+    var lista = document.getElementById('buscaLista'), btnBusca = document.getElementById('btnBusca');
+    var btnLista = document.getElementById('buscaVerLista');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('#buscaEscopo button'));
+    var NOMES = {assuntos:'Assuntos', vespera:'Véspera da prova'};
+    var UNID = 'li,td,th,caption,p,h2,h4,.box-t';
+    var MAX = 999, MAX_LISTA = 200;
+    var escopo = 'tudo', grupos = [], atual = -1, timer = null;
+
+    function norm(c){ return c.normalize ? c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase() : c.toLowerCase(); }
+    function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function textoLimpo(el){ var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.peso'), function(x){ x.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
+
+    // unidades pesquisáveis: o que vem depois de cada título de parte (fora capa, mapa e os próprios títulos).
+    // O escopo de cada unidade é o data-escopo do título de parte anterior ("assuntos" ou "vespera").
+    function coletar(){
+      var res = [], parte = null, idParte = null, secao = null;
+      blocos.forEach(function(bl){
+        if(bl.classList.contains('parte-titulo')){ parte = bl.getAttribute('data-escopo'); idParte = bl.id; secao = {id: bl.id, titulo: ''}; return; }
+        if(!parte || bl.classList.contains('checklist-rodape')) return;
+        if(bl.tagName === 'H2' || bl.classList.contains('tema-titulo')) secao = {id: bl.id, titulo: textoLimpo(bl)};
+        else if(bl.classList.contains('vgrupo')) secao = {id: idParte, titulo: textoLimpo(bl)};
+        var w = document.createTreeWalker(bl, NodeFilter.SHOW_TEXT, null), n, u = null;
+        while((n = w.nextNode())){
+          var el = n.parentElement.closest(UNID) || bl;
+          if(!u || u.el !== el){ u = {el: el, nos: [], parte: parte, secao: secao}; res.push(u); }
+          u.nos.push(n);
+        }
+      });
+      return res;
+    }
+    // texto normalizado da unidade + mapa posição normalizada → (nó, offset)
+    function indexar(u){
+      var t = '', mapa = [], esp = true, orig = '', cum = [];
+      u.nos.forEach(function(no, k){
+        var s = no.nodeValue; cum.push(orig.length); orig += s;
+        for(var i = 0; i < s.length; i++){
+          var c = s[i];
+          if(/\s/.test(c)){ if(esp) continue; t += ' '; mapa.push([k, i]); esp = true; continue; }
+          var nc = norm(c); esp = false;
+          for(var j = 0; j < nc.length; j++){ t += nc[j]; mapa.push([k, i]); }
+        }
+      });
+      u.t = t; u.mapa = mapa; u.orig = orig; u.cum = cum;
+    }
+    function envolver(no, a, b){
+      if(b <= a) return null;
+      var r = document.createRange(); r.setStart(no, a); r.setEnd(no, b);
+      var m = document.createElement('mark'); m.className = 'busca'; r.surroundContents(m); return m;
+    }
+    function limpar(){
+      var pais = [];
+      Array.prototype.forEach.call(document.querySelectorAll('mark.busca'), function(m){
+        var p = m.parentNode; while(m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m);
+        if(pais.indexOf(p) < 0) pais.push(p);
+      });
+      pais.forEach(function(p){ p.normalize(); });
+      Array.prototype.forEach.call(document.querySelectorAll('.sidebar .n-busca'), function(x){ x.remove(); });
+      grupos = []; atual = -1;
+    }
+    function trecho(u, ini, fim){
+      var a = u.mapa[ini], b = u.mapa[fim - 1];
+      var s = u.cum[a[0]] + a[1], e = u.cum[b[0]] + b[1] + 1;
+      var antes = u.orig.slice(Math.max(0, s - 55), s).replace(/\s+/g,' '), depois = u.orig.slice(e, e + 75).replace(/\s+/g,' ');
+      return (s > 55 ? '…' : '') + esc(antes.replace(/^\S*\s/, s > 55 ? '' : '$&')) + '<b>' + esc(u.orig.slice(s, e).replace(/\s+/g,' ')) + '</b>' + esc(depois) + (e + 75 < u.orig.length ? '…' : '');
+    }
+
+    function buscar(){
+      limpar();
+      var q = norm(entrada.value).replace(/\s+/g,' ').trim();
+      if(q.length < 2){ conta.textContent = ''; lista.hidden = true; btnLista.setAttribute('aria-pressed','false'); contar({}); return; }
+      var achados = [], cont = {tudo:0, assuntos:0, vespera:0};
+      coletar().forEach(function(u){
+        indexar(u);
+        var de = 0, i;
+        while((i = u.t.indexOf(q, de)) >= 0){
+          cont.tudo++; cont[u.parte]++;
+          if((escopo === 'tudo' || escopo === u.parte) && achados.length < MAX) achados.push({u: u, ini: i, fim: i + q.length});
+          de = i + q.length;
+        }
+      });
+      contar(cont);
+      // trechos antes de envolver (o envolvimento divide os nós de texto)
+      achados.forEach(function(r){ r.html = trecho(r.u, r.ini, r.fim); });
+      // envolve de trás para frente: o nó original guarda sempre o prefixo, então os offsets anteriores continuam válidos
+      for(var x = achados.length - 1; x >= 0; x--){
+        var r = achados[x], a = r.u.mapa[r.ini], b = r.u.mapa[r.fim - 1], ms = [];
+        for(var k = b[0]; k >= a[0]; k--){
+          var no = r.u.nos[k], ini = (k === a[0] ? a[1] : 0), fim = (k === b[0] ? b[1] + 1 : no.nodeValue.length);
+          var m = envolver(no, ini, fim); if(m) ms.unshift(m);
+        }
+        r.marcas = ms;
+      }
+      grupos = achados.filter(function(r){ return r.marcas.length; });
+      // contagem por seção no sumário
+      var porSecao = {};
+      grupos.forEach(function(r){ porSecao[r.u.secao.id] = (porSecao[r.u.secao.id] || 0) + 1; });
+      Object.keys(porSecao).forEach(function(id){
+        var a = null; Array.prototype.forEach.call(document.querySelectorAll('.sidebar li a'), function(x){ if(x.getAttribute('href').slice(1) === id) a = x; });
+        if(a){ var sp = document.createElement('span'); sp.className = 'n-busca'; sp.textContent = porSecao[id]; a.appendChild(sp); }
+      });
+      montarLista(cont);
+      conta.textContent = grupos.length ? (grupos.length + (cont[escopo] > MAX ? '+' : '') + (grupos.length === 1 ? ' achado' : ' achados')) : 'nada';
+      mostrarLista(true);
+    }
+    function contar(cont){
+      chips.forEach(function(c){ var n = cont[c.getAttribute('data-filtro')]; c.querySelector('i').textContent = (n === undefined ? '' : n); });
+    }
+    // a lista é montada com createElement (sem HTML em texto) para o script não conter marcação de lista
+    function itemLista(classe, texto){ var li = document.createElement('li'); li.className = classe; li.textContent = texto; lista.appendChild(li); }
+    function montarLista(cont){
+      lista.textContent = '';
+      if(!grupos.length){
+        itemLista('vazio', 'Nada encontrado' + (escopo !== 'tudo' && cont.tudo ? ' neste filtro: há ' + cont.tudo + ' em "Tudo".' : '. A busca ignora acentos e maiúsculas; tente uma palavra só ou a sigla.'));
+        return;
+      }
+      var ultSec = null;
+      grupos.slice(0, MAX_LISTA).forEach(function(r, i){
+        if(r.u.secao !== ultSec){
+          ultSec = r.u.secao;
+          itemLista('grupo g-' + r.u.parte, NOMES[r.u.parte] + (ultSec.titulo ? ' — ' + ultSec.titulo : ''));
+        }
+        var li = document.createElement('li'), bt = document.createElement('button');
+        bt.type = 'button'; bt.setAttribute('data-i', i); bt.innerHTML = r.html;
+        li.appendChild(bt); lista.appendChild(li);
+      });
+      if(grupos.length > MAX_LISTA) itemLista('vazio', '+ ' + (grupos.length - MAX_LISTA) + ' achados. Use ▲ ▼ ou refine o termo.');
+    }
+    function mostrarLista(on){ lista.hidden = !on; btnLista.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+
+    function ir(i){
+      if(!grupos.length) return;
+      i = (i + grupos.length) % grupos.length;
+      if(atual >= 0 && grupos[atual]) grupos[atual].marcas.forEach(function(m){ m.classList.remove('atual'); });
+      atual = i;
+      grupos[i].marcas.forEach(function(m){ m.classList.add('atual'); });
+      conta.textContent = (i + 1) + ' de ' + grupos.length;
+      Array.prototype.forEach.call(lista.querySelectorAll('button.atual'), function(b){ b.classList.remove('atual'); });
+      var bt = lista.querySelector('button[data-i="' + i + '"]'); if(bt) bt.classList.add('atual');
+      mostrarLista(false);
+      grupos[i].marcas[0].scrollIntoView({block: 'center', inline: 'nearest'});
+    }
+    function primeiroAbaixo(){
+      var y = alturaBarra();
+      for(var i = 0; i < grupos.length; i++){ if(grupos[i].marcas[0].getBoundingClientRect().top > y) return i; }
+      return 0;
+    }
+    function proximo(){ ir(atual < 0 ? primeiroAbaixo() : atual + 1); }
+    function anterior(){ ir(atual < 0 ? primeiroAbaixo() - 1 : atual - 1); }
+
+    function abrir(){
+      var sel = window.getSelection ? String(window.getSelection()).replace(/\s+/g,' ').trim() : '';
+      if(sel && sel.length <= 60) entrada.value = sel;
+      painel.hidden = false; btnBusca.setAttribute('aria-expanded','true'); btnBusca.classList.add('ativo');
+      document.body.classList.remove('menu-aberto');
+      document.documentElement.style.setProperty('--busca-h', fixa.offsetHeight + 'px');
+      entrada.focus(); entrada.select();
+      if(entrada.value) buscar();
+    }
+    function fechar(){
+      if(painel.hidden) return;
+      limpar(); contar({});
+      painel.hidden = true; btnBusca.setAttribute('aria-expanded','false'); btnBusca.classList.remove('ativo');
+      document.documentElement.style.removeProperty('--busca-h');
+      entrada.blur();
+    }
+    window.__fecharBusca = fechar;
+
+    btnBusca.addEventListener('click', function(){ painel.hidden ? abrir() : fechar(); });
+    document.getElementById('buscaFechar').addEventListener('click', fechar);
+    document.getElementById('buscaProx').addEventListener('click', proximo);
+    document.getElementById('buscaAnt').addEventListener('click', anterior);
+    btnLista.addEventListener('click', function(){ if(grupos.length || entrada.value) mostrarLista(lista.hidden); });
+    entrada.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(buscar, 180); });
+    entrada.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(timer); if(!grupos.length && entrada.value) buscar(); e.shiftKey ? anterior() : proximo(); }
+      else if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); fechar(); }
+    });
+    chips.forEach(function(c){ c.addEventListener('click', function(){
+      escopo = c.getAttribute('data-filtro');
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      buscar(); entrada.focus();
+    }); });
+    lista.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; ir(+b.getAttribute('data-i')); if(window.matchMedia && matchMedia('(pointer:fine)').matches) entrada.focus({preventScroll: true}); });
+    document.addEventListener('keydown', function(e){
+      if(e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if(e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); abrir(); }
+    });
+    window.addEventListener('resize', function(){ if(!painel.hidden) document.documentElement.style.setProperty('--busca-h', fixa.offsetHeight + 'px'); });
+  })();
+
+  /* ---------- impressão ---------- */
+  document.getElementById('btnPdf').addEventListener('click', function(){ sairModoMarcar(); window.print(); });
+
+  /* ---------- sumário ---------- */
+  var sidebar = document.getElementById('sidebar');
+  document.getElementById('btnMenu').addEventListener('click', function(){ document.body.classList.toggle('menu-aberto'); });
+  document.getElementById('fundoMenu').addEventListener('click', function(){ document.body.classList.remove('menu-aberto'); });
+  sidebar.addEventListener('click', function(e){ if(e.target.tagName==='A') document.body.classList.remove('menu-aberto'); });
+  var links = Array.prototype.slice.call(sidebar.querySelectorAll('a[href^="#"]'));
+  var alvos = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function atualizarAtual(){
+    var y = alturaBarra() + 12, idx = -1;
+    for(var i=0;i<alvos.length;i++){ if(alvos[i] && alvos[i].getBoundingClientRect().top <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('atual', i===idx); });
+    if(idx>=0){ var a=links[idx]; var r=a.getBoundingClientRect(), s=sidebar.getBoundingClientRect(); if(r.top<s.top||r.bottom>s.bottom) a.scrollIntoView({block:'nearest'}); }
+  }
+  window.addEventListener('scroll', atualizarAtual, {passive:true}); atualizarAtual();
+
+  /* ---------- checklist da véspera ---------- */
+  // todos os itens de todas as listas, na ordem do documento: o progresso é salvo pelo índice do item
+  var itensCl = Array.prototype.slice.call(document.querySelectorAll('.checklist li'));
+  var clStatus = document.getElementById('clStatus');
+  var feitos = {}; try{ feitos = JSON.parse(get('checklist')||'{}') || {}; }catch(e){ feitos = {}; }
+  var pintar = function(){
+    var n = 0;
+    itensCl.forEach(function(li,i){ var f = !!feitos[i]; li.classList.toggle('feito', f); if(f) n++; });
+    clStatus.textContent = n+' de '+itensCl.length+' dominados';
+  };
+  itensCl.forEach(function(li,i){ li.addEventListener('click', function(){
+    if(modoMarcar) return;
+    if(window.getSelection && String(window.getSelection()).length>0) return;
+    feitos[i] = !feitos[i]; if(!feitos[i]) delete feitos[i];
+    set('checklist', JSON.stringify(feitos)); pintar();
+  }); });
+  document.getElementById('clReset').addEventListener('click', function(){ feitos = {}; del('checklist'); pintar(); });
+  if(itensCl.length) pintar();
+  progresso();
+})();
+</script>
+</body>
+</html>

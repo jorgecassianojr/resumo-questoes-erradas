@@ -1,0 +1,131 @@
+{
+  "export": {
+    "arquivo": "Revisão Erradas Direito Administrativo 01_ 01_07_2026 a 23_10_2026(Caderno filtrado + comentários).html",
+    "titulo": "Revisão Erradas Direito Administrativo 01: 01/07/2026 a 23/10/2026(Caderno filtrado + comentários)",
+    "escopo": "filtrado",
+    "formato_export": "html-legado",
+    "tipo": "erradas",
+    "n": 4
+  },
+  "questoes": [
+    {
+      "id": "E2",
+      "tec_id": "2992744",
+      "numero": "Q2",
+      "disciplina": "Direito Administrativo (Doutrina e Leis Federais)",
+      "assunto_tec": "Conceito de Atos Administrativos",
+      "formato": "CE",
+      "enunciado": "Julgue o item seguinte, referente a direito administrativo.\n\nA sanção e o veto, pelo presidente da República, de projetos de lei aprovados pelo Congresso Nacional são exemplos de atos administrativos de controle.",
+      "alternativas": [
+        {
+          "letra": "C",
+          "texto": "Certo",
+          "correta": false,
+          "aluno": null
+        },
+        {
+          "letra": "E",
+          "texto": "Errado",
+          "correta": true,
+          "aluno": null
+        }
+      ],
+      "gabarito": "E",
+      "resposta_aluno": "C",
+      "resposta_origem": "inferida",
+      "comentario": "Gabarito: ERRADO.\n\nA questão versa sobre ato administrativo e exige conhecimento doutrinário acerca da distinção entre ato administrativo e ato político, entre atos da Administração e atos de Governo.\n\nO item está errado ao afirmar que a sanção e o veto, pelo presidente da República, de projetos de lei aprovados pelo Congresso Nacional são exemplos de atos administrativos de controle porque são exemplos de governo, portanto, de atos políticos, conforme esclarece a doutrina de Rafael Oliveira:\n\nA doutrina, tradicionalmente, tem procurado estabelecer distinções entre a Administração (composta por agentes administrativos, responsáveis pela função administrativa) e o Governo (formada por agentes políticos que desempenham função política). No âmbito da Administração, as atividades desenvolvidas resultariam nos atos administrativos; no governo, os atos editados seriam atos governamentais com características próprias.\n\nResumidamente, a Administração possui as seguintes características:\n\na) compreende os agentes, os órgãos e as entidades que integram a estrutura administrativa;\n\nb) exercício de poderes administrativos (polícia, hierárquico, disciplinar, normativo);\n\nc) estudada pelo Direito Administrativo;\n\nd) todos os “Poderes” exercem função administrativa (função típica do Executivo e funções atípicas do Legislativo e Judiciário).\n\nPor outro lado, o Governo apresenta características próprias, tais como:\n\na) compreende os agentes, os órgãos e as entidades que integram a estrutura constitucional do Estado (Poder Executivo, preponderantemente, e o Poder Legislativo);\n\nb) investido de poder político (diretrizes para atuação estatal);\n\nc) é matéria do Direito Constitucional;\n\nd) titularidade preponderante do Executivo, mas também do Legislativo.\n\nOs atos de governo (políticos) seriam provenientes de autoridades do alto escalão do Poder Executivo (Presidente, Governador e Prefeito) e versariam, predominantemente, sobre o relacionamento com outros Poderes (âmbito interno) ou com outros países (âmbito externo). Ex.: apresentação ou retirada de projeto de lei pelo Chefe do Executivo; sanção, promulgação e publicação de leis; veto a projetos de lei; declaração de guerra etc.\n\n(Oliveira, Rafael Carvalho Rezende. Curso de direito administrativo / Rafael Carvalho Rezende Oliveira. – 9.ed., – Rio de Janeiro: Forense; MÉTODO, 2021, p.159).\n\nAssim, vale relembrar que ato administrativo é a atuação jurídica (comissiva ou omissa), unilateral e concreta, exteriorizada pela Administração Pública, ou por aqueles legalmente legitimados para tanto, advinda do seu exercício de função administrativa do Estado.\n\nQuanto aos atos administrativos de controle, estes são baseados no princípio da autotutela e possibilitam a fiscalização e revisão, no âmbito interno, da própria atividade administrativa, podendo ser citados como exemplos, a anulação, a revogação, a revisão, entre outros.\n\nDessa forma, o item está errado.\n\nSugestão para possível correção do item:\n\nA sanção e o veto, pelo presidente da República, de projetos de lei aprovados pelo Congresso Nacional são exemplos de atos ~~administrativos de controle~~ de governo, atos políticos.",
+      "imagens_remotas": false,
+      "imagens": []
+    },
+    {
+      "id": "E3",
+      "tec_id": "2156818",
+      "numero": "Q3",
+      "disciplina": "Direito Administrativo (Doutrina e Leis Federais)",
+      "assunto_tec": "Atos Administrativos: Espécies, Classificação, Fases de Constituição",
+      "formato": "CE",
+      "enunciado": "A respeito dos atos administrativos e do controle da administração pública, julgue o item seguinte.\n\nA emissão de certidão pela administração pública é exemplo de ato enunciativo que não se sujeita à revogação, ainda que considerados os critérios de conveniência e oportunidade.",
+      "alternativas": [
+        {
+          "letra": "C",
+          "texto": "Certo",
+          "correta": true,
+          "aluno": null
+        },
+        {
+          "letra": "E",
+          "texto": "Errado",
+          "correta": false,
+          "aluno": null
+        }
+      ],
+      "gabarito": "C",
+      "resposta_aluno": "E",
+      "resposta_origem": "inferida",
+      "comentario": "Gabarito: CERTO.\n\nA questão versa sobre a Classificação dos Atos Administrativos. Nesse contexto, a assertiva está CORRETA, pois, de fato, as certidões são atos enunciativos. Com efeito, os Atos enunciativos, como as certidões, os atestados e os pareceres, são aqueles que atestam ou reconhecem uma situação de fato ou de direito, sem manifestação de vontade produtora de efeitos por parte da administração pública. Vejamos no conceito de Maria Sylvia Zanella di Pietro (Direito Administrativo. 27. ed. São Paulo: Atlas, 2014,p. 206)\n\nos atos enunciativos ou de conhecimento, que apenas atestam ou declaram a existência de um direito ou situação, como os atestados, certidões, declarações, informações;\n\nAlém disso, como a revogação é ato discricionário, sofre limitações legais e alguns atos administrativos não poderão ser revogados. Maria Sylvia Zanella Di Pietro apresenta interessante lista (acreditamos que exaustiva) dos atos que não podem ser revogados; dentre eles, os meros atos administrativos, como a certidão. Vejamos (Direito Administrativo. 32. ed. São Paulo: Atlas, 2019, p. 272):\n\nComo todo ato discricionário, a revogação deve ser feita nos limites em que a lei a permite, implícita ou explicitamente; isto permite falar em limitações ao poder de revogar:\n\n1. não podem ser revogados os atos vinculados, precisamente porque nestes não há os aspectos concernentes à oportunidade e conveniência; [...]\n\n2. não podem ser revogados os atos que exauriram os seus efeitos; como a revogação não retroage, mas apenas impede que o ato continue a produzir efeitos, se o ato já se exauriu, não há mais que falar em revogação; [...]\n\n3. a revogação não pode ser feita quando já se exauriu a competência relativamente ao objeto do ato; [...]\n\n4. a revogação não pode atingir os meros atos administrativos, como certidões, atestados, votos, porque os efeitos deles decorrentes são estabelecidos pela lei;\n\n5. também não podem ser revogados os atos que integram um procedimento, pois a cada novo ato ocorre a preclusão com relação ao ato anterior;\n\n6. não podem ser revogados os atos que geram direitos adquiridos, conforme está expresso na Súmula nº 473 do STF.\n\nPortanto, assertiva CORRETA.",
+      "imagens_remotas": false,
+      "imagens": []
+    },
+    {
+      "id": "E4",
+      "tec_id": "1896464",
+      "numero": "Q4",
+      "disciplina": "Direito Administrativo (Doutrina e Leis Federais)",
+      "assunto_tec": "Tópicos Mesclados de Atos Administrativos",
+      "formato": "CE",
+      "enunciado": "Acerca de atos administrativos, julgue o item que se seguem.\n\nOs atos administrativos propriamente ditos excluem os atos materiais de simples execução, os atos enunciativos ou de conhecimento e os atos de opinião, como pareceres e laudos, tendo em vista que estes não produzem efeito jurídico imediato.",
+      "alternativas": [
+        {
+          "letra": "C",
+          "texto": "Certo",
+          "correta": true,
+          "aluno": null
+        },
+        {
+          "letra": "E",
+          "texto": "Errado",
+          "correta": false,
+          "aluno": null
+        }
+      ],
+      "gabarito": "C",
+      "resposta_aluno": "E",
+      "resposta_origem": "inferida",
+      "comentario": "Gabarito: CERTO.\n\nA questão versa sobre a conceituação de ato administrativo e seus desdobramentos. Nesse contexto, a assertiva está CORRETA, pois, de fato, estes atos não são considerados um ato administrativo propriamente dito, uma vez que não há manifestação de vontade. Com efeito, não são atos administrativos propriamente ditos os seguintes, elencados por Maria Sylvia di Pietro (Direito Administrativo. 27. ed. São Paulo: Atlas, 2014, p. 206):\n\n1. os atos materiais, de simples execução, como a reforma de um prédio, um trabalho de datilografia, a limpeza das ruas etc.;\n2. os despachos de encaminhamento de papéis e processos;\n3. os atos enunciativos ou de conhecimento, que apenas atestam ou declaram a existência de um direito ou situação, como os atestados, certidões, declarações, informações;\n\n4. os atos de opinião, como os pareceres e laudos.\n\nDetalhe: Como forma de complemento, vejamos o conceito de ato administrativo em sentido amplo, que engloba atos gerais e abstratos, não comuns ao cotidiano administrativo. E, desta conceituação, pode-se extrair importantes características, elencadas por Celso Antônio Bandeira de Mello (Curso de Direito Administrativo. 27. ed. São Paulo: Malheiros, 2013, p. 386, grifamos):\n\na) trata-se de declaração jurídica, ou seja, de manifestação que produz efeitos de direito, como sejam: certificar, criar, extinguir, transferir, declarar ou de qualquer modo modificar direitos ou obrigações;\n\nb) provém do Estado, ou de quem esteja investido em prerrogativas estatais;\n\nc) é exercida no uso de prerrogativas públicas, portanto, de autoridade, sob regência do Direito Público. Nisto se aparta dos atos de Direito Privado;\n\nd) consiste em providências jurídicas complementares da lei ou excepcionalmente da própria Constituição, sendo aí estritamente vinculadas, a título de lhes dar cumprimento. Com isto diferencia-se o ato administrativo da lei. É que os atos administrativos são infralegais e nas excepcionalíssimas hipóteses em que possa acudir algum caso atípico de ato administrativo imediatamente infraconstitucional (por já estar inteiramente descrito na Constituição um comportamento que a Administração deva obrigatoriamente tomar mesmo à falta de lei sucessiva) a providência jurídica da Administração será, em tal caso, ao contrário da lei, plenamente vinculada;\n\ne) sujeita-se a exame de legitimidade por órgão jurisdicional. Vale dizer, não possui definitividade perante o Direito, uma vez que pode ser infirmada por força de decisão emitida pelo Poder estatal que disponha de competência jurisdicional: entre nós, o Poder Judiciário. Com isto diferencia-se o ato administrativo da sentença.\n\nPortanto, assertiva CORRETA.",
+      "imagens_remotas": false,
+      "imagens": []
+    },
+    {
+      "id": "E13",
+      "tec_id": "3962939",
+      "numero": "Q13",
+      "disciplina": "Direito Administrativo (Doutrina e Leis Federais)",
+      "assunto_tec": "Da Anulação, Revogação e Convalidação (arts. 53 a 55 da Lei nº 9.784/1999)",
+      "formato": "CE",
+      "enunciado": "Em relação à organização administrativa, bem como a atos e processos administrativos, julgue o item que se segue.\n\nO prazo decadencial de cinco anos para a administração anular os atos administrativos ilegais contar-se-á, no caso de efeitos patrimoniais contínuos, da percepção do primeiro pagamento ao beneficiário.",
+      "alternativas": [
+        {
+          "letra": "C",
+          "texto": "Certo",
+          "correta": true,
+          "aluno": null
+        },
+        {
+          "letra": "E",
+          "texto": "Errado",
+          "correta": false,
+          "aluno": null
+        }
+      ],
+      "gabarito": "C",
+      "resposta_aluno": "E",
+      "resposta_origem": "inferida",
+      "comentario": "A questão trata da autotutela administrativa e, mais precisamente, do limite temporal que a Lei 9.784/1999 impôs a esse poder-dever.\n\nVamos analisar as alternativas:\n\nO prazo decadencial de cinco anos para a administração anular os atos administrativos ilegais contar-se-á, no caso de efeitos patrimoniais contínuos, da percepção do primeiro pagamento ao beneficiário.\n\nCORRETA.\n\nReprodução do § 1º do art. 54 da Lei 9.784/1999, com o acréscimo da expressão “ao beneficiário”, que apenas explicita quem recebe o pagamento e em nada altera o sentido da norma. A referência genérica a atos administrativos ilegais também não compromete a assertiva, porque o dispositivo invocado pressupõe exatamente o ato viciado que gerou efeitos favoráveis ao destinatário. Como o enunciado cobra o termo inicial da contagem, e esse termo inicial é a percepção do primeiro pagamento, o item está correto.\n\nLei nº 9.784/1999\n\nArt. 54. O direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em cinco anos, contados da data em que foram praticados, salvo comprovada má-fé.\n\n§ 1º No caso de efeitos patrimoniais contínuos, o prazo de decadência contar-se-á da percepção do primeiro pagamento.\n\nSTF\n\nSúmula 346: A administração pública pode declarar a nulidade dos seus próprios atos.\n\nSúmula 473: A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial.\n\nGabarito: CERTO.",
+      "imagens_remotas": true,
+      "imagens": [
+        "https://cdn.tecconcursos.com.br/figuras/d53aba36-8e64-4899-8d21-4489bc03f636",
+        "https://cdn.tecconcursos.com.br/figuras/effcc9c5-2c3d-41fe-bb51-8649fdbf985c"
+      ]
+    }
+  ]
+}

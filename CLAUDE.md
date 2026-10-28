@@ -1,0 +1,78 @@
+# CLAUDE.md — projeto `resumo-questoes-erradas`
+
+Orientações para qualquer sessão do Claude Code que for construir, usar ou atualizar este projeto.
+
+## O que é
+
+Uma skill do Claude Code que transforma **exports do TEC Concursos** (questões erradas e, em export separado, questões com dúvida) em **um HTML de revisão consolidado por assunto**: cada bloco vai "do erro à regra", com tabelas, "Não confunda", conexos e bulletpoints matadores, e o documento termina numa "Véspera da prova" em checklist. O layout e as ferramentas (% lido, busca, marcador, retomada, PDF A4) vêm da skill `resumo-material-pdf`. A complementação de conteúdo (vault Obsidian + conhecimento verificado) vem da `livro-didatico-erros`.
+
+**A especificação completa é `docs/2026-10-24-resumo-questoes-erradas-design.md`.** Ela manda. Este arquivo só resume e orienta a manutenção.
+
+## Estado atual
+
+- 2026-10-24: design aprovado em conversa com o usuário; modelos visuais aprovados em `docs/mockups/`.
+- 2026-10-24/25: skill construída (plano `docs/superpowers/plans/2026-10-24-resumo-questoes-erradas.md`, 7 tarefas + revisão final + onda de correção). Suíte: `python -m pytest testes -q` (inclui os testes `lento`, no Chromium).
+- 2026-10-28: primeira execução real: erradas de TI, 10 questões C/E de Engenharia de Software, de ponta a ponta. A verificação saiu sem falhas e a revisão sem reprovações. Números e achados no design §14.
+- 2026-10-28: segunda execução real: erradas de TI, 8 questões C/E de Segurança da Informação (ISO/IEC 27001 e 27005, keylogger, eavesdropping). Também saiu sem falhas e sem reprovações. Achados no design §14 (normas ISO/ABNT sem texto oficial acessível; regra do usuário de pesquisar na web quando o vault não tiver).
+- **Próximo passo:** testar com um export grande e com um export atual da extensão (a amostra de 14 questões também serve) e, com isso, calibrar lotes e limiares (design §14).
+- Atualize esta seção a cada marco (primeiro uso real, calibração).
+
+## Onde está cada coisa
+
+| Caminho | O quê |
+|---|---|
+| `docs/2026-10-24-resumo-questoes-erradas-design.md` | Especificação (fonte da verdade) |
+| `docs/mockups/*.html` | Modelos aprovados: bloco do assunto, documento inteiro, orquestração. Abrir no navegador. |
+| `skill/` | Fonte da skill: `SKILL.md`, `pastas-fixas.json`, `referencia/` (template, guia, prompts, rubrica, exemplos) e `scripts/` (`extrair_tec.py`, `montar.py`, `checagens.py`, `verificar.py`, `ler_pdf.py`, `baixar_texto.py`, `baixar_imagem.py`, `modelo_esforco.py`) |
+| `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas` | Instalação: **junção** para `skill/` (`mklink /J "C:\Users\Jorge\.claude\skills\resumo-questoes-erradas" "C:\Claude-Code\resumo-questoes-erradas\skill"`). Edite sempre em `skill/`. |
+| `testes/` | Suíte pytest (`python -m pytest testes -q`); `requirements.txt` com as dependências |
+| `amostras/` | Exports de teste: `legado/` e `ti/` (cópias de exports reais do usuário; não apagar), `sinteticas/` e `partes/` (gerados pela extensão via `ferramentas/gerar_amostras.mjs`; regenere, não edite à mão) |
+| `ferramentas/gerar_amostras.mjs` | Gera `amostras/sinteticas/` e `amostras/partes/` com os renderizadores da extensão (`node ferramentas/gerar_amostras.mjs`) |
+| `Revisão Erradas Direito Administrativo 01_ ... .html` (raiz) | Export de exemplo do usuário: 14 questões C/E de Direito Administrativo, todas com comentário. Não mover nem apagar; copiar para `amostras/` se precisar. |
+| `.superpowers/` | Rascunhos da sessão de brainstorming (descartáveis) |
+
+**Contrato com a extensão do usuário.** O "export do TEC" é gerado pela extensão de Chrome do próprio usuário, em `C:\Claude-Code\extensao-tec` (em `extensao-chrome\src\`: renderizadores `render\html.js` e `render\markdown.js`; etiquetas da resposta do aluno em `lib\resposta-aluno.js`; marcas de gabarito e "Como ler" em `lib\como-ler.js`; tipo erradas/dúvidas e frase de escopo em `lib\questao-status.js`; alternativas por modo em `lib\select-alternativas.js`; nomes dos arquivos, título "{caderno} - Erradas|Dúvidas - Filtro …" e partes do Markdown em `lib\plano-gravacao.js` e `lib\filename.js`; imagens embutidas no HTML em `lib\images.js`). Mudou algum desses arquivos → rodar a suíte (o `testes/test_amostras_extensao.py` regenera as amostras com a extensão atual e as lê), conferir `skill/scripts/extrair_tec.py`, regenerar as amostras (`node ferramentas/gerar_amostras.mjs`) e atualizar o design §4. Nunca editar a extensão a partir deste projeto.
+
+Referências externas (somente leitura):
+- `resumo-material-pdf`: `C:\Users\Jorge\.claude\skills\synced\b416ddc5-bcce-4f63-bf90-b6a411668895_2bd8c9c7-7623-4e8f-8da2-37593ede928b\resumo-material-pdf\` — template, `montar.py`, `verificar.py`, prompts, rubrica. Escrita para o claude.ai: os caminhos `/home/claude` e `/mnt/user-data` não existem aqui.
+- `livro-didatico-erros`: `C:\Users\Jorge\.claude\skills\livro-didatico-erros\` — regras de complementação e honestidade técnica.
+- Vault Obsidian (pasta fixa da skill): `D:\Google Drive\03-Inteligência Artificial (IA)\Obsidian - Material Concursos`.
+
+## Regras do produto que não podem quebrar
+
+1. **Um bloco por assunto**, consolidando todas as questões dele, no Modelo A ("Do erro à regra"). Nunca questão a questão.
+1. **Um resumo por arquivo.** Erros e dúvidas sempre em resumos separados; nunca juntar dois exports. Entrada em HTML (legado ou atual) ou Markdown (`schema_version: 1`).
+2. **Nada de texto corrido.** Bullets, tabelas e boxes; parágrafo de até 3 linhas e só como exceção. "Na medida": nada que não ajude a acertar a questão.
+3. **Marcas de leitura** (design §6.4): trecho trocado `<s class="trocado">` + correto `<span class="certo">(…)</span>` ao lado; "não/nunca/jamais/nem/nenhum" em vermelho (aplicado pelo `montar.py`); exceção com grifo + sublinhado (`.excecao`); "Por quê" em azul.
+4. **Sem limite de páginas.** Qualidade acima de tudo.
+5. **Qualidade uniforme:** o último bloco com a mesma profundidade e precisão do primeiro. Arquivo grande = mais agentes em paralelo, nunca agentes escrevendo mais.
+6. **Honestidade técnica:** texto entre aspas como lei só se for literal e verificado na fonte oficial; nunca inventar artigo, súmula, julgado ou número. Regra mudou → ensina a atual + "Ponto de atenção".
+7. **Impessoal:** sem banca, órgão, ano, número de questão, cursinho/plataforma, "professor", "gabarito", "enunciado", autores como fonte, dados pessoais. O texto não revela a origem de nenhuma informação.
+8. **Pastas consultadas são somente leitura.** Nada é criado, alterado ou apagado nelas (inclusive o vault).
+9. **Modelo e esforço:** os agentes usam os da conversa: omitir `model` no `Agent` (herda o modelo) e passar `effort` com o esforço da conversa (sem ele, o subagente roda no esforço padrão da definição). Trocar só com aprovação do usuário.
+10. **Template fixo durante uma execução.** Agentes escrevem só fragmentos HTML com o vocabulário do `guia-componentes.md`; nunca CSS ou JS. Mudou o visual? É mudança na skill, não no resumo.
+
+## Como atualizar o projeto
+
+**Antes de mudar qualquer coisa**, leia a seção do design correspondente. Toda mudança de comportamento ou visual também atualiza o design (e a seção 13, "Quem decidiu o quê", dizendo se foi pedido do usuário).
+
+| Tipo de mudança | Arquivos que mudam juntos |
+|---|---|
+| Visual (cor, componente, marca) | `skill/referencia/template.html` → `guia-componentes.md` → checagens de `scripts/checagens.py` (o `verificar.py` as roda) → `prompts-agentes.md` (se os redatores precisam saber) → design §6 → mockup em `docs/mockups/` (novo arquivo, não sobrescrever o aprovado sem pedido) |
+| Novo componente no bloco | Os mesmos acima + tabela de escala por peso (design §6.3) + rubrica do revisor |
+| Regra de conteúdo ou escrita | `prompts-agentes.md`, `rubrica-revisor.md`, `guia-componentes.md` §6, listas de termos de `scripts/checagens.py`, design §6.6 |
+| Orquestração (etapas, tamanho de lote) | `skill/SKILL.md`, design §7 (tabela de escala) |
+| Formato do export do TEC mudou / chegou ME | `scripts/extrair_tec.py` + `ferramentas/gerar_amostras.mjs` (regenerar `amostras/`) + teste com o export novo em `amostras/` + design §4.1 |
+| Pastas fixas | Só `skill/pastas-fixas.json` (o usuário pode pedir em qualquer conversa) |
+
+**Teste obrigatório após qualquer mudança:** `python -m pytest testes -q` sem falhas (inclui os testes `lento`, que abrem o Chromium; o da extensão é pulado sem `node`). Depois, rodar a skill completa sobre `amostras/` (no mínimo a amostra de 14 questões), `verificar.py` sem FALHAS, **abrir e olhar** os screenshots em `_verif/` e conferir a véspera e as marcas de leitura. Para mudanças de escala, testar também com um export grande.
+
+**Calibração:** os tamanhos de lote (~15 questões por diagnóstico, ~5 assuntos por redator, ~10 blocos por revisor) e o limiar anti-degradação são estimativas. Registre o que for aprendido em uso real no design §14 e ajuste a tabela de escala.
+
+## Convenções
+
+- Tudo em português brasileiro: textos da skill, prompts, mensagens ao usuário, comentários.
+- Windows: caminhos com acento e espaço são comuns (sempre entre aspas); scripts Python abrem arquivos com `encoding="utf-8"` explícito.
+- Python 3.15 no sistema. Dependências de runtime: `beautifulsoup4`, `playwright`, `pypdf` e `cryptography` (PDF com AES); a Etapa 0.2 do `SKILL.md` confere e instala com `pip`. O `verificar.py` só instala o Chromium do Playwright, no primeiro uso (`python -m playwright install chromium`).
+- Prompts dos agentes são copiados **literalmente** de `prompts-agentes.md`, preenchendo só os campos entre chaves.
+- Edições pontuais em fragmentos: find/replace com `assert s.count(antigo) == 1`.

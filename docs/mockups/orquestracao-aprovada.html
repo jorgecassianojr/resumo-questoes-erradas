@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orquestração dos agentes — aprovada</title><style>body{margin:0;background:#f5f5f7;padding:2rem 1rem;font-family:"Segoe UI",system-ui,sans-serif;color:#1c2130}body>h2{max-width:960px;margin:0 auto .3rem}.subtitle{max-width:960px;margin:0 auto 1rem;color:#4a5266}</style></head><body><style>
+.fx{max-width:920px;margin:.6rem auto 0;font:14.5px/1.5 "Segoe UI",system-ui,sans-serif;color:#1c2130;text-align:left}
+.fx .et{display:grid;grid-template-columns:150px 1fr;gap:.9rem;align-items:stretch;margin:0}
+.fx .rot{background:#1c2130;color:#fff;border-radius:10px;padding:.6rem .7rem;font-weight:700;font-size:.85rem;display:flex;flex-direction:column;justify-content:center}
+.fx .rot small{display:block;font-weight:500;font-size:.7rem;opacity:.75;margin-top:.15rem}
+.fx .rot.orq{background:#1f4e79}
+.fx .rot.par{background:#1e6b52}
+.fx .rot.rev{background:#9b2c2c}
+.fx .rot.scr{background:#5b3a9c}
+.fx .corpo{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:.55rem .8rem}
+.fx .corpo p{margin:.15rem 0}
+.fx .lanes{display:flex;gap:.4rem;flex-wrap:wrap;margin:.35rem 0 .1rem}
+.fx .lane{flex:1;min-width:120px;background:#e8f4ef;border:1px solid #bcdccd;border-radius:8px;padding:.3rem .5rem;font-size:.78rem;color:#1e6b52;font-weight:600;text-align:center}
+.fx .lane.r{background:#fbeeee;border-color:#ecc4c4;color:#9b2c2c}
+.fx .seta{text-align:center;color:#7a8296;font-size:1.1rem;line-height:1.4;margin-left:150px}
+.fx .chk{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff7e6;color:#8a5a00;border:1px solid #f0d9a3;border-radius:999px;padding:.08rem .45rem;margin-left:.3rem;vertical-align:middle}
+.fx .leg{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.78rem;color:#4a5266;margin:.2rem 0 .8rem}
+.fx .leg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.3rem}
+.fx .volta{font-size:.8rem;color:#9b2c2c;margin:.25rem 0 0}
+</style>
+
+<h2>Como os agentes trabalham juntos</h2>
+<p class="subtitle">Etapas em ordem, de cima para baixo. As faixas verdes rodam em paralelo, e o número de agentes cresce com o tamanho do arquivo.</p>
+
+<div class="fx">
+<div class="leg"><span><i style="background:#1f4e79"></i>Orquestrador (eu, com visão do todo)</span><span><i style="background:#1e6b52"></i>Agentes em paralelo</span><span><i style="background:#5b3a9c"></i>Script (verificação mecânica)</span><span><i style="background:#9b2c2c"></i>Revisor de qualidade</span></div>
+
+<div class="et"><div class="rot orq">0 · Preparar<small>orquestrador</small></div>
+<div class="corpo"><p>Lê os arquivos de questões e as pastas que você escolheu. Um script separa cada questão (assunto, afirmação, gabarito, sua resposta, comentário) e numera tudo para que nenhuma se perca.</p></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot par">1 · Diagnóstico<small>1 agente a cada ~15 questões</small></div>
+<div class="corpo"><p>Para cada questão: o ponto cobrado, o que foi trocado e o correto, o porquê, a regra que decide, a base legal e os conexos necessários. Também confere o gabarito e sinaliza divergências.</p>
+<div class="lanes"><span class="lane">Lote 1</span><span class="lane">Lote 2</span><span class="lane">Lote 3</span><span class="lane">…</span></div></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot orq">2 · Plano<small>orquestrador</small></div>
+<div class="corpo"><p>Junta as questões por assunto (mesmo vindas de lotes diferentes), define a ordem didática e o peso ●●●, e reparte os assuntos entre os redatores. <span class="chk">você aprova</span></p></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot par">3 · Pesquisa<small>1 agente por grupo de assuntos</small></div>
+<div class="corpo"><p>Busca nas suas pastas (só leitura) e confere online o texto literal da lei e a jurisprudência. Entrega um dossiê por assunto.</p>
+<div class="lanes"><span class="lane">Grupo A</span><span class="lane">Grupo B</span><span class="lane">…</span></div></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot par">4 · Redação<small>1 agente a cada ~5 assuntos</small></div>
+<div class="corpo"><p>Escreve os blocos no modelo aprovado (erro → regra → tabelas → não confunda → conexos → matadores), usando o diagnóstico e o dossiê. Todos seguem o mesmo contrato de componentes.</p>
+<div class="lanes"><span class="lane">Assuntos 1–5</span><span class="lane">6–10</span><span class="lane">11–15</span><span class="lane">…</span></div></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot scr">5 · Montagem<small>script</small></div>
+<div class="corpo"><p>Monta o HTML no template (capa, mapa, sumário, véspera com todos os matadores). Confere mecanicamente: toda questão virou armadilha em algum bloco, todo bloco tem os componentes, nenhum termo proibido aparece e o último bloco não está mais raso que o primeiro.</p></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot rev">6 · Revisor de qualidade<small>1 a cada ~10 blocos</small></div>
+<div class="corpo"><p>Confere a precisão (lei literal, doutrina, jurisprudência), a cobertura de cada armadilha e a uniformidade do primeiro ao último bloco. Ajuste pequeno: o orquestrador corrige. Bloco reprovado: volta ao redator.</p>
+<div class="lanes"><span class="lane r">Blocos 1–10</span><span class="lane r">11–20</span><span class="lane r">…</span></div>
+<p class="volta">↺ Bloco reprovado volta à etapa 4. No máximo 2 rodadas; depois disso, a pendência é declarada na entrega.</p></div></div>
+<div class="seta">↓</div>
+
+<div class="et"><div class="rot orq">7 · Entrega<small>orquestrador</small></div>
+<div class="corpo"><p>Grava o HTML ao lado do arquivo de questões e informa o que o revisor apontou e o que foi corrigido.</p></div></div>
+</div>
+</body></html>
