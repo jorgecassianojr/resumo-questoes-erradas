@@ -1,4 +1,5 @@
 """Testes da leitura de exports Markdown, de `preparar` e da linha de comando de `extrair_tec`."""
+import base64
 import json
 import subprocess
 import sys
@@ -11,6 +12,8 @@ from extrair_tec import TipoIndefinido, extrair_arquivo, preparar
 SCRIPT = Path(__file__).resolve().parent.parent / "skill" / "scripts" / "extrair_tec.py"
 
 CAMPOS = ["tec_id", "numero", "disciplina", "assunto_tec", "formato", "gabarito", "resposta_aluno", "imagens_remotas"]
+# Lidos da ficha do schema 2 (design §4.1.2); None nos exports sem ficha.
+CAMPOS_DA_FICHA = ["resposta_ultima", "historico", "assunto_caminho", "comentario_situacao"]
 
 
 # --- amostras reais e sintéticas -------------------------------------------
@@ -33,14 +36,14 @@ def test_md_e_html_equivalentes_ti(ti, par):
 
 def test_md_schema_desconhecido(tmp_path, ti):
     f = tmp_path / "x.md"
-    f.write_text(ti["erradas_md"].read_text(encoding="utf-8").replace("schema_version: 1", "schema_version: 2", 1), encoding="utf-8")
+    f.write_text(ti["erradas_md"].read_text(encoding="utf-8").replace("schema_version: 1", "schema_version: 3", 1), encoding="utf-8")
     with pytest.raises(ValueError, match="schema_version"):
         extrair_arquivo(f)
 
 
 @pytest.mark.parametrize("ext", ["md", "html"])
-def test_sinteticas_erros(sinteticas, ext):
-    qs = {q["tec_id"]: q for q in extrair_arquivo(sinteticas / f"Revisão Erradas Sintética (Erros).{ext}")["questoes"]}
+def test_sinteticas_erros(sintetica, ext):
+    qs = {q["tec_id"]: q for q in extrair_arquivo(sintetica("Revisão Erradas Sintética (Erros)", ext))["questoes"]}
     assert qs["9000001"]["formato"] == "ME" and qs["9000001"]["gabarito"] == "C" and qs["9000001"]["resposta_aluno"] == "E"
     # desde 2026-10-25 a extensão exporta só o gabarito e o erro mais recente, sem "você também já marcou"
     assert len(qs["9000001"]["alternativas"]) == 2
@@ -51,15 +54,15 @@ def test_sinteticas_erros(sinteticas, ext):
 
 
 @pytest.mark.parametrize("ext", ["md", "html"])
-def test_sinteticas_erros_tipo_e_escopo(sinteticas, ext):
-    r = extrair_arquivo(sinteticas / f"Revisão Erradas Sintética (Erros).{ext}")
+def test_sinteticas_erros_tipo_e_escopo(sintetica, ext):
+    r = extrair_arquivo(sintetica("Revisão Erradas Sintética (Erros)", ext))
     assert r["tipo"] == "erradas" and r["escopo"] == "erros" and len(r["questoes"]) == 3
     assert [q["numero"] for q in r["questoes"]] == ["Q1", "Q2", "Q3"]
 
 
 @pytest.mark.parametrize("ext", ["md", "html"])
-def test_sinteticas_duvidas(sinteticas, ext):
-    r = extrair_arquivo(sinteticas / f"Revisão Dúvidas Sintética (Dúvidas).{ext}")
+def test_sinteticas_duvidas(sintetica, ext):
+    r = extrair_arquivo(sintetica("Revisão Dúvidas Sintética (Dúvidas)", ext))
     assert r["tipo"] == "duvidas" and r["escopo"] == "duvidas"
     qs = {q["tec_id"]: q for q in r["questoes"]}
     respondida, em_branco = qs["9000004"], qs["9000005"]
@@ -71,14 +74,32 @@ def test_sinteticas_duvidas(sinteticas, ext):
     assert all(a["aluno"] is None for a in em_branco["alternativas"]) and em_branco["resposta_aluno"] is None
 
 
-def test_sinteticas_md_e_html_equivalentes(sinteticas):
-    # As imagens diferem de propósito: o HTML as embute (data:), o Markdown fica com o link.
-    sem_imagem = [c for c in CAMPOS if c != "imagens_remotas"]
+@pytest.mark.parametrize("ext", ["md", "html"])
+def test_sinteticas_ficha_historico_e_imagem_salva(sintetica, ext, tmp_path):
+    erradas = {q["tec_id"]: q for q in preparar(sintetica("Revisão Erradas Sintética (Erros)", ext), dir_trabalho=tmp_path)["questoes"]}
+    me1, me2 = erradas["9000001"], erradas["9000002"]
+    assert me1["historico"] == {"erros": 2, "acertos": 1, "ultima_resolucao": "23/10/2026", "reincidente": True}
+    assert me1["assunto_caminho"] == "Direito Administrativo › Licitações e Contratos › Licitações: Modalidades"
+    assert (me1["resposta_ultima"], me1["comentario_situacao"]) == ("E (errou)", "possivelmente incompleto")
+    assert me1["imagens_locais"] == ["entrada/imagens/E1-1.png"] and me1["imagens"] == []
+    assert (tmp_path / "entrada" / "imagens" / "E1-1.png").read_bytes() == PNG_1X1
+    # sem caminho no índice a ficha cai em matéria › assunto; 1 erro e nenhum acerto não é reincidente
+    assert me2["assunto_caminho"] == "Direito Administrativo › Improbidade Administrativa: Prescrição"
+    assert me2["historico"] == {"erros": 1, "acertos": 0, "ultima_resolucao": "20/10/2026", "reincidente": False}
+    duvidas = preparar(sintetica("Revisão Dúvidas Sintética (Dúvidas)", ext))["questoes"]
+    assert [q["comentario_situacao"] for q in duvidas] == ["não tem", "sim"]
+    assert duvidas[1]["historico"] == {"erros": 0, "acertos": 0, "ultima_resolucao": None, "reincidente": False}
+
+
+def test_sinteticas_md_e_html_equivalentes(sintetica):
+    # As imagens diferem de propósito: o HTML as embute (data:), o Markdown as salva ao lado do arquivo.
+    sem_imagem = [c for c in CAMPOS if c != "imagens_remotas"] + CAMPOS_DA_FICHA
     for nome in ("Revisão Erradas Sintética (Erros)", "Revisão Dúvidas Sintética (Dúvidas)"):
-        a, b = (extrair_arquivo(sinteticas / f"{nome}.{ext}")["questoes"] for ext in ("md", "html"))
+        a, b = (extrair_arquivo(sintetica(nome, ext))["questoes"] for ext in ("md", "html"))
         assert [[x[c] for c in sem_imagem] for x in a] == [[y[c] for c in sem_imagem] for y in b]
         assert [x["alternativas"] for x in a] == [y["alternativas"] for y in b]
-        assert [bool(x["imagens"]) for x in a] == [bool(y["imagens_embutidas"]) for y in b]
+        assert [bool(x["comentario"]) for x in a] == [bool(y["comentario"]) for y in b]
+        assert [bool(x["imagens_arquivo"]) for x in a] == [bool(y["imagens_embutidas"]) for y in b]
 
 
 # --- gramática do Markdown (design 4.1.2) com documentos mínimos ------------
@@ -237,6 +258,184 @@ def test_md_lido_com_bom_e_quebras_do_windows(tmp_path):
     assert extrair_arquivo(f)["questoes"][0]["gabarito"] == "C"
 
 
+# --- schema_version 2: ficha de dados por questão (design §4.1.2) -------------
+
+FICHA_Q6 = {
+    "id_questao": "3041622",
+    "link": "https://www.tecconcursos.com.br/questoes/3041622",
+    "tipo": "Certo/Errado",
+    "materia": "Economia e Finanças Públicas",
+    "assunto": "Economia e Finanças Públicas › Microeconomia › Demanda e Oferta",
+    "gabarito": "Errado",
+    "sua_resposta": "Certo (errou)",
+    "historico": "3 erros, 1 acerto; última resolução em 23/10/2026 — ⚠ errou 2 vezes ou mais",
+    "comentario": "possivelmente incompleto",
+}
+ALTS_CE_ERROU_EM_C = (
+    "- **C)** Certo (gabarito incorreto ✗) — sua resposta — errou\n"
+    "- **E)** Errado (gabarito correto ✓)"
+)
+AVISO_INCOMPLETO = "> ⚠ Comentário possivelmente incompleto: o texto do TEC termina em “Por”, sem pontuação final."
+FM_V2 = 'schema_version: 2\ntitulo: "Caderno"\nescopo: "erros"'
+PNG_1X1 = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+
+
+def _md_v2(pasta, ficha=FICHA_Q6, alternativas=ALTS_CE_ERROU_EM_C, comentario=None, enunciado="Afirmação.",
+           frontmatter=FM_V2, nome="x.md"):
+    """Um export Markdown schema 2 mínimo, gravado em `pasta`: a ficha entre o título e `### Enunciado`."""
+    linhas = "\n".join(f"- {campo}: {valor}" for campo, valor in ficha.items())
+    titulo = f" — {ficha['assunto']}" if ficha.get("assunto", "não disponível") != "não disponível" else ""
+    com = f"\n\n### Comentário do professor\n\n{comentario}" if comentario is not None else ""
+    corpo = (f"## Questão 6{titulo}\n\n{linhas}\n\n### Enunciado\n\n{enunciado}\n\n"
+             f"### Alternativas\n\n{alternativas}{com}\n")
+    arquivo = Path(pasta) / nome
+    arquivo.write_text(_md(corpo, frontmatter), encoding="utf-8")
+    return arquivo
+
+
+def test_md_v2_ficha_vira_campos_novos_sem_mudar_os_antigos(tmp_path):
+    q = extrair_arquivo(_md_v2(tmp_path, comentario=f"Vejamos: Por\n\n{AVISO_INCOMPLETO}"))["questoes"][0]
+    assert q["tec_id"] == "3041622" and q["disciplina"] == "Economia e Finanças Públicas"
+    assert q["assunto_tec"] == "Demanda e Oferta"  # a folha, como no HTML; não o resto do título
+    assert q["assunto_caminho"] == "Economia e Finanças Públicas › Microeconomia › Demanda e Oferta"
+    assert q["historico"] == {"erros": 3, "acertos": 1, "ultima_resolucao": "23/10/2026", "reincidente": True}
+    assert q["resposta_ultima"] == "Certo (errou)" and q["comentario_situacao"] == "possivelmente incompleto"
+    assert q["comentario"] == "Vejamos: Por" and "Comentário possivelmente incompleto" not in q["comentario"]
+    assert (q["numero"], q["formato"], q["gabarito"], q["resposta_aluno"], q["resposta_origem"]) == (
+        "Q6", "CE", "E", "C", "etiqueta")
+
+
+def test_md_v2_nas_erradas_resposta_aluno_continua_sendo_o_erro(tmp_path):
+    # a ficha traz a ÚLTIMA resolução ("C (acertou)"); resposta_aluno segue vindo das etiquetas: o erro marcado
+    alts = (f"- **A)** um (gabarito incorreto ✗)\n- **B)** dois (gabarito incorreto ✗) — você já errou esta (depois acertou)\n"
+            f"- **C)** três (gabarito correto ✓) — {ACERTOU_DUVIDA}")
+    ficha = {**FICHA_Q6, "tipo": "Múltipla escolha", "gabarito": "C", "sua_resposta": "C (acertou)",
+             "historico": "1 erro, 2 acertos; última resolução em 02/03/2026", "comentario": "não tem"}
+    q = extrair_arquivo(_md_v2(tmp_path, ficha, alts))["questoes"][0]
+    assert (q["resposta_aluno"], q["resposta_origem"], q["resposta_ultima"]) == ("B", "etiqueta", "C (acertou)")
+    assert q["historico"] == {"erros": 1, "acertos": 2, "ultima_resolucao": "02/03/2026", "reincidente": False}
+    assert q["comentario_situacao"] == "não tem" and q["formato"] == "ME"
+
+
+@pytest.mark.parametrize("quem", ["erradas_md", "erradas_html", "duvidas_md", "duvidas_html"])
+def test_md_v1_e_html_sem_ficha_seguem_lidos_com_campos_novos_none(ti, quem):
+    for q in extrair_arquivo(ti[quem])["questoes"]:
+        assert {c: q[c] for c in CAMPOS_DA_FICHA} == dict.fromkeys(CAMPOS_DA_FICHA)
+        assert q["imagens_arquivo"] == []
+
+
+def test_html_legado_segue_lido_com_campos_novos_none(amostra_legado):
+    q = extrair_arquivo(amostra_legado)["questoes"][0]
+    assert {c: q[c] for c in CAMPOS_DA_FICHA} == dict.fromkeys(CAMPOS_DA_FICHA)
+
+
+def test_md_v2_nao_disponivel_e_ausente_nao_vira_disciplina(tmp_path):
+    ficha = {**FICHA_Q6, "materia": "não disponível", "assunto": "não disponível", "sua_resposta": "não disponível",
+             "historico": "não disponível", "comentario": "não incluído"}
+    q = extrair_arquivo(_md_v2(tmp_path, ficha))["questoes"][0]
+    assert (q["disciplina"], q["assunto_tec"], q["assunto_caminho"]) == ("", "", None)
+    assert (q["historico"], q["resposta_ultima"], q["comentario_situacao"]) == (None, None, "não incluído")
+
+
+@pytest.mark.parametrize("historico,esperado", [
+    ("nunca resolvida", {"erros": 0, "acertos": 0, "ultima_resolucao": None, "reincidente": False}),
+    ("1 erro, 0 acertos; última resolução em 02/03/2026",
+     {"erros": 1, "acertos": 0, "ultima_resolucao": "02/03/2026", "reincidente": False}),
+    ("2 erros, 1 acerto", {"erros": 2, "acertos": 1, "ultima_resolucao": None, "reincidente": True}),
+    ("0 erros, 4 acertos; última resolução em 10/10/2026",
+     {"erros": 0, "acertos": 4, "ultima_resolucao": "10/10/2026", "reincidente": False}),
+    ("não disponível", None),
+])
+def test_md_v2_formas_do_historico(tmp_path, historico, esperado):
+    q = extrair_arquivo(_md_v2(tmp_path, {**FICHA_Q6, "historico": historico}))["questoes"][0]
+    assert q["historico"] == esperado
+
+
+def test_md_v2_historico_desconhecido_falha_com_mensagem_clara(tmp_path):
+    with pytest.raises(ValueError, match="historico.*desconhecido|desconhecido.*historico"):
+        extrair_arquivo(_md_v2(tmp_path, {**FICHA_Q6, "historico": "errou várias vezes"}))
+
+
+def test_md_schema_3_falha_com_mensagem_clara(tmp_path):
+    with pytest.raises(ValueError, match=r"schema_version 3 não suportado.*1 ou 2"):
+        extrair_arquivo(_md_v2(tmp_path, frontmatter=FM_V2.replace("schema_version: 2", "schema_version: 3")))
+
+
+def test_md_v2_discursiva_sem_ficha_segue_lida_pela_frase(tmp_path):
+    # a extensão não põe ficha nas discursivas; o leitor não as trata, mas o arquivo não pode quebrar
+    corpo = ("## Questão 2 — Direito › Tema\n\nA Questão 2 (discursiva), de Direito › Tema, corresponde a "
+             "[#77](https://www.tecconcursos.com.br/questoes/77) no TEC Concursos.\n\n### Enunciado\n\nDiscorra.\n")
+    f = tmp_path / "d.md"
+    f.write_text(_md(corpo, FM_V2), encoding="utf-8")
+    q = extrair_arquivo(f)["questoes"][0]
+    assert q["tec_id"] == "77" and q["disciplina"] == "Direito" and q["assunto_tec"] == "Tema"
+    assert {c: q[c] for c in CAMPOS_DA_FICHA} == dict.fromkeys(CAMPOS_DA_FICHA)
+
+
+# --- schema 2: imagens salvas ao lado do Markdown (imagens/…) -------------------
+
+def _export_com_imagens(tmp_path, comentario, arquivos=("Q6-comentario-1.png",), enunciado="Afirmação."):
+    """`{tmp}/export/x.md` com `imagens/` ao lado, como a extensão grava; devolve o caminho do .md."""
+    pasta = tmp_path / "export"
+    (pasta / "imagens").mkdir(parents=True)
+    for nome in arquivos:
+        (pasta / "imagens" / nome).write_bytes(PNG_1X1 + nome.encode())
+    return _md_v2(pasta, comentario=comentario, enunciado=enunciado)
+
+
+def test_md_v2_imagem_local_copiada_para_entrada_imagens(tmp_path):
+    comentario = "Veja:\n\n![esquema das modalidades](imagens/Q6-comentario-1.png)\n\nFim."
+    export = _export_com_imagens(tmp_path, comentario)
+    lida = extrair_arquivo(export)["questoes"][0]
+    assert lida["imagens_arquivo"] == [str((export.parent / "imagens" / "Q6-comentario-1.png").resolve())]
+    assert lida["imagens"] == [] and lida["imagens_remotas"] is False   # não há URL para baixar
+    trabalho = tmp_path / "trabalho"
+    q = preparar(export, dir_trabalho=trabalho)["questoes"][0]
+    assert q["imagens_locais"] == ["entrada/imagens/E1-1.png"] and "imagens_arquivo" not in q
+    assert (trabalho / "entrada" / "imagens" / "E1-1.png").read_bytes() == PNG_1X1 + b"Q6-comentario-1.png"
+    assert q["imagens"] == [] and q["imagens_remotas"] is False
+
+
+def test_md_v2_varias_imagens_locais_a_mesma_so_uma_vez_e_rotulo_com_colchetes(tmp_path):
+    enunciado = "![fig \\[2\\]](imagens/Q6-enunciado-1.png)"
+    comentario = ("![a](imagens/Q6-comentario-1.png)\n\ntexto ![de novo](imagens/Q6-enunciado-1.png) e "
+                  "![b](imagens/Q6-comentario-2.png)")
+    export = _export_com_imagens(tmp_path, comentario, ("Q6-enunciado-1.png", "Q6-comentario-1.png", "Q6-comentario-2.png"),
+                                 enunciado)
+    q = preparar(export, dir_trabalho=tmp_path / "t")["questoes"][0]
+    assert q["imagens_locais"] == ["entrada/imagens/E1-1.png", "entrada/imagens/E1-2.png", "entrada/imagens/E1-3.png"]
+    conteudos = [(tmp_path / "t" / c).read_bytes() for c in q["imagens_locais"]]
+    assert [c[len(PNG_1X1):] for c in conteudos] == [b"Q6-enunciado-1.png", b"Q6-comentario-1.png", b"Q6-comentario-2.png"]
+
+
+def test_md_v2_imagem_local_faltando_avisa_e_segue(tmp_path, capsys):
+    export = _export_com_imagens(
+        tmp_path, "![some](imagens/Q6-comentario-1.png)\n\n![existe](imagens/Q6-comentario-2.png)",
+        ("Q6-comentario-2.png",))
+    q = preparar(export, dir_trabalho=tmp_path / "t")["questoes"][0]
+    err = capsys.readouterr().err
+    assert err.startswith("AVISO:") and "Q6-comentario-1.png" in err and "Q6" in err and "x.md" in err
+    assert q["imagens_locais"] == ["entrada/imagens/E1-1.png"]   # só a que existe; a faltante não vira URL
+    assert q["imagens"] == []
+
+
+def test_md_v2_so_imagens_dentro_de_imagens_ao_lado_do_arquivo(tmp_path, capsys):
+    (tmp_path / "segredo.png").write_bytes(b"nao")
+    export = _export_com_imagens(
+        tmp_path, "![x](imagens/../../segredo.png) ![y](imagens/sub/a.png) ![z](../imagens/a.png)", ())
+    assert extrair_arquivo(export)["questoes"][0]["imagens_arquivo"] == []
+    assert capsys.readouterr().err == ""   # nem copia, nem avisa: não é uma imagem da extensão
+
+
+def test_md_v2_imagem_local_nao_atrapalha_a_remota_omitida(tmp_path):
+    link = "https://exemplo.com/falhou.png"
+    export = _export_com_imagens(
+        tmp_path, f"![ok](imagens/Q6-comentario-1.png)\n\n [imagem omitida: falhou]({link})")
+    q = extrair_arquivo(export)["questoes"][0]
+    assert q["imagens"] == [link] and q["imagens_remotas"] is True and len(q["imagens_arquivo"]) == 1
+
+
 # --- preparar ---------------------------------------------------------------
 
 def test_preparar_ids_e_tipo(ti):
@@ -321,15 +520,28 @@ def test_cli_grava_o_resultado_de_preparar(ti, tmp_path):
     assert [q["id"] for q in gravado["questoes"]][:2] == ["E1", "E2"]
 
 
+def test_cli_copia_as_imagens_salvas_e_avisa_da_que_falta_no_stderr(tmp_path):
+    export = _export_com_imagens(tmp_path, "![a](imagens/Q6-comentario-1.png) ![b](imagens/Q6-comentario-2.png)")
+    trabalho = tmp_path / "trabalho"
+    trabalho.mkdir()
+    p = _cli(trabalho / "questoes.json", export)
+    assert p.returncode == 0, p.stderr
+    assert p.stderr.startswith("AVISO:") and "Q6-comentario-2.png" in p.stderr and "1 questões" in p.stdout
+    texto = (trabalho / "questoes.json").read_text(encoding="utf-8")
+    assert "imagens_arquivo" not in texto   # o JSON leva só o caminho relativo da cópia
+    assert json.loads(texto)["questoes"][0]["imagens_locais"] == ["entrada/imagens/E1-1.png"]
+    assert (trabalho / "entrada" / "imagens" / "E1-1.png").is_file()
+
+
 def test_cli_arquivo_que_nao_e_export_ou_versao_desconhecida_sai_com_1(ti, tmp_path):
     saida = tmp_path / "q.json"
     nao_export = tmp_path / "nota.md"
     nao_export.write_text("# Só anotações\n", encoding="utf-8")
     p = _cli(saida, nao_export)
     assert p.returncode == 1 and "schema_version" in p.stderr and not saida.exists()
-    v2 = tmp_path / "v2.md"
-    v2.write_text(ti["erradas_md"].read_text(encoding="utf-8").replace("schema_version: 1", "schema_version: 2", 1), encoding="utf-8")
-    p = _cli(saida, v2)
+    v3 = tmp_path / "v3.md"
+    v3.write_text(ti["erradas_md"].read_text(encoding="utf-8").replace("schema_version: 1", "schema_version: 3", 1), encoding="utf-8")
+    p = _cli(saida, v3)
     assert p.returncode == 1 and "schema_version" in p.stderr
     p = _cli(saida, tmp_path / "nao_existe.md")
     assert p.returncode == 1 and "nao_existe.md" in p.stderr

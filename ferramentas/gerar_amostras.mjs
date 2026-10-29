@@ -1,8 +1,10 @@
 // Gera as amostras sintéticas com os renderizadores da própria extensão do usuário
 // (HTML e Markdown), para que o formato exercitado nos testes seja o que a extensão
-// escreve de verdade:
-//   - `sinteticas/`: exports de erradas e de dúvidas (ME e C/E, com todas as etiquetas)
-//     e um caderno sem pista de tipo;
+// escreve de verdade (schema 2: ficha de dados por questão):
+//   - `sinteticas/`: exports de erradas e de dúvidas (ME e C/E, com todas as etiquetas, o
+//     histórico do aluno, o caminho do assunto e um comentário possivelmente incompleto)
+//     e um caderno sem pista de tipo. O .md com imagem salva vai para a subpasta `{base}/`
+//     com `imagens/` ao lado, como a extensão grava (`planejarGravacao` com `imagens`);
 //   - `partes/`: um export Markdown grande, partido em 3 partes + índice, gravado na
 //     subpasta com os nomes que a extensão usa (`renderMarkdownDocuments` + `planejarGravacao`).
 //
@@ -27,10 +29,11 @@ const DATA_EXPORT = "2026-10-24";
 const DISCIPLINA = "Direito Administrativo";
 
 // Imagem do comentário do ME1: no HTML a extensão a embute como data: (src/lib/images.js);
-// no Markdown ela fica como link remoto (o .md não embute imagens).
+// no Markdown ela é salva em `imagens/` ao lado do .md e o texto cita o caminho relativo
+// (src/lib/imagens-md.js).
 const URL_IMAGEM = "https://exemplo.invalido/figuras/modalidades.png";
-const PNG_1X1 = "data:image/png;base64,"
-  + "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+const PNG_1X1_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+const PNG_1X1 = `data:image/png;base64,${PNG_1X1_BASE64}`;
 
 const alt = (letra, texto, correta, percentual = null) => ({
   letra, textoHtml: `<p>${texto}</p>`, correta, percentual, marcadaPorMim: false,
@@ -42,9 +45,15 @@ const altsCE = (gabarito, percentualErrada) => [
   alt("E", "Errado", gabarito === "E", gabarito === "E" ? null : percentualErrada),
 ];
 
-// ME1: o aluno marcou E; gabarito C. Todas as alternativas (modo "original").
+// ME1: o aluno marcou E; gabarito C. Todas as alternativas (modo "original"). Dois erros e um
+// acerto no histórico (reincidente), caminho do assunto com 3 níveis e comentário cortado: o
+// texto termina em "Por", como a #3041622 do TEC, sem pontuação final.
 const ME1 = {
-  id: 9000001, numero: 1, meta: { disciplina: DISCIPLINA, assunto: "Licitações: Modalidades" },
+  id: 9000001, numero: 1,
+  meta: {
+    disciplina: DISCIPLINA, assunto: "Licitações: Modalidades",
+    assuntoCaminho: [DISCIPLINA, "Licitações e Contratos", "Licitações: Modalidades"],
+  },
   enunciadoHtml: "<p>São modalidades de licitação previstas na Lei 14.133/2021, EXCETO:</p>",
   alternativas: [
     alt("A", "pregão", false, 10), alt("B", "concorrência", false, 12),
@@ -52,9 +61,12 @@ const ME1 = {
     alt("E", "diálogo competitivo", false, 30),
   ],
   gabarito: "C", minhaResposta: "E", acertouUltima: false, errosMarcados: ["E"],
+  historico: { erros: 2, acertos: 1, ultimaResolucao: "23/10/2026" },
+  possuiComentario: true,
   comentarioHtml: "<p>Art. 28. São modalidades de licitação: I - pregão; II - concorrência; "
     + "III - concurso; IV - leilão; V - diálogo competitivo.</p>"
-    + `<p><img src="${URL_IMAGEM}" alt="esquema das modalidades"></p>`,
+    + `<p><img src="${URL_IMAGEM}" alt="esquema das modalidades"></p>`
+    + "<p>A tomada de preços, da lei anterior, não consta mais do rol. Por</p>",
 };
 
 // ME2: dois erros no histórico (A mais recente, D anterior); modo "meus-erros"
@@ -71,6 +83,8 @@ const ME2 = {
     alt("E", "5 anos, contados da ciência do fato", false, 18),
   ],
   gabarito: "B", minhaResposta: "A", acertouUltima: false, errosMarcados: ["A", "D"],
+  historico: { erros: 1, acertos: 0, ultimaResolucao: "20/10/2026" },
+  possuiComentario: true,
   modoSelecao: "meus-erros",
   comentarioHtml: "<p>Art. 23. A ação para a aplicação das sanções previstas nesta lei prescreve em "
     + "8 (oito) anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, "
@@ -85,6 +99,8 @@ const CE1 = {
     + "<p>Os atos administrativos vinculados podem ser revogados por razões de conveniência e oportunidade.</p>",
   alternativas: altsCE("E", 40),
   gabarito: "E", minhaResposta: "E", acertouUltima: true, errosMarcados: ["C"],
+  historico: { erros: 1, acertos: 2, ultimaResolucao: "22/10/2026" },
+  possuiComentario: true,
   comentarioHtml: "<p>A revogação é juízo de conveniência e oportunidade, próprio do poder discricionário. "
     + "O ato vinculado não admite revogação por esse motivo.</p>",
 };
@@ -97,6 +113,8 @@ const CE2 = {
     + "independentemente de provocação do Judiciário.</p>",
   alternativas: altsCE("C", 35),
   gabarito: "C", minhaResposta: "C", acertouUltima: true, errosMarcados: [],
+  historico: { erros: 0, acertos: 1, ultimaResolucao: "21/10/2026" },
+  possuiComentario: false,
 };
 
 // CE3: favorita ainda não respondida (sem resposta e sem resultado).
@@ -105,6 +123,8 @@ const CE3 = {
   enunciadoHtml: "<p>A responsabilidade civil do Estado por ato comissivo de seus agentes é, em regra, objetiva.</p>",
   alternativas: altsCE("C", 22),
   gabarito: "C", minhaResposta: null, acertouUltima: null, errosMarcados: [],
+  historico: { erros: 0, acertos: 0, ultimaResolucao: null },   // nunca resolvida
+  possuiComentario: true,
   comentarioHtml: "<p>Art. 37, § 6º, da Constituição: as pessoas jurídicas de direito público respondem "
     + "pelos danos que seus agentes, nessa qualidade, causarem a terceiros.</p>",
 };
@@ -133,21 +153,44 @@ const QUESTOES_PARTES = [1, 2, 3, 4, 5, 6].map((n) => {
       + `<p>${FRASE_LONGA.repeat(12)}</p>`,
     alternativas: altsCE(gabarito, 30),
     gabarito, minhaResposta: errada, acertouUltima: false, errosMarcados: [errada],
+    possuiComentario: true,   // sem `historico`: a ficha diz "não disponível" (o desempenho não veio)
     comentarioHtml: `<p>Explicação sintética da afirmação número ${n}.</p><p>${FRASE_LONGA.repeat(16)}</p>`,
   };
 });
 
-/** O que a extensão faz antes do HTML (inject.js): embute as imagens; o .md fica com o link. */
+/** O que a extensão faz antes do HTML (inject.js): embute as imagens como data:. */
 const comImagensEmbutidas = (q) => ({
   ...q, comentarioHtml: q.comentarioHtml && q.comentarioHtml.replaceAll(URL_IMAGEM, PNG_1X1),
 });
 
+/** A figura do comentário salva ao lado do .md: `imagens/Q{n}-comentario-1.png` (imagens-md.js). */
+const nomeImagemSalva = (q) => `Q${q.numero}-comentario-1.png`;
+const temImagem = (q) => Boolean(q.comentarioHtml?.includes(URL_IMAGEM));
+
+/** O que a extensão faz antes do .md (inject.js): o src da figura baixada vira o caminho em imagens/. */
+const comImagensSalvas = (q) => (temImagem(q)
+  ? { ...q, comentarioHtml: q.comentarioHtml.replaceAll(URL_IMAGEM, `imagens/${nomeImagemSalva(q)}`) }
+  : q);
+
+/** As figuras que o coletor teria guardado (`criarColetorImagens().arquivos()`): um PNG de 1×1. */
+const imagensSalvas = (questoes) => questoes.filter(temImagem).map((q) => ({
+  nome: nomeImagemSalva(q), blob: new Blob([Buffer.from(PNG_1X1_BASE64, "base64")], { type: "image/png" }),
+}));
+
 const importar = (relativo) => import(pathToFileURL(path.join(SRC, relativo)).href);
 
-function gravar(arquivo, texto) {
+function gravar(arquivo, conteudo) {
   fs.mkdirSync(path.dirname(arquivo), { recursive: true });
-  fs.writeFileSync(arquivo, texto, "utf8");
+  fs.writeFileSync(arquivo, conteudo);   // texto sai em UTF-8; as imagens, em bytes
   console.log(`gerado: ${path.relative(SAIDA, arquivo)}`);
+}
+
+/** Grava o plano de `planejarGravacao` como o worker da extensão: subpasta, e `pasta` (imagens/) dentro dela. */
+async function gravarPlano(pasta, plano) {
+  for (const a of plano.arquivos) {
+    const conteudo = a.blob ? Buffer.from(await a.blob.arrayBuffer()) : a.texto;
+    gravar(path.join(pasta, plano.subpasta ?? "", a.pasta ?? "", a.nome), conteudo);
+  }
 }
 
 async function main() {
@@ -159,8 +202,13 @@ async function main() {
   const pastaSinteticas = path.join(SAIDA, "sinteticas");
   for (const { nome, questoes, html = true, ...resto } of ARQUIVOS) {
     const info = { ...resto, titulo: nome, dataExport: DATA_EXPORT, comentariosSolicitados: true };
-    gravar(path.join(pastaSinteticas, `${nome}.md`), renderMarkdownDocument(questoes, info));
-    if (html) gravar(path.join(pastaSinteticas, `${nome}.html`), renderHtmlDocument(questoes.map(comImagensEmbutidas), info));
+    const base = limitarNomeBase(sanitizeFilename(nome));
+    const documentos = renderMarkdownDocuments(questoes.map(comImagensSalvas), info);
+    await gravarPlano(pastaSinteticas, planejarGravacao("md", base, { documentos, imagens: imagensSalvas(questoes) }));
+    if (html) {
+      const documentoHtml = renderHtmlDocument(questoes.map(comImagensEmbutidas), info);
+      await gravarPlano(pastaSinteticas, planejarGravacao("html", base, { html: documentoHtml }));
+    }
   }
 
   // Como em inject.js: título = tituloExportacao, base = limitarNomeBase(sanitizeFilename(título)).
@@ -177,7 +225,7 @@ async function main() {
   }
   const base = limitarNomeBase(sanitizeFilename(info.titulo));
   const plano = planejarGravacao("md", base, { documentos, indice: (arquivos) => renderMarkdownIndex(arquivos, info) });
-  for (const arquivo of plano.arquivos) gravar(path.join(SAIDA, "partes", plano.subpasta, arquivo.nome), arquivo.texto);
+  await gravarPlano(path.join(SAIDA, "partes"), plano);
 }
 
 main().catch((erro) => {

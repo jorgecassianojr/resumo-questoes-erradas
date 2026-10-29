@@ -253,10 +253,84 @@ def test_tipos_de_imagem_embutida(tmp_path, uri, arquivo, conteudo):
     assert (tmp_path / "entrada" / "imagens" / arquivo).read_bytes() == conteudo
 
 
+def test_imagem_do_arquivo_continua_a_numeracao_das_embutidas(tmp_path):
+    origem = tmp_path / "Q1-comentario-1.png"
+    origem.write_bytes(PNG_1X1)
+    questao = {"id": "E1", "imagens_embutidas": ["data:image/png;base64," + base64.b64encode(b"embutida").decode()],
+               "imagens_arquivo": [str(origem)]}
+    r = extrair_tec._trocar_embutidas(questao, tmp_path / "t")
+    assert r["imagens_locais"] == ["entrada/imagens/E1-1.png", "entrada/imagens/E1-2.png"]
+    assert (tmp_path / "t" / "entrada" / "imagens" / "E1-2.png").read_bytes() == PNG_1X1
+    assert "imagens_embutidas" not in r and "imagens_arquivo" not in r
+
+
 def test_amostra_sintetica_html_traz_a_imagem_embutida(sinteticas, tmp_path):
     r = preparar(sinteticas / "Revisão Erradas Sintética (Erros).html", dir_trabalho=tmp_path)
     assert [q["imagens_locais"] for q in r["questoes"]] == [["entrada/imagens/E1-1.png"], [], []]
     assert (tmp_path / "entrada" / "imagens" / "E1-1.png").read_bytes() == PNG_1X1
+
+
+# --- schema 2: ficha de dados por questão (dl.ec-ficha, design §4.1.1) ----------------
+
+FICHA_HTML = {
+    "id_questao": "10",
+    "link": '<a class="ec-ficha-link" href="https://www.tecconcursos.com.br/questoes/10" target="_blank">'
+            "https://www.tecconcursos.com.br/questoes/10</a>",
+    "tipo": "Certo/Errado",
+    "materia": "Disciplina",
+    "assunto": "Disciplina › Tema › Assunto",
+    "gabarito": "Certo",
+    "sua_resposta": "Errado (errou)",
+    "historico": '3 erros, 1 acerto; última resolução em 23/10/2026 — <span class="ec-ficha-alerta">'
+                 "⚠ errou 2 vezes ou mais</span>",
+    "comentario": '<span class="ec-ficha-aviso">possivelmente incompleto</span>',
+}
+COMENTARIO_INCOMPLETO = (
+    '<div class="ec-comentario"><div class="ec-comentario-titulo">💬 Comentário do professor</div>'
+    '<div class="questao-enunciado-texto"><p>Vejamos: Por</p></div>'
+    '<div class="ec-comentario-incompleto">⚠ Comentário possivelmente incompleto: o texto do TEC termina em '
+    "“Vejamos: Por”, sem pontuação final.</div></div>"
+)
+
+
+def _html_v2(ficha=FICHA_HTML, schema="2", comentario=COMENTARIO_INCOMPLETO):
+    """O HTML atual com a `<meta>` do schema e a ficha logo depois do cabeçalho da questão (html.js)."""
+    itens = "".join(f'<dt>{c}</dt><dd data-campo="{c}">{v}</dd>' for c, v in ficha.items())
+    html = _html(etiqueta="sua resposta — errou", atual=True, escopo_frase=FRASE_ERROS)
+    html = html.replace("<html>", f'<html><head><meta name="tec-export-schema" content="{schema}"></head>')
+    html = html.replace("Assunto</div>", f'Assunto</div><dl class="ec-ficha">{itens}</dl>')
+    return html.replace("</ul></article>", f"</ul>{comentario}</article>")
+
+
+def test_html_v2_ficha_lida_pelo_data_campo(tmp_path):
+    q = _ler(tmp_path, "x.html", _html_v2())["questoes"][0]
+    assert q["resposta_ultima"] == "Errado (errou)"
+    assert q["historico"] == {"erros": 3, "acertos": 1, "ultima_resolucao": "23/10/2026", "reincidente": True}
+    assert q["assunto_caminho"] == "Disciplina › Tema › Assunto" and q["comentario_situacao"] == "possivelmente incompleto"
+    # o que já existia não muda: vem do cabeçalho, das etiquetas e do corpo
+    assert (q["tec_id"], q["disciplina"], q["assunto_tec"], q["gabarito"], q["resposta_aluno"]) == (
+        "10", "Disciplina", "Assunto", "C", "E")
+    assert q["comentario"] == "Vejamos: Por"  # sem o aviso âmbar do exportador
+
+
+def test_html_v2_nao_disponivel_e_ausente(tmp_path):
+    ficha = {**FICHA_HTML, "assunto": "não disponível", "historico": "não disponível", "sua_resposta": "em branco",
+             "comentario": "não tem"}
+    q = _ler(tmp_path, "x.html", _html_v2(ficha, comentario=""))["questoes"][0]
+    assert (q["assunto_caminho"], q["historico"], q["resposta_ultima"], q["comentario_situacao"]) == (
+        None, None, "em branco", "não tem")
+
+
+def test_html_sem_a_meta_do_schema_ignora_a_ficha(tmp_path):
+    html = _html_v2().replace('<meta name="tec-export-schema" content="2">', "")
+    q = _ler(tmp_path, "x.html", html)["questoes"][0]
+    assert {c: q[c] for c in ("resposta_ultima", "historico", "assunto_caminho", "comentario_situacao")} == {
+        "resposta_ultima": None, "historico": None, "assunto_caminho": None, "comentario_situacao": None}
+
+
+def test_html_schema_3_falha_com_mensagem_clara(tmp_path):
+    with pytest.raises(ValueError, match=r"tec-export-schema 3 não suportado.*atualize extrair_tec.py"):
+        _ler(tmp_path, "x.html", _html_v2(schema="3"))
 
 
 # --- export parcial (completude) ----------------------------------------------

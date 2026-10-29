@@ -42,6 +42,18 @@ def sinteticas(raiz) -> Path:
     return raiz / "amostras" / "sinteticas"
 
 
+@pytest.fixture(scope="session")
+def sintetica(sinteticas):
+    """Caminho de um export sintético por nome e extensão. Com imagem salva, a extensão grava o `.md`
+    numa subpasta `{nome}\\` ao lado de `imagens\\`; sem ela, o `.md` fica solto. `pasta` troca
+    `amostras/sinteticas` por outra (as amostras regeneradas do teste da extensão)."""
+    def caminho(nome: str, ext: str, pasta: Path | None = None) -> Path:
+        base = pasta or sinteticas
+        em_subpasta = base / nome / f"{nome}.md"
+        return em_subpasta if ext == "md" and em_subpasta.is_file() else base / f"{nome}.{ext}"
+    return caminho
+
+
 BASE_PARTES = "Caderno Sintético Grande - Erradas - Filtro automático"
 
 

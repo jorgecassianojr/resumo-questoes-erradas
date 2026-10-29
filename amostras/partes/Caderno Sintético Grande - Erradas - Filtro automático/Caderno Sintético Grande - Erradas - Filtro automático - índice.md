@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 type: knowledge
 purpose: "índice das partes de uma exportação de questões"
 domain: "concursos"

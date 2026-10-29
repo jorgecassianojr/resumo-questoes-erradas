@@ -101,18 +101,18 @@ def test_parte_repetida_falha(partes, tmp_path):
         preparar([partes["partes"][0], copia])
 
 
-@pytest.mark.parametrize("nomes", [
-    ("Revisão Erradas Sintética (Erros).md", "Revisão Dúvidas Sintética (Dúvidas).md"),  # dois exports
-    ("Revisão Erradas Sintética (Erros).md", "Revisão Erradas Sintética (Erros).html"),  # o mesmo, em dois formatos
+@pytest.mark.parametrize("exports", [
+    (("Revisão Erradas Sintética (Erros)", "md"), ("Revisão Dúvidas Sintética (Dúvidas)", "md")),  # dois exports
+    (("Revisão Erradas Sintética (Erros)", "md"), ("Revisão Erradas Sintética (Erros)", "html")),  # o mesmo, em dois formatos
 ])
-def test_dois_exports_inteiros_falham(sinteticas, tmp_path, nomes):
-    p = _cli(tmp_path / "q.json", *(sinteticas / n for n in nomes))
+def test_dois_exports_inteiros_falham(sintetica, tmp_path, exports):
+    p = _cli(tmp_path / "q.json", *(sintetica(nome, ext) for nome, ext in exports))
     assert p.returncode == 1 and "ERRO: um export por resumo" in p.stderr
 
 
-def test_parte_misturada_com_export_inteiro_falha(partes, sinteticas):
+def test_parte_misturada_com_export_inteiro_falha(partes, sintetica):
     with pytest.raises(ValueError, match="um export por resumo"):
-        preparar([partes["partes"][0], sinteticas / "Revisão Erradas Sintética (Erros).md"])
+        preparar([partes["partes"][0], sintetica("Revisão Erradas Sintética (Erros)", "md")])
 
 
 # --- nome-base quando os arquivos foram renomeados ------------------------------------------

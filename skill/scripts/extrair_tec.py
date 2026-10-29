@@ -4,8 +4,10 @@ Lê o export e devolve um dicionário padronizado, igual para qualquer formato d
 entrada. Contrato com a extensão (`extensao-chrome/src/`): `render/html.js` e
 `render/markdown.js` (os dois formatos), `lib/resposta-aluno.js` (etiquetas do aluno),
 `lib/como-ler.js` (marcas de gabarito), `lib/questao-status.js` (frase de escopo),
-`lib/plano-gravacao.js` (nomes dos arquivos e das partes do Markdown) e `lib/images.js`
-(imagens embutidas no HTML); formatos descritos no design, seções 4.1 a 4.2.
+`lib/plano-gravacao.js` (nomes dos arquivos e das partes do Markdown), `lib/images.js`
+(imagens embutidas no HTML), `lib/imagens-md.js` (imagens salvas ao lado do Markdown),
+`lib/ficha-questao.js` (a ficha de dados do schema 2) e `lib/comentario-completo.js` (aviso do
+comentário); formatos descritos no design, seções 4.1 a 4.2.
 
 Uso:  python extrair_tec.py <saida.json> <export> [--tipo erradas|duvidas]
 Saída: 0 ok; 2 tipo indefinido (imprime "TIPO INDEFINIDO: <arquivo>"); 1 o arquivo
@@ -21,6 +23,7 @@ import base64
 import binascii
 import json
 import re
+import shutil
 import sys
 import unicodedata
 import urllib.parse
@@ -184,12 +187,58 @@ def _resposta_pela_etiqueta(alternativas: list[dict], prioridade: tuple = _PRIOR
     return None
 
 
+# --- ficha de dados do schema 2 (src/lib/ficha-questao.js da extensão) -------------------
+
+_NAO_DISPONIVEL = "não disponível"
+_SEM_RESOLUCAO = "nunca resolvida"
+# "3 erros, 1 acerto; última resolução em 23/10/2026[ — ⚠ errou 2 vezes ou mais]" (a data pode faltar)
+_HISTORICO = re.compile(r"(\d+) erros?, (\d+) acertos?(?:; última resolução em (\d{2}/\d{2}/\d{4}))?")
+_ERROS_DA_REINCIDENCIA = 2   # a extensão avisa "errou 2 vezes ou mais" a partir daqui
+
+
+def _valor_da_ficha(ficha: dict, campo: str) -> str | None:
+    """O valor do campo, ou None quando falta ou a extensão escreveu "não disponível"."""
+    valor = _espacos(ficha.get(campo, ""))
+    return None if valor in ("", _NAO_DISPONIVEL) else valor
+
+
+def _historico_da_ficha(valor: str | None) -> dict | None:
+    """O campo `historico` da ficha como `{erros, acertos, ultima_resolucao, reincidente}`; None se não há dado."""
+    if valor is None:
+        return None
+    if valor == _SEM_RESOLUCAO:
+        erros, acertos, data = 0, 0, None
+    else:
+        achado = _HISTORICO.match(valor)
+        if achado is None:
+            raise ValueError(
+                f"historico desconhecido na ficha: {valor!r}. O formato do export mudou; "
+                "atualize _HISTORICO em extrair_tec.py."
+            )
+        erros, acertos, data = int(achado[1]), int(achado[2]), achado[3]
+    return {"erros": erros, "acertos": acertos, "ultima_resolucao": data, "reincidente": erros >= _ERROS_DA_REINCIDENCIA}
+
+
+def _dados_da_ficha(ficha: dict | None) -> dict:
+    """Os quatro campos que a ficha acrescenta à questão; todos None num export sem ficha."""
+    ficha = ficha or {}
+    return {
+        "resposta_ultima": _valor_da_ficha(ficha, "sua_resposta"),   # a ÚLTIMA resolução, ex. "Certo (errou)"
+        "historico": _historico_da_ficha(_valor_da_ficha(ficha, "historico")),
+        "assunto_caminho": _valor_da_ficha(ficha, "assunto"),
+        "comentario_situacao": _valor_da_ficha(ficha, "comentario"),
+    }
+
+
 def _montar_questao(
     *, tec_id: str, numero: str, disciplina: str, assunto_tec: str, enunciado: str,
     alternativas: list[dict], comentario: str, imagens: list[str], embutidas: list[str] = (),
+    ficha: dict | None = None, imagens_arquivo: list[str] = (),
 ) -> dict:
     """A questão no formato padronizado, igual para qualquer formato de entrada. `imagens`:
-    endereços remotos; `embutidas`: os `data:image/…` do HTML (o `preparar` os grava em arquivo)."""
+    endereços remotos; `embutidas`: os `data:image/…` do HTML e `imagens_arquivo`: os arquivos salvos
+    ao lado do Markdown (o `preparar` copia os dois para `entrada/imagens`); `ficha`: os campos
+    `chave → valor` da ficha do schema 2, quando o export a tem."""
     resposta = _resposta_pela_etiqueta(alternativas)
     return {
         "tec_id": tec_id,
@@ -206,6 +255,8 @@ def _montar_questao(
         "imagens_remotas": bool(imagens),
         "imagens": imagens,
         "imagens_embutidas": list(dict.fromkeys(embutidas)),  # a mesma imagem duas vezes: uma só
+        "imagens_arquivo": list(dict.fromkeys(imagens_arquivo)),
+        **_dados_da_ficha(ficha),
     }
 
 
@@ -245,7 +296,12 @@ def _ler_cabecalho(bloco: Tag) -> tuple[str, str, str, str]:
     return numero, tec_id, disciplina, " • ".join(resto[1:])
 
 
-def _ler_questao(bloco: Tag) -> dict:
+def _ler_ficha_html(bloco: Tag) -> dict:
+    """`chave → texto` de `dl.ec-ficha dd[data-campo]` (render/html.js); o `dt` não serve de chave."""
+    return {dd["data-campo"]: _espacos(dd.get_text()) for dd in bloco.select("dl.ec-ficha dd[data-campo]")}
+
+
+def _ler_questao(bloco: Tag, com_ficha: bool = False) -> dict:
     numero, tec_id, disciplina, assunto = _ler_cabecalho(bloco)
     enunciado = next(
         (e for e in bloco.select(".questao-enunciado-texto") if e.find_parent(class_="ec-comentario") is None),
@@ -267,6 +323,7 @@ def _ler_questao(bloco: Tag) -> dict:
         comentario=_texto(comentario) if comentario is not None else "",
         imagens=[img["src"] for img in bloco.find_all("img", src=re.compile(r"^https?://"))],
         embutidas=[img["src"] for img in bloco.find_all("img", src=_DATA_IMAGEM)],
+        ficha=_ler_ficha_html(bloco) if com_ficha else None,
     )
 
 
@@ -312,9 +369,27 @@ def _completude_do_html(soup: BeautifulSoup, titulo: str) -> dict:
     }
 
 
+_SCHEMA_HTML_COM_FICHA = "2"
+
+
+def _html_tem_ficha(soup: BeautifulSoup, nome: str) -> bool:
+    """O `<meta name="tec-export-schema">` do HTML com ficha (render/html.js); sem ele, o HTML é o de antes."""
+    meta = soup.find("meta", attrs={"name": "tec-export-schema"})
+    if meta is None:
+        return False
+    versao = str(meta.get("content", "")).strip()
+    if versao != _SCHEMA_HTML_COM_FICHA:
+        raise ValueError(
+            f"tec-export-schema {versao} não suportado em {nome} (esperado {_SCHEMA_HTML_COM_FICHA}): "
+            "o formato do export mudou; atualize extrair_tec.py."
+        )
+    return True
+
+
 def _ler_html(caminho: Path) -> dict:
     soup = BeautifulSoup(caminho.read_text(encoding="utf-8"), "html.parser")
     atual = soup.select_one("main.ec-folha") is not None or soup.select_one("nav#ec-sumario") is not None
+    com_ficha = _html_tem_ficha(soup, caminho.name)
     for tag in soup(["style", "script", "nav"]):
         tag.decompose()
     blocos = soup.select("div.questao")
@@ -329,13 +404,13 @@ def _ler_html(caminho: Path) -> dict:
         "parte": None,
         "partes": None,
         **_completude_do_html(soup, titulo),
-        "questoes": [_ler_questao(bloco) for bloco in blocos],
+        "questoes": [_ler_questao(bloco, com_ficha) for bloco in blocos],
     }
 
 
-# --- leitura do Markdown (schema_version 1, design §4.1.2) ------------------------
+# --- leitura do Markdown (schema_version 1 e 2, design §4.1.2) -----------------------
 
-_SCHEMA_MARKDOWN = 1
+_SCHEMAS_MARKDOWN = (1, 2)
 
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---[ \t]*(?:\n|\Z)", re.DOTALL)
 _CABECA_QUESTAO = re.compile(r"^## Questão (\S+)(?: — (.*))?$", re.MULTILINE)
@@ -346,9 +421,15 @@ _ITEM_ALTERNATIVA = re.compile(r"^- \*\*(\w+)\)\*\* ?", re.MULTILINE)
 _MARCA_GABARITO = re.compile(r"\s*\((gabarito correto ✓|gabarito incorreto ✗)\)(?: — (.+))?\s*\Z")
 # `[imagem omitida: descrição](url)`, solto ou dentro de outro link (aí a descrição vem com `\]`).
 _IMAGEM_OMITIDA = re.compile(r"imagem omitida:(?:\\.|[^\\\]\n])*?\\?\]\((https?://[^)\s]+)\)")
+# Imagem que a extensão salvou ao lado do .md (schema 2): `![descrição](imagens/Q6-comentario-1.png)`. Só
+# `imagens/{arquivo}`, sem outro nível de pasta: nada de sair de `imagens/`. O rótulo pode ter `\]`.
+_IMAGEM_LOCAL = re.compile(r"!\[(?:\\.|[^\\\]\n])*\]\(imagens/([^/\\)\s]+)\)")
+# Linha da ficha de dados do schema 2, logo abaixo do título da questão: `- chave: valor`.
+_ITEM_FICHA = re.compile(r"^- ([a-z_]+): (.*)$", re.MULTILINE)
 # Avisos que a extensão acrescenta no fim das seções; não são conteúdo da questão.
 _AVISO_EXPORTADOR = re.compile(
-    r"^> ⚠ (?:O enunciado contém|Uma ou mais alternativas contêm|O comentário do professor contém) .*$",
+    r"^> ⚠ (?:(?:O enunciado contém|Uma ou mais alternativas contêm|O comentário do professor contém) "
+    r"|Comentário possivelmente incompleto: ).*$",
     re.MULTILINE,
 )
 _SECAO_VAZIA = frozenset({"_(sem enunciado)_", "_(comentário vazio)_"})
@@ -405,25 +486,56 @@ def _ler_alternativas_markdown(secao: str) -> list[dict]:
     return alternativas
 
 
-def _ler_questao_markdown(numero: str, tema: str, texto: str) -> dict:
-    """Uma questão: `numero` e `tema` vêm do título `## Questão …`; `texto` é o que vem depois dele."""
+def _imagens_do_arquivo(texto: str, numero: str, caminho: Path) -> list[str]:
+    """Os arquivos de `imagens/` citados no texto da questão, como caminhos absolutos. Arquivo que não está
+    ao lado do .md: `AVISO:` no stderr, e a imagem fica de fora (sem URL, não há o que baixar)."""
+    achadas = []
+    for nome in dict.fromkeys(_IMAGEM_LOCAL.findall(texto)):
+        arquivo = (caminho.parent / "imagens" / nome).resolve()
+        if arquivo.is_file():
+            achadas.append(str(arquivo))
+        else:
+            print(f"AVISO: a imagem imagens/{nome} da Q{numero} não está ao lado de {caminho.name}; "
+                  "o resumo segue sem ela.", file=sys.stderr)
+    return achadas
+
+
+def _dados_de_identificacao(ficha: dict, tema: str, abertura: str) -> tuple[str, str, str]:
+    """(id do TEC, disciplina, assunto folha). Com ficha (schema 2) vêm dela: matéria, e a folha é o último
+    trecho do caminho do assunto, como no cabeçalho do HTML; sem ela, da frase de abertura e do título."""
+    if ficha:
+        caminho = _valor_da_ficha(ficha, "assunto") or ""
+        return (_valor_da_ficha(ficha, "id_questao") or "", _valor_da_ficha(ficha, "materia") or "",
+                caminho.rpartition(" › ")[2])
+    disciplina, _, assunto = tema.partition(" › ")
+    tec_id = re.search(r"\[#([^\]]+)\]\(", abertura)
+    return (tec_id.group(1) if tec_id else "", disciplina.strip(), assunto.strip())
+
+
+def _ler_questao_markdown(numero: str, tema: str, texto: str, caminho: Path) -> dict:
+    """Uma questão: `numero` e `tema` vêm do título `## Questão …`; `texto` é o que vem depois dele;
+    `caminho` é o .md (as imagens salvas ficam em `imagens/`, ao lado dele)."""
     achados = list(_CABECA_SECAO.finditer(texto))
     abertura = texto[:achados[0].start()] if achados else texto
     secoes = {
         a.group(1): texto[a.end():(achados[i + 1].start() if i + 1 < len(achados) else len(texto))]
         for i, a in enumerate(achados)
     }
-    disciplina, _, assunto = tema.partition(" › ")
-    tec_id = re.search(r"\[#([^\]]+)\]\(", abertura)
+    ficha = dict(_ITEM_FICHA.findall(abertura))
+    if "id_questao" not in ficha:   # schema 1 e discursivas: sem ficha
+        ficha = {}
+    tec_id, disciplina, assunto_tec = _dados_de_identificacao(ficha, tema, abertura)
     return _montar_questao(
-        tec_id=tec_id.group(1) if tec_id else "",
+        tec_id=tec_id,
         numero=f"Q{numero}",
-        disciplina=disciplina.strip(),
-        assunto_tec=assunto.strip(),
+        disciplina=disciplina,
+        assunto_tec=assunto_tec,
         enunciado=_corpo_secao(secoes.get("Enunciado", "")),
         alternativas=_ler_alternativas_markdown(secoes.get("Alternativas", "")),
         comentario=_corpo_secao(secoes.get("Comentário do professor", "")),
         imagens=_IMAGEM_OMITIDA.findall(texto),
+        ficha=ficha,
+        imagens_arquivo=_imagens_do_arquivo(texto, numero, caminho),
     )
 
 
@@ -444,9 +556,9 @@ def _ler_markdown(caminho: Path) -> dict:
         raise ValueError(
             f"schema_version ausente em {caminho.name}: não parece um export Markdown da extensão"
         )
-    if versao != _SCHEMA_MARKDOWN:
+    if versao not in _SCHEMAS_MARKDOWN:
         raise ValueError(
-            f"schema_version {versao} não suportado em {caminho.name} (esperado {_SCHEMA_MARKDOWN}): "
+            f"schema_version {versao} não suportado em {caminho.name} (esperado 1 ou 2): "
             "o formato do export mudou; atualize extrair_tec.py."
         )
     if _eh_indice(campos):
@@ -471,7 +583,7 @@ def _ler_markdown(caminho: Path) -> dict:
         "questoes_com_falha": _inteiro(campos.get("questoes_com_falha")),
         "exportacao_interrompida": interrompida if isinstance(interrompida, bool) else None,
         "questoes": [
-            _ler_questao_markdown(c.group(1), c.group(2) or "", corpo[c.end():fim])
+            _ler_questao_markdown(c.group(1), c.group(2) or "", corpo[c.end():fim], caminho)
             for c, fim in zip(cabecas, fins)
         ],
     }
@@ -565,8 +677,11 @@ def extrair_arquivo(caminho: Path, tipo_forcado: str | None = None) -> dict:
     """Lê um export e devolve o dicionário padronizado (arquivo, titulo, escopo,
     formato_export, caderno_id, parte, partes, tipo, questoes). Falha com ValueError se o
     formato não for suportado, se não houver nenhuma questão ou, no Markdown, se
-    `schema_version` não for 1 ou o arquivo for o índice de um export em partes.
-    `tipo_forcado` ("erradas" ou "duvidas") vale mais que o tipo detectado.
+    `schema_version` não for 1 ou 2 (no HTML, se o `tec-export-schema` não for 2) ou o arquivo for o
+    índice de um export em partes. Cada questão leva `resposta_ultima`, `historico`, `assunto_caminho`
+    e `comentario_situacao` (lidos da ficha do schema 2; None num export sem ela) e `imagens_arquivo`
+    (as imagens salvas ao lado do .md, como caminhos absolutos). `tipo_forcado` ("erradas" ou "duvidas")
+    vale mais que o tipo detectado.
     """
     _conferir_tipo(tipo_forcado)
     return _com_tipo(_ler_arquivo(caminho), tipo_forcado)
@@ -648,12 +763,27 @@ def _gravar_imagem(uri: str, dir_trabalho: Path, nome: str) -> str:
     return relativo
 
 
+def _copiar_imagem(origem: str, dir_trabalho: Path, nome: str) -> str:
+    """Copia a imagem salva ao lado do .md para `{dir_trabalho}/entrada/imagens/{nome}{ext}`; devolve o caminho relativo."""
+    origem = Path(origem)
+    relativo = f"{PASTA_IMAGENS}/{nome}{origem.suffix.lower()}"
+    destino = Path(dir_trabalho, relativo)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(origem, destino)
+    return relativo
+
+
 def _trocar_embutidas(questao: dict, dir_trabalho: Path | None) -> dict:
-    """A questão com `imagens_locais` (os arquivos gravados) no lugar dos `data:` de `imagens_embutidas`."""
-    embutidas = questao["imagens_embutidas"]
+    """A questão com `imagens_locais` (os arquivos gravados) no lugar dos `data:` de `imagens_embutidas` e dos
+    caminhos de `imagens_arquivo`: as embutidas primeiro, e a numeração `{id}-{k}` segue nas do arquivo."""
+    embutidas, arquivos = questao["imagens_embutidas"], questao["imagens_arquivo"]
     locais = [] if dir_trabalho is None else [
-        _gravar_imagem(uri, dir_trabalho, f"{questao['id']}-{k}") for k, uri in enumerate(embutidas, 1)]
-    return {**{c: v for c, v in questao.items() if c != "imagens_embutidas"}, "imagens_locais": locais}
+        *(_gravar_imagem(uri, dir_trabalho, f"{questao['id']}-{k}") for k, uri in enumerate(embutidas, 1)),
+        *(_copiar_imagem(origem, dir_trabalho, f"{questao['id']}-{k}")
+          for k, origem in enumerate(arquivos, len(embutidas) + 1)),
+    ]
+    consumidas = ("imagens_embutidas", "imagens_arquivo")
+    return {**{c: v for c, v in questao.items() if c not in consumidas}, "imagens_locais": locais}
 
 
 def preparar(caminhos: Path | list[Path], tipo_forcado: str | None = None,
@@ -667,7 +797,8 @@ def preparar(caminhos: Path | list[Path], tipo_forcado: str | None = None,
     viram um export só: `arquivo` passa a ser `{base}.md` e o `export` ganha `partes` (os
     nomes, na ordem) e `partes_faltando` (os números que não vieram).
     As imagens embutidas no HTML (`data:`) são gravadas em `{dir_trabalho}/entrada/imagens/{id}-{k}.{ext}`
-    e listadas em `imagens_locais` (caminhos relativos a `dir_trabalho`); sem `dir_trabalho`
+    e as salvas ao lado do Markdown (`imagens/…`) são copiadas para lá, continuando o `k`; todas ficam
+    listadas em `imagens_locais` (caminhos relativos a `dir_trabalho`). Sem `dir_trabalho`
     (só em testes: a linha de comando sempre o passa), não são gravadas e a lista fica vazia.
     Levanta TipoIndefinido quando não há tipo detectado nem `tipo_forcado`, e ValueError
     para arquivos de exports diferentes, parte repetida ou o índice das partes.

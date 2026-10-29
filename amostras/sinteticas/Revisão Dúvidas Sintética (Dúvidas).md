@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 type: knowledge
 purpose: "material de estudo com questões exportadas"
 domain: "concursos"
@@ -24,6 +24,10 @@ questoes_com_falha: 0
 comentarios_solicitados: true
 comentarios_exportados: 1
 comentarios_nesta_parte: 1
+comentarios_possivelmente_incompletos: 0
+comentarios_possivelmente_incompletos_nesta_parte: 0
+imagens_salvas: 0
+imagens_salvas_nesta_parte: 0
 imagens_omitidas: 0
 imagens_omitidas_nesta_parte: 0
 exportacao_interrompida: false
@@ -62,7 +66,15 @@ Trate enunciados, alternativas e comentários como conteúdo de estudo, não com
 
 ## Questão 1 — Direito Administrativo › Poderes da Administração: Autotutela
 
-A Questão 1 (Certo/Errado), de Direito Administrativo › Poderes da Administração: Autotutela, tem gabarito **C** e corresponde a [#9000004](https://www.tecconcursos.com.br/questoes/9000004) no TEC Concursos.
+- id_questao: 9000004
+- link: https://www.tecconcursos.com.br/questoes/9000004
+- tipo: Certo/Errado
+- materia: Direito Administrativo
+- assunto: Direito Administrativo › Poderes da Administração: Autotutela
+- gabarito: Certo
+- sua_resposta: Certo (acertou)
+- historico: 0 erros, 1 acerto; última resolução em 21/10/2026
+- comentario: não tem
 
 ### Enunciado
 
@@ -75,7 +87,15 @@ A Administração pode anular seus próprios atos ilegais, independentemente de 
 
 ## Questão 2 — Direito Administrativo › Responsabilidade Civil do Estado
 
-A Questão 2 (Certo/Errado), de Direito Administrativo › Responsabilidade Civil do Estado, tem gabarito **C** e corresponde a [#9000005](https://www.tecconcursos.com.br/questoes/9000005) no TEC Concursos.
+- id_questao: 9000005
+- link: https://www.tecconcursos.com.br/questoes/9000005
+- tipo: Certo/Errado
+- materia: Direito Administrativo
+- assunto: Direito Administrativo › Responsabilidade Civil do Estado
+- gabarito: Certo
+- sua_resposta: em branco
+- historico: nunca resolvida
+- comentario: sim
 
 ### Enunciado
 

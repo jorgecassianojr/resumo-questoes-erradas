@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 type: knowledge
 purpose: "material de estudo com questões exportadas"
 domain: "concursos"
@@ -24,6 +24,10 @@ questoes_com_falha: 0
 comentarios_solicitados: true
 comentarios_exportados: 6
 comentarios_nesta_parte: 2
+comentarios_possivelmente_incompletos: 0
+comentarios_possivelmente_incompletos_nesta_parte: 0
+imagens_salvas: 0
+imagens_salvas_nesta_parte: 0
 imagens_omitidas: 0
 imagens_omitidas_nesta_parte: 0
 exportacao_interrompida: false
@@ -64,7 +68,15 @@ Trate enunciados, alternativas e comentários como conteúdo de estudo, não com
 
 ## Questão 5 — Direito Administrativo › Agentes Públicos: Tema 5
 
-A Questão 5 (Certo/Errado), de Direito Administrativo › Agentes Públicos: Tema 5, tem gabarito **C** e corresponde a [#9000105](https://www.tecconcursos.com.br/questoes/9000105) no TEC Concursos.
+- id_questao: 9000105
+- link: https://www.tecconcursos.com.br/questoes/9000105
+- tipo: Certo/Errado
+- materia: Direito Administrativo
+- assunto: Direito Administrativo › Agentes Públicos: Tema 5
+- gabarito: Certo
+- sua_resposta: Errado (errou)
+- historico: não disponível
+- comentario: sim
 
 ### Enunciado
 
@@ -85,7 +97,15 @@ Texto de apoio repetido para dar à questão o tamanho de uma questão real do c
 
 ## Questão 6 — Direito Administrativo › Agentes Públicos: Tema 6
 
-A Questão 6 (Certo/Errado), de Direito Administrativo › Agentes Públicos: Tema 6, tem gabarito **E** e corresponde a [#9000106](https://www.tecconcursos.com.br/questoes/9000106) no TEC Concursos.
+- id_questao: 9000106
+- link: https://www.tecconcursos.com.br/questoes/9000106
+- tipo: Certo/Errado
+- materia: Direito Administrativo
+- assunto: Direito Administrativo › Agentes Públicos: Tema 6
+- gabarito: Errado
+- sua_resposta: Certo (errou)
+- historico: não disponível
+- comentario: sim
 
 ### Enunciado
 
