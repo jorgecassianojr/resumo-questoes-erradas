@@ -15,7 +15,8 @@ def _css(dir_skill) -> str:
 
 def test_placeholders_presentes(dir_skill):
     t = (dir_skill / "referencia/template.html").read_text(encoding="utf-8")
-    for ph in ["SUBTITULO","DISCIPLINA","MARCA_SUB","DOC_ID","CAPA_CARTOES","N_MATADORES","MAPA","TOC","ASSUNTOS","VESPERA"]:
+    for ph in ["SUBTITULO","DISCIPLINA","MARCA_SUB","DOC_ID","CAPA_CARTOES","N_MATADORES","MAPA","TOC","ASSUNTOS","VESPERA",
+               "DIVERGENCIAS"]:
         assert t.count("{{" + ph + "}}") == 1, ph
     assert "{{TITULO}}" in t
 
@@ -64,6 +65,7 @@ def test_ids_e_classes_que_o_js_e_a_verificacao_usam(dir_skill):
     # o montar.py e os testes dele contam estas marcas no documento montado: o template não pode tê-las
     script = re.search(r"<script>(.*?)</script>", t, re.S).group(1)
     assert 'data-escopo="' not in t and 'id="parte-vespera"' not in t and 'class="vgrupo"' not in t
+    assert 'id="parte-divergencias"' not in t
     assert "<li" not in script
 
 

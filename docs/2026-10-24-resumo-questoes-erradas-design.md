@@ -188,6 +188,8 @@ Todo item tem uma linha **Por quê** (uma ou duas frases). Nenhum item copia o e
 
 Conflito entre fontes: vale a **regra atual** da lei/jurisprudência. A divergência aparece no plano (§7, etapa 2) e, no resumo, num box "Ponto de atenção" (§4.4 abaixo, §6.3).
 
+**Divergências sempre apontadas (pedido do usuário, 2026-10-29).** Além de completar pela web o que o vault não cobre (§5.3), a skill aponta toda divergência: nota das pastas × fonte (o pesquisador confere cada nota que aproveita), comentário × fonte (o diagnóstico marca com "DIVERGÊNCIA:"), gabarito × lei ou doutrina majoritária, regra que mudou. Cada uma vira linha `- Onde: … · Diz: … · Vale: … · Fonte: …` no dossiê; o orquestrador as junta em `divergencias.json` (Etapa 3.3) e o `montar.py` gera o anexo "Divergências apontadas" no fim do resumo (§6.7). Os blocos continuam impessoais.
+
 ### 5.2 Gabarito desatualizado ou divergente
 
 Quando a lei mudou depois da prova (ex.: Lei 14.230/2021 na improbidade) ou o gabarito contraria a lei:
@@ -226,7 +228,8 @@ Quando a lei mudou depois da prova (ex.: Lei 14.230/2021 na improbidade) ou o ga
 3. **Mapa dos assuntos:** `p.definicao` explicando a ordem e os pesos; assuntos **agrupados por tema** (rótulo de tema com linha); um cartão por assunto com número, título, peso, resumo de uma linha e etiquetas **"N armadilhas"** (vermelho) / **"N dúvidas"** (âmbar).
 4. **Assuntos** (parte verde, "Do erro à regra"): os blocos, agrupados pelos mesmos temas, em ordem didática (do conceito base para os derivados), **não** na ordem do arquivo. Numeração `tema.assunto` (1.1, 1.2, 2.1…).
 5. **Véspera da prova** (parte âmbar): **todos** os bulletpoints matadores de todos os blocos, agrupados por assunto (rótulo "2.1 · título"), numeração contínua, clicáveis para marcar "dominado", progresso salvo, rodapé "X de N dominados" + "Limpar marcações". **Gerada automaticamente pelo `montar.py`** a partir dos `.matadores` de cada bloco, para nunca divergir do conteúdo **[escolha do designer]**.
-6. **Rodapé.**
+6. **Anexo · Divergências apontadas** (parte violeta, só quando há divergência): §6.7.
+7. **Rodapé.**
 
 O **sumário lateral** segue os temas (e as disciplinas, se houver várias). A **busca** filtra por Tudo / Assuntos / Véspera **[construtor: com várias disciplinas, pode ganhar filtro por disciplina]**.
 
@@ -295,6 +298,12 @@ Com várias disciplinas, cada parte ganha uma cor de destaque própria de uma pa
 - Cada informação aparece **uma vez**, no lugar de maior impacto (vale entre blocos também).
 - Texto entre aspas apresentado como lei = literal e verificado. Paráfrase nunca vai entre aspas.
 - Nunca inventar artigo, súmula, julgado, número ou atribuição.
+- **Exceção do anexo (pedido do usuário, 2026-10-29):** o anexo de divergências (§6.7) nomeia a nota, a questão (número no caderno e no TEC), o comentário, o gabarito e a fonte, porque existe para o aluno corrigir o material. As checagens de termos não o percorrem.
+
+### 6.7 Anexo · Divergências apontadas
+
+- **Pedido do usuário (2026-10-29):** "aponte as divergências… incluir junto do html gerado". Fica depois da véspera e do rodapé dela, como título de parte `.parte-titulo.anexo` (cor violeta `#5a4a78`, `data-escopo="anexo"`, só no filtro Tudo da busca), com um grupo por assunto (`.vgrupo` "2.1 · título") e uma tabela `.tab.tab-div` com as colunas Onde, O que diz, O que vale e Fonte (texto, sem link). Entra no sumário como grupo "Anexo".
+- **Gerado pelo `montar.py`** a partir do `divergencias.json` (lista de `{assunto, onde, diz, vale, fonte}`), que o orquestrador grava na Etapa 3.3 juntando as linhas dos dossiês. Sem divergência, o anexo não existe. Contrato do HTML: anexo do `guia-componentes.md`.
 
 ## 7. Orquestração
 
@@ -338,7 +347,8 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 ### Etapa 3 — Pesquisa (paralelo)
 - Um agente por grupo. Lê o diagnóstico do grupo, procura nas pastas (somente leitura), confere online o **texto literal** de cada dispositivo citado e a jurisprudência, e levanta dicas, esquemas, tabelas, mnemônicos, pegadinhas e conexos que o diagnóstico não trouxe. O que as pastas não cobrem, completa pela web sem perguntar (§5.3).
 - O texto literal sai de uma **cópia crua** da página oficial, gravada por `scripts\baixar_texto.py` (sem a redação revogada, que no Planalto só se distingue no HTML pelo riscado `<strike>`/`<s>`/`<del>`), nunca de uma leitura resumida da web, que pode parafrasear; ao citar, nada de resumir ou parafrasear entre aspas **[ruling da construção]**. PDFs das pastas: `scripts\ler_pdf.py`; o que não for lido, inteiro ou em parte, vira a linha "PDF não lido" do dossiê e vai para a entrega.
-- Saída: um dossiê por assunto com o texto legal verificado (com URL da fonte oficial), o que veio das pastas (com caminho do arquivo, **só para uso interno** do revisor) e os acréscimos sugeridos.
+- Saída: um dossiê por assunto com o texto legal verificado (com URL da fonte oficial), o que veio das pastas (com caminho do arquivo, **só para uso interno** do revisor), os acréscimos sugeridos e as divergências, uma por linha no formato `- Onde: … · Diz: … · Vale: … · Fonte: …` (§5.1).
+- **3.3 Divergências:** o orquestrador junta essas linhas em `divergencias.json` (comando do `SKILL.md`, que troca o caminho da nota por "apelido · caminho" e o id interno pelo número da questão), revisa repetições e acrescenta as que só ele viu.
 
 ### Etapa 4 — Redação (paralelo)
 - Um agente por grupo (~5 assuntos) **[escolha do designer; calibrar]**, todos com o **mesmo prompt literal** e o mesmo `guia-componentes.md`.
@@ -358,7 +368,7 @@ O orquestrador **abre e olha** os screenshots antes de seguir.
 
 ### Etapa 7 — Entrega
 - Copiar `resumo.html` para a pasta do export com o nome da §6.1.
-- Mensagem curta: assuntos e temas; nº de itens por tipo; páginas A4 medidas (informativo); agentes usados por etapa com modelo · esforço; o que o revisor apontou e foi corrigido; pendências; alertas de gabarito tratados; lembrete de que busca (`/`), marcador (`M`), retomada e checklist funcionam no arquivo aberto no navegador (não em janela anônima) e que **PDF A4** imprime paginado.
+- Mensagem curta: assuntos e temas; nº de itens por tipo; páginas A4 medidas (informativo); agentes usados por etapa com modelo · esforço; o que o revisor apontou e foi corrigido; pendências; alertas de gabarito tratados; divergências apontadas (quantas, por tipo; a lista está no anexo); o que no export limitou o diagnóstico, com a sugestão para a extensão (registrada em `docs/sugestoes-extensao.md`); lembrete de que busca (`/`), marcador (`M`), retomada e checklist funcionam no arquivo aberto no navegador (não em janela anônima) e que **PDF A4** imprime paginado.
 
 ### Escala (padrões a calibrar no primeiro uso)
 
@@ -428,9 +438,10 @@ Export (ou as partes de um export Markdown) → `questoes.json` (§4.1, §8). Ig
 5. Reescreve, em cada bloco, o contador (`div.tag`, a partir do `itens` e do tipo) e o título do cartão (`.erro-card > .t`, a partir do tipo) **[ruling da construção]**.
 6. Gera capa, mapa (com etiquetas de armadilhas/dúvidas), sumário lateral por tema e a **Véspera da prova** a partir dos `.matadores`. A barra superior (`MARCA_SUB`) mostra "{disciplina(s)} · {config.marca_sub}" **[ruling da construção]**.
 7. Remove `data-q`. Preenche o template. Falha se sobrar placeholder.
+8. Com `divergencias.json` (opcional), gera o anexo "Divergências apontadas" (§6.7) e o link dele no sumário; item sem algum campo ou com assunto fora do plano é erro.
 
 ### `checagens.py`
-As checagens estáticas do HTML (sem navegador), usadas pelo `verificar.py` e pela conferência de cada fragmento (Etapa 4, que passa o tipo do `config.json`; no documento montado, o tipo sai das etiquetas do mapa). O texto é procurado só onde o aluno lê: `main.conteudo` e a capa (nunca em `<script>`/`<style>`).
+As checagens estáticas do HTML (sem navegador), usadas pelo `verificar.py` e pela conferência de cada fragmento (Etapa 4, que passa o tipo do `config.json`; no documento montado, o tipo sai das etiquetas do mapa). O texto é procurado só onde o aluno lê: `main.conteudo` e a capa (nunca em `<script>`/`<style>`), menos o anexo de divergências (§6.6, exceção do anexo).
 - **Falhas:** termos proibidos (§6.6: lista ampliada com Cebraspe, CESPE, FCC, FGV, VUNESP, TEC Concursos etc., com a exceção da lei literal), CPF/e-mail, tabela fora de `.tabela-scroll`, `h2` duplicado ou fora do plano, bloco do plano ausente, link interno quebrado, elemento de conteúdo que não é filho direto de `main.conteudo` (o JS do marcador depende disso), `data-q` remanescente, placeholder remanescente, cartão com número de itens diferente do plano, item sem `p.porque`, `s.trocado` sem `.certo` logo depois, chip do outro tipo no cartão, bloco abaixo do mínimo do peso (§6.3), matador terminado em "?" (também "?." e "?)."), e, dentro dos blocos, `<script>`, `<style>`, `<iframe>`, `<object>`, `<form>`, `<img>`, atributos `on…=` e `style=` e endereços `javascript:`.
 - **Avisos:** preâmbulos, parágrafo com mais de ~3 linhas (330 caracteres; não vale dentro de `.box-regra`, onde mora a transcrição literal da lei **[ruling da construção]**), tabela comparativa com menos de 3 linhas, queda de densidade no último terço (§7), "comentário" sozinho e palavra de origem dentro da lei literal (§6.6).
 
@@ -494,6 +505,8 @@ O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de 
 - Pastas: fixas + da vez; aviso antes de iniciar; caminho colado; só leitura; vault Obsidian fixo.
 - **Sempre prosseguir (2026-10-28):** a execução vai até o resumo final sem pausa para pedir licença entre etapas; perguntas só no início ou no meio, para o que mudar a estrutura (§12). Substitui a pausa de aprovação do plano.
 - **Fontes da pesquisa (2026-10-28):** vault Obsidian + conhecimento verificado + web quando o vault não tiver o conteúdo, como regra fixa, sem perguntar a cada execução (§5.3).
+- **Divergências apontadas (2026-10-29):** "o que não encontrar no Vault você segue o padrão de pesquisa e criação por conta própria e aponte as divergências. Deixe isso como regra na skill"; perguntado onde, respondeu "incluir junto do html gerado". Virou o anexo "Divergências apontadas" no fim do resumo (§5.1, §6.7). A forma (anexo depois da véspera, tabela Onde/Diz/Vale/Fonte, cor violeta, fora das checagens de termos, número da questão no caderno e no TEC) é escolha do construtor.
+- **Sugestões para a extensão (2026-10-29):** "deixe essa informação no projeto para poder dar sugestões de melhorias nas minhas revisões e melhorias na extensão". O caminho da extensão (`C:\Claude-Code\extensao-tec`) e as sugestões por prioridade ficam em `docs/sugestoes-extensao.md`; a entrega diz o que no export limitou o diagnóstico. A extensão continua só de leitura a partir deste projeto. O vault também continua só de leitura: o usuário não quer que as notas apontadas no anexo sejam corrigidas pela skill.
 - Só export do TEC (extensão própria), em **HTML e Markdown** (os dois formatos suportados).
 - **Um resumo por arquivo**: erros e dúvidas sempre separados, nunca juntar arquivos.
 - Execução da construção com **subagentes**.
@@ -548,3 +561,12 @@ O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de 
 - **Achado do export grande:** o relatório do revisor às vezes traz o "Trecho atual" em várias linhas ou o "Trocar por" vazio; o orquestrador aplica esses à mão. Ponto em aberto: fixar no prompt do revisor um formato de uma linha para esses casos.
 - **Quinto uso real (2026-10-28):** erradas de TI, 8 questões de Informática (7 de Excel, 1 de nuvem pública; 5 C/E, 3 ME), HTML legado com 5 imagens omitidas (planilhas), baixadas e transcritas pelo diagnóstico. 6 assuntos em 2 temas, 9 itens, 2 grupos: 1 diagnóstico, 2 pesquisas, 2 redações e 1 revisor, mais 1 reescrita e 1 revisor na rodada 2. O vault não tinha Excel: toda a base veio da documentação oficial de suporte da Microsoft. Perfil do aluno pedido na Etapa 0 ("não conhecia a função") e levado ao plano.md como "Ênfase deste aluno" (ficha de cada função e comparativa com as vizinhas). 0 falhas na primeira montagem; o revisor reprovou 1 bloco e pediu 3 ajustes; a rodada 2 aprovou. 15 páginas A4, 34 matadores.
 - **Achados do quinto uso:** (1) a reprovação foi por aspas fora da "Regra que decide": um "Não confunda" punha entre aspas uma descrição oficial que não estava no "Texto legal verificado"; o revisor pegou, as checagens automáticas não. (2) As páginas da Microsoft em português trazem nomes em inglês ou de Portugal (#VALUE!, SE.S, SE.ERRO), a vírgula como separador e, na MÉDIAA, uma frase que contradiz o próprio exemplo: a pesquisa conferiu e o resumo usa os nomes e o ";" do Excel em português do Brasil. (3) Nesta máquina a ferramenta Read não renderiza PDF (falta o pdftoppm): a Etapa 5 manda ler o `_verif\resumo.pdf` com Read, e a conferência de perto foi feita com capturas por bloco no Chromium (Playwright). Ponto em aberto: pôr na skill um script de capturas por bloco como alternativa.
+- **Sexto uso real (2026-10-29), primeiro com o anexo de divergências:** erradas de Economia e Finanças Públicas, 35 questões (28 C/E, 7 ME), HTML legado, 4 imagens omitidas (gráficos de oferta e demanda) baixadas e examinadas. 15 assuntos em 7 temas, 38 itens, 4 grupos (7 a 12 itens). Agentes: 3 diagnósticos, 4 pesquisas, 4 redações e 2 revisores. Perfil do aluno na Etapa 0: "não conhecia o conteúdo" (levado ao `plano.md` como "Ênfase deste aluno"). As 4 redações e a primeira montagem saíram com 0 falhas; os revisores não reprovaram nada e pediram 9 ajustes. 47 páginas A4, 93 matadores, 35 divergências no anexo (18 de notas do vault, em 16 notas; 13 de comentários; 3 de respostas oficiais; 1 regra mudou: IRPF da Lei 15.270/2025).
+- **Achados do sexto uso:**
+  - As notas do vault de Economia nasceram destas mesmas questões e várias têm erro: sinal trocado (NFSP −350, primário como despesas − receitas), mnemônico que inverte a cruzada, "literal" inventado da LC 214, CF art. 165, § 2º na redação anterior à EC 109. Conferir cada nota contra a fonte (regra nova) mostrou valor já no primeiro uso.
+  - O Planalto recusou todas as conexões (WinError 10054) durante a execução inteira. Os pesquisadores copiaram o texto legal da compilação oficial atualizada da Câmara (Legin, "norma atualizada"), conferindo as notas de alteração. Ponto em aberto: escrever na skill essa fonte oficial alternativa.
+  - O diagnóstico marcou como "regra_mudou" uma resposta oficial contrária à doutrina (E24, equidade horizontal × vertical), só para acionar o alerta; o chip "Regra mudou" diria algo falso. O orquestrador trocou para "armadilha" com "Ponto de atenção" e a divergência foi para o anexo. Ponto em aberto: dizer no prompt do diagnóstico que gabarito × doutrina é `alerta_gabarito` "divergente" com item "armadilha".
+  - Um `__pycache__` de 2026-10-28 em `skill/scripts` (alguém importou o `checagens` sem `dont_write_bytecode`) fez falhar 2 testes; apagado.
+  - A ferramenta Bash colapsou `\` em `\` num heredoc; o comando 3.3 usa `chr(92)` para a barra invertida.
+  - De novo sem `pdftoppm`: a conferência de perto foi feita com capturas por elemento no Chromium (capa, bloco ●●●, véspera, anexo, a 1440 e 375 px).
+  - Fica de fora, por não ter resultado conferido: o julgamento no STF das alíquotas progressivas dos servidores (Tema 1.226), pautado para 28–29/10/2026.

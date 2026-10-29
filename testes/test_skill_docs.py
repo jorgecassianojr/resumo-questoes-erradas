@@ -132,6 +132,36 @@ def test_comando_2_8_compara_os_grupos_do_plano_md_com_o_plano_json(dir_skill, t
     assert p.returncode == 1 and "a2-2: grupo 2 no plano.md, 1 no plano.json" in p.stderr
 
 
+def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_skill, trabalho_exemplo):  # noqa: F811
+    from montar import montar
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**3.3 Divergências.**")
+    fixa = json.loads((dir_skill / "pastas-fixas.json").read_text(encoding="utf-8"))[0]
+    (trabalho_exemplo / "dossies").mkdir()
+    (trabalho_exemplo / "dossies" / "a2-1.md").write_text(
+        "# 2.1 x (a2-1)\n## Divergências e regra mudou\n"
+        f"- Onde: {fixa['caminho']}\\Direito Administrativo\\Nota.md · Diz: dez anos · Vale: cinco anos · Fonte: https://x.gov\n"
+        "- Onde: comentário da questão E3 · Diz: é revogável · Vale: não é revogável · Fonte: conhecimento consolidado\n"
+        "- linha sem o formato\n## Outra seção\n- Onde: fora · Diz: x · Vale: y · Fonte: z\n", encoding="utf-8")
+    (trabalho_exemplo / "dossies" / "a2-2.md").write_text("# 2.2 y (a2-2)\n## Divergências e regra mudou\nNenhuma.\n",
+                                                          encoding="utf-8")
+    p = _rodar(codigo, trabalho_exemplo, dir_skill)
+    assert p.returncode == 0 and not p.stderr, p.stderr
+    assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "2 divergência(s)" in p.stdout
+    dados = json.loads((trabalho_exemplo / "divergencias.json").read_text(encoding="utf-8"))
+    assert [d["onde"] for d in dados] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
+                                          "comentário da questão Q3 (TEC 2156818)"]
+    assert 'id="parte-divergencias"' in montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
+
+
+def test_pesquisa_e_diagnostico_apontam_as_divergencias(dir_skill):
+    p = _prompts(dir_skill)  # o prompt da pesquisa tem linhas "## " do modelo de dossiê: corta pelo agente seguinte
+    diagnostico = p[p.index("## Agente: Diagnóstico"):p.index("## Agente: Pesquisa")]
+    pesquisa = p[p.index("## Agente: Pesquisa"):p.index("## Agente: Redação")]
+    assert "- Onde: caminho completo da nota |" in pesquisa and "· Diz:" in pesquisa and "· Vale:" in pesquisa
+    assert "Confira cada nota das pastas que você aproveitar contra a fonte" in pesquisa
+    assert '"DIVERGÊNCIA:"' in diagnostico
+
+
 def test_comando_2_8_limita_cinco_assuntos_por_grupo(dir_skill, tmp_path):
     codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
     trabalho = _trabalho_do_plano(dir_skill, tmp_path, _plano_md_do_skill(dir_skill))

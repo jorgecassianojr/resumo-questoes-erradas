@@ -7,8 +7,8 @@ from bs4 import BeautifulSoup
 
 from montar import (
     MontagemError, aplicar_negacao, checar_cobertura, coletar_matadores, main, montar,
-    nome_arquivo_final, remover_data_q, render_assuntos, render_capa_cartoes, render_mapa,
-    render_toc, render_vespera, separar_blocos,
+    nome_arquivo_final, remover_data_q, render_assuntos, render_capa_cartoes, render_divergencias,
+    render_mapa, render_toc, render_vespera, separar_blocos,
 )
 
 
@@ -524,6 +524,65 @@ def test_render_vespera_agrupa_por_assunto_e_pula_assunto_sem_matadores(plano_ex
             '<span class="nome">Véspera da prova</span>') in h
     assert h.count('class="vgrupo"') == 1 and "2.1 · Ato administrativo" in h
     assert h.count("<li>") == 2 and '<ul class="checklist">' in h
+
+
+# --- anexo de divergências (pedido do aluno, 2026-10-29) ---------------------------------------------
+
+DIVERGENCIA = {"assunto": "a2-2", "onde": "Vault · Direito Administrativo/Prazo de anulação.md",
+               "diz": "O prazo para anular é de 10 anos.", "vale": "Cinco anos, salvo má-fé.",
+               "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"}
+
+
+def test_render_divergencias_sem_nenhuma_devolve_texto_vazio(plano_exemplo):
+    assert render_divergencias(plano_exemplo, []) == ""
+
+
+def test_render_divergencias_agrupa_por_assunto_na_ordem_do_plano_com_escape(plano_exemplo):
+    outra = {**DIVERGENCIA, "assunto": "a2-1", "onde": "Comentário da questão Q3 <b>", "diz": "A & B"}
+    h = render_divergencias(plano_exemplo, [DIVERGENCIA, outra])
+    assert ('<div class="parte-titulo anexo" id="parte-divergencias" data-escopo="anexo"><span class="num">Anexo</span>'
+            '<span class="nome">Divergências apontadas</span>') in h
+    assert h.index("2.1 · Ato administrativo") < h.index("2.2 · Prazo para anular")
+    assert h.count('class="vgrupo"') == 2 and h.count('<div class="tabela-scroll">') == 2
+    assert "Comentário da questão Q3 &lt;b&gt;" in h and "A &amp; B" in h
+    assert '<th scope="row">Vault · Direito Administrativo/Prazo de anulação.md</th>' in h
+    assert "<td>Cinco anos, salvo má-fé.</td>" in h and "l9784.htm" in h and "<a " not in h
+
+
+def test_montar_sem_divergencias_nao_tem_anexo(trabalho_exemplo, dir_skill):
+    html = montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
+    assert 'id="parte-divergencias"' not in html and "#parte-divergencias" not in html
+
+
+def test_montar_com_divergencias_poe_o_anexo_depois_da_vespera_e_no_sumario(trabalho_exemplo, dir_skill):
+    _gravar_json(trabalho_exemplo / "divergencias.json", [DIVERGENCIA])
+    html = montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
+    assert html.index('id="parte-vespera"') < html.index('id="clStatus"') < html.index('id="parte-divergencias"')
+    assert '<a href="#parte-divergencias">Divergências apontadas</a>' in html
+    conteudo = _sopa(html).select_one("main.conteudo")
+    assert conteudo.find(id="parte-divergencias").parent is conteudo
+
+
+@pytest.mark.parametrize("dados, trecho", [
+    ({"x": 1}, "lista"),
+    ([{**DIVERGENCIA, "assunto": "a9-9"}], "a9-9"),
+    ([{k: v for k, v in DIVERGENCIA.items() if k != "vale"}], "vale"),
+    ([{**DIVERGENCIA, "diz": "  "}], "diz"),
+    ([{**DIVERGENCIA, "diz": 5}], "diz"),
+    ([{**DIVERGENCIA, "assunto": ["a2-1"]}], "assunto"),
+    ([1], "item 1"),
+])
+def test_montar_acusa_divergencia_invalida(trabalho_exemplo, dir_skill, dados, trecho):
+    _gravar_json(trabalho_exemplo / "divergencias.json", dados)
+    with pytest.raises(MontagemError, match="divergencias.json") as erro:
+        montar(trabalho_exemplo, dir_skill)
+    assert trecho in str(erro.value)
+
+
+def test_cli_conta_as_divergencias(trabalho_exemplo, dir_skill, capsys):
+    _gravar_json(trabalho_exemplo / "divergencias.json", [DIVERGENCIA, DIVERGENCIA])
+    assert main([str(trabalho_exemplo), str(dir_skill)]) == 0
+    assert capsys.readouterr().out.strip().endswith("| 8 matadores | 2 divergências")
 
 
 # --- nome do arquivo e linha de comando -------------------------------------------------------------

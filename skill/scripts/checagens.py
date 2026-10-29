@@ -78,10 +78,12 @@ _PERGUNTA_NO_FIM = re.compile(r"\?[\s”\"')\].]*$")  # "…?" e também "…?."
 
 @dataclass(frozen=True)
 class _Texto:
-    """Texto visível de um filho de main.conteudo (ou da capa); `na_regra`: é a "Regra que decide"."""
+    """Texto visível de um filho de main.conteudo (ou da capa); `na_regra`: é a "Regra que decide";
+    `no_anexo`: é do anexo de divergências, que nomeia a origem de propósito (só os dados pessoais são checados)."""
     rotulo: str | None
     texto: str
     na_regra: bool = False
+    no_anexo: bool = False
 
 
 @dataclass
@@ -136,12 +138,15 @@ def _assuntos(plano: dict) -> dict[str, dict]:
 
 def _rotular(filho: Tag, atual: str | None) -> str | None:
     """A que parte do documento o filho de main.conteudo pertence: o id do `h2` mais recente, "véspera"
-    depois do título da véspera, nenhuma depois de um título de parte ou de tema."""
+    depois do título da véspera, "anexo" depois do título do anexo de divergências (só o que vem depois da
+    véspera, onde o `montar` o põe), nenhuma depois de um título de parte ou de tema."""
     classes = filho.get("class", [])
     if filho.name == "h2":
         return filho.get("id") or "h2 sem id"
     if "parte-titulo" in classes:
-        return "véspera" if "vespera" in classes else None
+        if "vespera" in classes:
+            return "véspera"
+        return "anexo" if "anexo" in classes and atual == "véspera" else None
     if "tema-titulo" in classes:
         return None
     return atual
@@ -163,13 +168,15 @@ def _regioes(conteudo: Tag) -> list[tuple[str | None, Tag]]:
 
 def _textos_do_conteudo(conteudo: Tag) -> list[_Texto]:
     """O texto visível de cada filho de main.conteudo. Inclui o texto solto entre os elementos (o `montar`
-    o mantém), não os comentários nem os espaços."""
+    o mantém), não os comentários nem os espaços. O texto do anexo de divergências vai marcado `no_anexo`:
+    ele nomeia nota, comentário e gabarito de propósito, para o aluno corrigir o material (design §6.7)."""
     textos = []
     for rotulo, no in _filhos_rotulados(conteudo):
+        no_anexo = rotulo == "anexo"
         if isinstance(no, Tag):
-            textos.append(_Texto(rotulo, _texto(no), "box-regra" in no.get("class", [])))
+            textos.append(_Texto(rotulo, _texto(no), "box-regra" in no.get("class", []), no_anexo))
         elif type(no) is NavigableString and no.strip():
-            textos.append(_Texto(rotulo, _normalizar(no)))
+            textos.append(_Texto(rotulo, _normalizar(no), no_anexo=no_anexo))
     return textos
 
 
@@ -193,8 +200,10 @@ def _blocos(regioes: list[tuple[str | None, Tag]], assuntos: dict[str, dict]) ->
 
 def _termos_do_texto(t: _Texto) -> tuple[list[str], list[str]]:
     """(falhas, avisos) de termos de um texto. Um achado dentro de outro maior ("professor" em "comentário
-    do professor") conta uma vez só."""
-    literal = [m.span() for m in _ASPAS.finditer(t.texto)] if t.na_regra else []
+    do professor") conta uma vez só. O anexo de divergências fica fora: cita a origem de propósito."""
+    if t.no_anexo:
+        return [], []
+    literal =[m.span() for m in _ASPAS.finditer(t.texto)] if t.na_regra else []
     achados = [(m.start(), m.end(), nome) for nome, padrao in _PADROES_TERMOS for m in padrao.finditer(t.texto)]
     achados = [a for a in achados if not any(b != a and b[0] <= a[0] and a[1] <= b[1] for b in achados)]
     falhas, avisos = [], []
@@ -387,7 +396,8 @@ def _avisos_do_bloco(bid: str, frag: BeautifulSoup) -> list[str]:
 
 def _avisos_de_preambulo(textos: list[_Texto]) -> list[str]:
     return [_com_rotulo(t.rotulo, f'preâmbulo "{nome}": {_trecho(t.texto, m.start(), m.end())}')
-            for t in textos for nome, padrao in _PADROES_PREAMBULOS for m in padrao.finditer(t.texto)]
+            for t in textos if not t.no_anexo
+            for nome, padrao in _PADROES_PREAMBULOS for m in padrao.finditer(t.texto)]
 
 
 def _densidade(grupo: list[tuple[str, int, int]]) -> float:

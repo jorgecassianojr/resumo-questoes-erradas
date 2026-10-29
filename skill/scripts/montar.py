@@ -2,10 +2,11 @@
 
 Uso: python montar.py <dir_trabalho> <dir_skill>
 
-Lê `config.json`, `plano.json`, `questoes.json` e `fragmentos/*.html` de <dir_trabalho>,
-confere cobertura e blocos, gera capa, mapa, sumário, títulos de parte e de tema e a
-Véspera da prova, reescreve o contador e o título do cartão de cada bloco a partir do plano
-e do tipo, aplica a marca de negação e grava `resumo.html` na mesma pasta.
+Lê `config.json`, `plano.json`, `questoes.json`, `fragmentos/*.html` e, se houver,
+`divergencias.json` de <dir_trabalho>, confere cobertura e blocos, gera capa, mapa, sumário,
+títulos de parte e de tema, a Véspera da prova e o anexo de divergências, reescreve o contador
+e o título do cartão de cada bloco a partir do plano e do tipo, aplica a marca de negação e
+grava `resumo.html` na mesma pasta.
 O contrato do HTML gerado está no anexo de `referencia/guia-componentes.md`.
 """
 import json
@@ -27,6 +28,7 @@ class Resultado(NamedTuple):
     caminho: Path
     n_assuntos: int
     n_matadores: int
+    n_divergencias: int = 0
 
 
 class _Textos(NamedTuple):
@@ -214,7 +216,8 @@ def render_mapa(plano: dict, config: dict) -> str:
     return "\n".join(saida)
 
 
-def render_toc(plano: dict) -> str:
+def render_toc(plano: dict, com_anexo: bool = False) -> str:
+    """`com_anexo`: acrescenta o link do anexo de divergências, quando há alguma."""
     grupos = []
     for disciplina in plano["disciplinas"]:
         linhas = [f'<div class="toc-grupo {_cor(disciplina)}">',
@@ -227,6 +230,9 @@ def render_toc(plano: dict) -> str:
         grupos.append("\n".join(linhas + ["</div>"]))
     grupos.append('<div class="toc-grupo vespera">\n  <div class="parte">Véspera da prova</div>\n'
                   '  <ul><li><a href="#parte-vespera">Todos os matadores</a></li></ul>\n</div>')
+    if com_anexo:
+        grupos.append('<div class="toc-grupo anexo">\n  <div class="parte">Anexo</div>\n'
+                      '  <ul><li><a href="#parte-divergencias">Divergências apontadas</a></li></ul>\n</div>')
     return "\n".join(grupos)
 
 
@@ -268,6 +274,31 @@ def render_vespera(plano: dict, matadores: dict[str, list[str]]) -> str:
     return "\n".join(saida)
 
 
+def _linha_de_divergencia(d: dict) -> str:
+    return (f'    <tr><th scope="row">{escape(d["onde"])}</th><td>{escape(d["diz"])}</td>'
+            f'<td>{escape(d["vale"])}</td><td class="fonte">{escape(d["fonte"])}</td></tr>')
+
+
+def render_divergencias(plano: dict, divergencias: list[dict]) -> str:
+    """Anexo depois da véspera (pedido do aluno): por assunto, na ordem do plano, onde o material ou a explicação
+    de uma questão diverge da fonte. Única parte do documento que nomeia a origem; sem divergência, não existe."""
+    if not divergencias:
+        return ""
+    saida = [_titulo_de_parte(
+        "anexo", "parte-divergencias", "anexo", "Anexo", "Divergências apontadas",
+        "Onde o seu material ou a explicação de uma questão diz algo diferente da fonte. "
+        "Vale sempre o que os blocos ensinam; corrija o material por esta lista.")]
+    for assunto in _assuntos(plano):
+        linhas = [_linha_de_divergencia(d) for d in divergencias if d["assunto"] == assunto["id"]]
+        if not linhas:
+            continue
+        saida.append(f'<div class="vgrupo">{escape(assunto["num"])} · {escape(assunto["titulo"])}</div>\n'
+                     '<div class="tabela-scroll">\n<table class="tab tab-div">\n'
+                     '  <thead><tr><th>Onde</th><th>O que diz</th><th>O que vale</th><th>Fonte</th></tr></thead>\n'
+                     '  <tbody>\n' + "\n".join(linhas) + '\n  </tbody>\n</table>\n</div>')
+    return "\n".join(saida)
+
+
 def nome_arquivo_final(export: dict) -> str:
     return f"Resumo {Path(export['arquivo']).stem} (Claude).html"
 
@@ -289,6 +320,30 @@ def _ler_config(caminho: Path) -> dict:
     if config["tipo"] not in _TEXTOS:
         raise MontagemError(f'config.json: tipo deve ser "erradas" ou "duvidas", veio {config["tipo"]!r}')
     return config
+
+
+_CAMPOS_DIVERGENCIA = ("assunto", "onde", "diz", "vale", "fonte")
+
+
+def _ler_divergencias(caminho: Path, plano: dict) -> list[dict]:
+    """`divergencias.json` é opcional: lista de {assunto, onde, diz, vale, fonte}, todos texto não vazio."""
+    if not caminho.exists():
+        return []
+    dados = _ler_json(caminho)
+    if not isinstance(dados, list):
+        raise MontagemError("divergencias.json deve ser uma lista")
+    ids = {a["id"] for a in _assuntos(plano)}
+    problemas = []
+    for i, d in enumerate(dados, 1):
+        vazios = [c for c in _CAMPOS_DIVERGENCIA
+                  if not isinstance(d, dict) or not isinstance(d.get(c), str) or not d[c].strip()]
+        if vazios:
+            problemas.append(f"item {i} sem {', '.join(vazios)}")
+        elif d["assunto"] not in ids:
+            problemas.append(f"item {i}: assunto {d['assunto']} fora do plano")
+    if problemas:
+        raise MontagemError("divergencias.json: " + "; ".join(problemas))
+    return dados
 
 
 def _ler_fragmentos(pasta: Path) -> dict[str, str]:
@@ -334,6 +389,7 @@ def _montar(dir_trabalho: Path, dir_skill: Path) -> Resultado:
     config = _ler_config(dir_trabalho / "config.json")
     plano = _ler_json(dir_trabalho / "plano.json")
     questoes = _ler_json(dir_trabalho / "questoes.json")["questoes"]
+    divergencias = _ler_divergencias(dir_trabalho / "divergencias.json", plano)
     blocos = _ler_fragmentos(dir_trabalho / "fragmentos")
     _conferir_blocos(plano, blocos)
     sem_cobertura = checar_cobertura(questoes, blocos)
@@ -357,14 +413,15 @@ def _montar(dir_trabalho: Path, dir_skill: Path) -> Resultado:
         "CAPA_CARTOES": render_capa_cartoes(plano, config, n_matadores),
         "N_MATADORES": str(n_matadores),
         "MAPA": render_mapa(plano, config),
-        "TOC": render_toc(plano),
+        "TOC": render_toc(plano, com_anexo=bool(divergencias)),
         "ASSUNTOS": render_assuntos(plano, blocos, tipo),
         "VESPERA": render_vespera(plano, matadores),
+        "DIVERGENCIAS": render_divergencias(plano, divergencias),
     }
     template = (dir_skill / "referencia" / "template.html").read_text(encoding="utf-8")
     saida = dir_trabalho / "resumo.html"
     saida.write_text(_preencher(template, campos), encoding="utf-8")
-    return Resultado(saida, len(itens_por_id), n_matadores)
+    return Resultado(saida, len(itens_por_id), n_matadores, len(divergencias))
 
 
 def montar(dir_trabalho: Path, dir_skill: Path) -> Path:
@@ -390,7 +447,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERRO: campo ausente em plano.json ou questoes.json: {erro}", file=sys.stderr)
         return 1
     kb = round(resultado.caminho.stat().st_size / 1024)
-    print(f"ok {kb} KB | {resultado.n_assuntos} assuntos | {resultado.n_matadores} matadores")
+    anexo = f" | {_contar(resultado.n_divergencias, 'divergência', 'divergências')}" if resultado.n_divergencias else ""
+    print(f"ok {kb} KB | {resultado.n_assuntos} assuntos | {resultado.n_matadores} matadores{anexo}")
     return 0
 
 

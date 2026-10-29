@@ -63,7 +63,7 @@ OS DEMAIS CAMPOS DO REGISTRO
 - `conexos`: assuntos vizinhos sem os quais o aluno erra de novo. Só os necessários.
 - `alerta_gabarito`: null, ou {"tipo": "desatualizado" ou "divergente", "explicacao": "…", "regra_atual": "…", "base": "norma e dispositivo"} quando a regra mudou depois da prova ou o gabarito contraria a lei ou a jurisprudência vigentes.
 - `imagens`: ver abaixo; lista vazia quando a questão não tem imagem.
-- `observacoes`: o que o orquestrador precisa saber (questão sem comentário, imagem que não abriu, dispositivo incerto, gabarito indisponível); "" quando nada.
+- `observacoes`: o que o orquestrador precisa saber (questão sem comentário, imagem que não abriu, dispositivo incerto, gabarito indisponível); "" quando nada. Comentário que contradiz a fonte, ou gabarito contrário à doutrina majoritária: uma frase começando por "DIVERGÊNCIA:", com o que ele diz e o que vale (vai para o anexo de divergências do resumo).
 
 Nunca invente artigo, súmula, julgado, número ou atribuição. Sem certeza do dispositivo, deixe `dispositivo` vazio e diga em `observacoes`.
 
@@ -133,6 +133,11 @@ FONTES, EM ORDEM DE AUTORIDADE
 4. Conhecimento próprio, só com certeza. Na dúvida, verifique online ou omita.
 Conflito entre fontes: vale a regra atual da lei ou da jurisprudência; registre a divergência.
 
+DIVERGÊNCIAS (regra do aluno: aponte todas; elas vão para o anexo "Divergências apontadas" do resumo)
+- Divergência é: nota das pastas que contradiz a fonte oficial ou técnica confiável, ou que está desatualizada ou incompleta a ponto de induzir ao erro; explicação da questão (o diagnóstico a registra em `observacoes` e no `apoio`) que contradiz a fonte; resposta oficial contrária à lei, à jurisprudência ou à doutrina majoritária; regra que mudou.
+- Confira cada nota das pastas que você aproveitar contra a fonte: não basta achar a nota, é preciso ver se ela está certa.
+- Cada divergência é uma linha na seção "Divergências e regra mudou" do dossiê, no formato da SAÍDA. O resumo ensina sempre o que vale; quando a prova puder cobrar as duas posições, o redator usa o box "Ponto de atenção", sem dizer de onde veio.
+
 O QUE AS PASTAS NÃO COBREM
 - Assunto inteiro, ou ponto de um assunto, sem material nas pastas (ou com material raso): complete pela web, sem pedir autorização. Fonte oficial primeiro (item 1); na falta dela, fonte técnica confiável (órgão público, centro de resposta a incidentes, organismo normalizador, documentação do fabricante, publicação acadêmica), conferida em mais de uma quando não for oficial. Fórum, blog e material de cursinho servem só de pista, nunca de base.
 - O que vier da web fora da fonte oficial entra como paráfrase, nunca entre aspas. No dossiê, ponha a URL ao lado do acréscimo (uso interno; o resumo não diz de onde veio).
@@ -187,7 +192,8 @@ Um arquivo por assunto, {DIR_TRABALHO}\dossies\{assunto}.md, em que `{assunto}` 
 - Para fechar o assunto: conexos necessários.
 - Matadores candidatos: "Conceito: afirmação" em uma linha.
 ## Divergências e regra mudou
-- O que mudou, a regra atual e a fonte. (ou "Nenhuma.")
+- Onde: caminho completo da nota | comentário da questão {id} | resposta oficial da questão {id} | regra mudou (questão {id}) · Diz: o que está lá, em uma frase · Vale: o que está certo, em uma frase · Fonte: URL da fonte oficial ou técnica (ou "conhecimento consolidado")
+(ou "Nenhuma.")
 
 Responda só com: os arquivos gravados; por assunto, quantos textos verificados, quantos não verificados e quantas notas das pastas aproveitadas; as correções ao diagnóstico e as divergências encontradas; as linhas "PDF não lido" (inteiro ou parcial), se houver.
 ````

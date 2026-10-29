@@ -120,6 +120,31 @@ def test_texto_fora_do_conteudo_e_da_capa_nao_e_procurado(html_ok, plano_ok):
     assert checar(html, plano_ok).falhas == []
 
 
+def test_anexo_de_divergencias_pode_citar_a_origem(trabalho_exemplo, dir_skill, plano_ok):  # noqa: F811
+    """O anexo existe para o aluno corrigir o material: nomeia nota, comentário e gabarito de propósito."""
+    (trabalho_exemplo / "divergencias.json").write_text(json.dumps([{
+        "assunto": "a2-1", "onde": "Comentário da questão Q3 (TEC Concursos)",
+        "diz": "O professor diz que a banca CESPE deu gabarito Certo.", "vale": "Errado.", "fonte": "conhecimento consolidado",
+    }], ensure_ascii=False), encoding="utf-8")
+    html = montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
+    relatorio = checar(html, plano_ok)
+    assert relatorio.falhas == [] and relatorio.avisos == []
+    # o que vem antes do anexo continua checado
+    assert _tem(checar(html.replace("Atos de controle</strong>: anulação", "Atos de controle</strong>: banca, anulação"),
+                       plano_ok).falhas, "véspera: ", "banca")
+    # dado pessoal continua proibido no anexo
+    com_cpf = html.replace("Errado.</td>", "Errado. 123.456.789-09</td>", 1)
+    assert _tem(checar(com_cpf, plano_ok).falhas, "anexo: ", "CPF")
+
+
+def test_titulo_de_anexo_fora_do_lugar_nao_desliga_as_checagens(html_ok, plano_ok):
+    """Só o anexo que vem depois da véspera é dispensado da procura de termos; um título de anexo num bloco, não."""
+    html = html_ok.replace('<div class="matadores">', '<div class="parte-titulo anexo" id="x"></div>'
+                           '<p class="definicao">O gabarito da banca.</p><div class="matadores">', 1)
+    falhas = checar(html, plano_ok).falhas
+    assert _tem(falhas, "gabarito") and _tem(falhas, "banca")
+
+
 # --- termos de origem em lei literal e "comentário" (ruling I6) ---------------------------------
 
 LEI_LITERAL = ("<p>CF, art. 37, XVI: “é vedada a acumulação remunerada de cargos públicos, exceto, quando houver "

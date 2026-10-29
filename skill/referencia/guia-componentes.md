@@ -229,7 +229,7 @@ Referência para quem mantém o `montar.py`. Tudo é inserido como **filho diret
 | `TITULO` | `config.titulo` ("Revisão dos Erros" / "Revisão das Dúvidas"); aparece no título da página, na barra, na capa e no rodapé |
 | `SUBTITULO`, `DISCIPLINA`, `DOC_ID` | `config.subtitulo`, `config.disciplina`, `config.doc_id` |
 | `MARCA_SUB` | os nomes das disciplinas do `plano.json` separados por ` · `, depois ` · ` e `config.marca_sub` (ex.: `Direito Administrativo · Atos · Controle · Processo`); aparece sob o título na barra superior |
-| `CAPA_CARTOES`, `MAPA`, `TOC`, `ASSUNTOS`, `VESPERA` | o HTML abaixo |
+| `CAPA_CARTOES`, `MAPA`, `TOC`, `ASSUNTOS`, `VESPERA`, `DIVERGENCIAS` | o HTML abaixo (`DIVERGENCIAS` fica vazio quando não há divergência) |
 | `N_MATADORES` | total de itens da véspera |
 
 **Cores das partes.** A disciplina i (na ordem do documento) usa `cor-i`, de 1 a 6; a véspera usa `vespera`. A classe põe a cor no próprio elemento; só no título de parte ela vale também para tudo o que vem depois dele. Por isso as cores precisam seguir a ordem das partes.
@@ -300,3 +300,20 @@ Com várias disciplinas, `span.num` traz o nome da disciplina. Nas dúvidas, o n
 ```
 
 O template numera os itens de 1 a N sem reiniciar entre os grupos, salva o progresso de cada item pelo índice e mostra "X de N dominados" no rodapé, que já vem logo depois do campo da véspera. A busca classifica cada trecho pelo `data-escopo` do título de parte anterior (filtros Tudo, Assuntos e Véspera).
+
+**Anexo · Divergências apontadas** (campo `DIVERGENCIAS`, depois do rodapé da véspera; só quando o `divergencias.json` do diretório de trabalho tem itens; um grupo por assunto, na ordem do plano). Pedido do aluno: é a única parte que nomeia a origem (nota das pastas, número da questão, fonte), para ele corrigir o material; as checagens de termos não a percorrem. O sumário ganha o grupo `<div class="toc-grupo anexo">` com o link `#parte-divergencias`. Na busca, o anexo aparece só no filtro Tudo.
+
+```html
+<div class="parte-titulo anexo" id="parte-divergencias" data-escopo="anexo"><span class="num">Anexo</span><span class="nome">Divergências apontadas</span><span class="desc">Onde o seu material ou a explicação de uma questão diz algo diferente da fonte. Vale sempre o que os blocos ensinam; corrija o material por esta lista.</span></div>
+<div class="vgrupo">2.2 · Prazo para anular: cinco anos e o primeiro pagamento</div>
+<div class="tabela-scroll">
+<table class="tab tab-div">
+  <thead><tr><th>Onde</th><th>O que diz</th><th>O que vale</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Obsidian · Direito Administrativo/Prazo de anulação.md</th><td>O prazo é de 10 anos.</td><td>Cinco anos, salvo má-fé.</td><td class="fonte">https://www.planalto.gov.br/ccivil_03/leis/l9784.htm</td></tr>
+  </tbody>
+</table>
+</div>
+```
+
+A fonte vai como texto, nunca como link.

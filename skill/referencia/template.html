@@ -262,6 +262,8 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
 .cor-5,.parte-titulo.cor-5,.parte-titulo.cor-5 ~ *{--acc:#7a3b69;--acc-bg:#f5ecf2;--acc-bd:#dcc5d6}
 .cor-6,.parte-titulo.cor-6,.parte-titulo.cor-6 ~ *{--acc:#3f6212;--acc-bg:#eef3e6;--acc-bd:#cbd8b9}
 .vespera,.parte-titulo.vespera,.parte-titulo.vespera ~ *{--acc:#8a4b00;--acc-bg:#fbf1e3;--acc-bd:#ecd2a9}
+.anexo,.parte-titulo.anexo,.parte-titulo.anexo ~ *{--acc:#5a4a78;--acc-bg:#f1eef6;--acc-bd:#d6cde4}
+.tab-div td.fonte{overflow-wrap:anywhere;min-width:8.5rem;font-size:.82em;color:var(--ink-3)}
 
 /* ---------- IMPRESSÃO A4 ---------- */
 @media print{
@@ -372,6 +374,8 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
 
 {{VESPERA}}
 <div class="checklist-rodape no-print"><span id="clStatus">0 de {{N_MATADORES}} dominados</span><button class="btn" id="clReset">Limpar marcações</button></div>
+
+{{DIVERGENCIAS}}
 
 </main>
 <div class="rodape">Revisão de questões · {{TITULO}}. Marcador de leitura, retomada automática e checklist ficam salvos no navegador em que este arquivo foi aberto.</div>
@@ -521,7 +525,7 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
     var lista = document.getElementById('buscaLista'), btnBusca = document.getElementById('btnBusca');
     var btnLista = document.getElementById('buscaVerLista');
     var chips = Array.prototype.slice.call(document.querySelectorAll('#buscaEscopo button'));
-    var NOMES = {assuntos:'Assuntos', vespera:'Véspera da prova'};
+    var NOMES = {assuntos:'Assuntos', vespera:'Véspera da prova', anexo:'Divergências apontadas'};
     var UNID = 'li,td,th,caption,p,h2,h4,.box-t';
     var MAX = 999, MAX_LISTA = 200;
     var escopo = 'tudo', grupos = [], atual = -1, timer = null;
@@ -588,7 +592,7 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
       limpar();
       var q = norm(entrada.value).replace(/\s+/g,' ').trim();
       if(q.length < 2){ conta.textContent = ''; lista.hidden = true; btnLista.setAttribute('aria-pressed','false'); contar({}); return; }
-      var achados = [], cont = {tudo:0, assuntos:0, vespera:0};
+      var achados = [], cont = {tudo:0, assuntos:0, vespera:0, anexo:0};
       coletar().forEach(function(u){
         indexar(u);
         var de = 0, i;

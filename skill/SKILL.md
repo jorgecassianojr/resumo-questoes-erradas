@@ -22,7 +22,7 @@ O problema não é falta de conteúdo: é material que o aluno não lê. Nas pal
 5. **Sem limite de páginas.** Qualidade acima de tudo.
 6. **Qualidade uniforme:** o último bloco com a mesma profundidade e precisão do primeiro. Arquivo grande = mais agentes em paralelo, nunca agentes escrevendo mais.
 7. **Honestidade técnica:** texto entre aspas como lei só se for literal e verificado na fonte oficial; nunca inventar artigo, súmula, julgado ou número. Regra mudou → ensina a atual + "Ponto de atenção".
-8. **Impessoal:** sem banca, órgão, ano, número de questão, cursinho ou plataforma, "professor", "gabarito", "enunciado", autores como fonte, dados pessoais. O texto não revela a origem de nenhuma informação.
+8. **Impessoal:** sem banca, órgão, ano, número de questão, cursinho ou plataforma, "professor", "gabarito", "enunciado", autores como fonte, dados pessoais. O texto não revela a origem de nenhuma informação. Única exceção: o anexo "Divergências apontadas" (seção "Pastas"), que nomeia a nota, a questão e a fonte para o aluno corrigir o material.
 9. **Pastas consultadas são somente leitura.** Nada é criado, alterado ou apagado nelas (inclusive o vault).
 10. **Modelo e esforço:** os agentes usam os da conversa: herdam o modelo (omitir `model` no `Agent`) e recebem o esforço no parâmetro `effort`. Trocar só com aprovação do usuário.
 11. **Template fixo durante uma execução.** O HTML final sai sempre de `referencia/template.html`, preenchido por `scripts/montar.py`. Agentes escrevem só fragmentos HTML com o vocabulário de `referencia/guia-componentes.md`; nunca CSS ou JS. Mudou o visual? É mudança na skill, não no resumo.
@@ -58,6 +58,7 @@ Os subagentes concentram a maior parte do consumo. O esforço de cada subagente 
 - **Fixas:** `pastas-fixas.json`, uma lista de `{"caminho": "…", "apelido": "…"}`. Valor inicial: o vault Obsidian (`D:\Google Drive\03-Inteligência Artificial (IA)\Obsidian - Material Concursos`).
 - **Da vez:** antes de cada resumo, mostre as fixas (e se existem) e pergunte se o usuário quer incluir outras. Ele cola o caminho, sem janela de seleção. Também pode deixar uma fixa de fora só desta vez. Caminho inexistente: avise e siga sem ele.
 - **Além das pastas, sempre** (regra do usuário): o conhecimento seguro e a web. O que as pastas não cobrem, um assunto inteiro ou um ponto dele, a pesquisa completa pela web, sem perguntar: fonte oficial primeiro; na falta dela, fonte técnica confiável, conferida. Entre aspas, só o texto da fonte oficial; nada inventado. A pergunta da vez é só sobre pastas, nunca sobre pesquisar fora.
+- **Divergências, sempre apontadas** (regra do usuário): o pesquisador confere contra a fonte cada nota das pastas que aproveita, e o diagnóstico marca o comentário que contradiz a fonte. Toda divergência vai para o anexo "Divergências apontadas", no fim do resumo, e para a entrega: nota × fonte, comentário × fonte, gabarito × lei ou doutrina majoritária, regra que mudou. Os blocos ensinam o que vale, sem dizer de onde veio; quando a prova puder cobrar as duas posições, com "Ponto de atenção".
 - **Manutenção, em qualquer conversa** (mesmo sem export):
   - "adiciona a pasta X às fixas": confira que a pasta existe (se não existir, avise e pergunte), acrescente `{"caminho": "X", "apelido": "<nome curto>"}` ao `{DIR_SKILL}\pastas-fixas.json` (UTF-8; no JSON a barra invertida é dobrada: `D:\\Pasta`) e mostre a lista nova;
   - "tira a pasta Y": remova a entrada pelo caminho ou apelido e mostre a lista nova;
@@ -298,6 +299,43 @@ EOF
 - texto marcado NÃO VERIFICADO (sem conferência online): vai parafraseado e entra nas pendências da entrega;
 - linha `PDF não lido: <caminho> — <motivo>` ou `PDF não lido (parcial): <caminho> — páginas N–M` na seção "Das pastas": anote-a para a entrega (o usuário pode trocar o PDF por uma versão com texto, ou tirar a senha, e pedir de novo).
 
+**3.3 Divergências.** O comando junta as linhas `- Onde: … · Diz: … · Vale: … · Fonte: …` dos dossiês em `{DIR_TRABALHO}\divergencias.json`, que o `montar.py` transforma no anexo. Ele troca o caminho da nota por "apelido · caminho dentro da pasta" e o id interno da questão (E16) pelo número dela no caderno e no TEC. Linha `FORA DO FORMATO`: acerte-a no dossiê e rode de novo. Depois, leia o arquivo: junte a mesma divergência repetida em dois assuntos (fica no de maior impacto) e acrescente, no mesmo formato, a que só você viu (no plano ou no diagnóstico). Nenhuma divergência: o arquivo fica com `[]` e o resumo sai sem anexo.
+
+```bash
+python - "{DIR_TRABALHO}" "{DIR_SKILL}" <<'EOF'
+import json, re, sys
+from pathlib import Path
+trab, skill = Path(sys.argv[1]), Path(sys.argv[2])
+questoes = {q["id"]: q for q in json.loads((trab / "questoes.json").read_text(encoding="utf-8"))["questoes"]}
+pastas = json.loads((skill / "pastas-fixas.json").read_text(encoding="utf-8"))
+linha_ok = re.compile(r"^- Onde:\s*(.+?)\s*·\s*Diz:\s*(.+?)\s*·\s*Vale:\s*(.+?)\s*·\s*Fonte:\s*(.+?)\s*$")
+def questao(m):
+    q = questoes.get(m[0])
+    return f'{q.get("numero") or m[0]} (TEC {q["tec_id"]})' if q and q.get("tec_id") else m[0]
+barras = "/" + chr(92)  # chr(92) é a barra invertida, sem depender de escape no shell
+def onde_legivel(onde):
+    for p in pastas:
+        raiz = p["caminho"].rstrip(barras)
+        if onde.lower().startswith(raiz.lower()):
+            return p["apelido"] + " · " + onde[len(raiz):].lstrip(barras).replace(chr(92), "/")
+    return re.sub(r"\b[ED]\d+\b", questao, onde)
+divergencias = []
+for dossie in sorted((trab / "dossies").glob("a*.md")):
+    secao = re.search(r"^## Divergências e regra mudou\s*$(.*?)(?=^## |\Z)", dossie.read_text(encoding="utf-8"), re.M | re.S)
+    for linha in (secao[1] if secao else "").splitlines():
+        if not linha.startswith("- "):
+            continue
+        if not (m := linha_ok.match(linha.strip())):
+            print(f"FORA DO FORMATO ({dossie.stem}): {linha.strip()}")
+            continue
+        divergencias.append({"assunto": dossie.stem, "onde": onde_legivel(m[1]), "diz": m[2], "vale": m[3], "fonte": m[4]})
+(trab / "divergencias.json").write_text(json.dumps(divergencias, ensure_ascii=False, indent=2), encoding="utf-8")
+for d in divergencias:
+    print(f'{d["assunto"]} | {d["onde"]} | {d["diz"]} → {d["vale"]}')
+print(f"{len(divergencias)} divergência(s) em divergencias.json")
+EOF
+```
+
 ### Etapa 4 — Redação (paralelo)
 
 **4.1 Agentes.** Um **"Agente: Redação"** por grupo, todos juntos, com `{REPROVACAO}` = `nenhuma (primeira redação)`. Cada um grava só `fragmentos\grupo-N.html`.
@@ -311,7 +349,7 @@ python "{DIR_SKILL}\scripts\montar.py" "{DIR_TRABALHO}" "{DIR_SKILL}"
 python "{DIR_SKILL}\scripts\verificar.py" "{DIR_TRABALHO}\resumo.html" "{DIR_TRABALHO}\plano.json"
 ```
 
-- `montar.py` grava `resumo.html`: confere a cobertura (toda questão em algum `data-q`), os blocos × plano e os placeholders; aplica a negação em vermelho; reescreve o contador de cada bloco a partir do plano; gera capa, mapa, sumário e a Véspera da prova. `ERRO:` → corrija os fragmentos (ou o plano) e rode de novo.
+- `montar.py` grava `resumo.html`: confere a cobertura (toda questão em algum `data-q`), os blocos × plano e os placeholders; aplica a negação em vermelho; reescreve o contador de cada bloco a partir do plano; gera capa, mapa, sumário, a Véspera da prova e, se o `divergencias.json` tiver itens, o anexo "Divergências apontadas". `ERRO:` → corrija os fragmentos (ou o plano, ou o `divergencias.json`) e rode de novo.
 - `verificar.py` imprime `FALHA:`, `AVISO:` e `OK:` e termina com `RESULTADO: …`; grava `_verif\tela-375.png`, `tela-820.png`, `tela-1440.png` e `resumo.pdf`. Corrija sempre nos fragmentos, nunca no `resumo.html` (ele é refeito a cada montagem), e repita até `0 falha(s)`.
 - Avisos de parágrafo longo, comparativa curta e preâmbulo: corrija você mesmo. **Queda de densidade** no último terço = blocos finais mais rasos: o redator desses grupos de novo, com o aviso em `{REPROVACAO}`.
 - **Abra e olhe** as três telas (Read). Em documento longo a tela inteira sai reduzida; para ver de perto, leia `_verif\resumo.pdf` com Read, que mostra as páginas de PDF de até 10 páginas. Acima disso, o visual fica com as telas, e o texto de páginas escolhidas sai com `python "{DIR_SKILL}\scripts\ler_pdf.py" "{DIR_TRABALHO}\_verif\resumo.pdf" --paginas 1-3`. Confira: capa com o título do tipo certo, mapa, um bloco ●●● com riscado e correto, negação em vermelho, exceção grifada e "Por quê" azul, a véspera em checklist, e 375 px sem rolagem lateral.
@@ -375,6 +413,8 @@ Mensagem curta ao usuário:
 - agentes usados por etapa, com o modelo · esforço de cada um;
 - o que o revisor apontou e foi corrigido; as pendências declaradas;
 - os alertas de gabarito tratados (a regra atual ensinada) e os textos que ficaram sem verificação online;
+- as divergências apontadas: quantas e de que tipo (nota × fonte, comentário × fonte, gabarito × doutrina), lembrando que a lista completa está no anexo do fim do resumo;
+- o que no export limitou o diagnóstico (resposta deduzida, ME só com duas alternativas, imagem só por link, comentário cortado), com a sugestão para a extensão do usuário (`C:\Claude-Code\extensao-tec`), registrada em `C:\Claude-Code\resumo-questoes-erradas\docs\sugestoes-extensao.md` (regra do usuário);
 - os PDFs das pastas que não puderam ser lidos, inteiros ou em parte (caminho e motivo ou páginas, das linhas "PDF não lido" dos dossiês);
 - uma frase lembrando que a busca (tecla `/`), o marcador (tecla `M`), a retomada e o checklist da véspera funcionam no arquivo aberto no navegador (não em janela anônima) e que o botão **PDF A4** imprime paginado.
 
