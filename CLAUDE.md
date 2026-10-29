@@ -18,6 +18,9 @@ Uma skill do Claude Code que transforma **exports do TEC Concursos** (questões 
 - 2026-10-28: regra do usuário escrita na skill: sempre prosseguir até o resumo final, sem pausa para pedir licença entre etapas; perguntas só no início ou no meio, para o que mudar a estrutura (design §12).
 - 2026-10-28: primeiro export grande (73 questões de Ciência de Dados e IA, 32 assuntos, 23 agentes): 0 falhas, 0 reprovações, 80 páginas. A tabela de escala bastou (design §14).
 - 2026-10-29: regra do usuário: o que o vault não cobre é pesquisado e criado, e **toda divergência é apontada** (nota do vault, comentário ou resposta oficial × fonte). Ela vai para o anexo "Divergências apontadas" no fim do resumo, gerado pelo `montar.py` a partir do `divergencias.json` (Etapa 3.3; design §5.1 e §6.7). Primeiro uso: erradas de Economia, 35 questões, 15 assuntos, 0 falhas, 0 reprovações, 47 páginas, 35 divergências (design §14).
+- 2026-10-29: erradas de Direito Tributário, 28 questões, 18 assuntos, 0 falhas, 0 reprovações, 52 páginas, 49 divergências. A LC 236/2026 mudou o CTN depois das provas; o texto atualizado só veio da compilação da Câmara (design §14).
+- 2026-10-29: erradas de Direito Constitucional, 13 questões, 10 assuntos, 0 falhas, 0 reprovações, 25 páginas, 14 divergências. Três mudanças posteriores às provas (EC 139/2026, Lei 15.371/2026, Lei 15.484/2026 no CPC, art. 988) só vieram do texto atualizado (design §14).
+- 2026-10-29: erradas de Direito Administrativo 01 (a amostra de 14 questões), 10 assuntos, 0 falhas, 0 reprovações, 25 páginas, 9 divergências. Vault raso na disciplina: 6 assuntos só da web (design §14).
 - **Próximo passo:** testar com um export atual da extensão (Markdown em partes, com as etiquetas de 2026-10-25) e decidir o que fazer com o caderno de questões discursivas (design §14).
 - Atualize esta seção a cada marco (primeiro uso real, calibração).
 

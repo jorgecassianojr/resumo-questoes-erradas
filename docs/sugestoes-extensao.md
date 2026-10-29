@@ -8,6 +8,12 @@ Base da primeira versão (2026-10-29): o export de Economia (35 questões, HTML 
 
 O export de Economia era do formato legado. Nele a resposta do aluno veio **deduzida** em 28 C/E (o oposto do gabarito) e **desconhecida** nas 7 ME. O formato atual (etiquetas de 2026-10-25) já traz a resposta real. Exportar sempre com a extensão atualizada, de preferência em `.md`.
 
+Direito Tributário (2026-10-29, também HTML legado): resposta deduzida em 19 C/E e desconhecida em 9 ME (Q2, Q10, Q14, Q15, Q17, Q20, Q24, Q25, Q26), cada uma com só uma alternativa errada no export. Em 6 C/E com resposta Certo (Q4, Q6, Q8, Q9, Q19, Q21) o trecho que pareceu falso foi suposto pelo diagnóstico. Sem o ano da prova, a regra que mudou depois dela (LC 236/2026 no CTN, Q15 e Q20) só apareceu porque a pesquisa leu o texto atualizado. Os itens 1, 2 e 4 abaixo resolvem esses três pontos.
+
+Direito Constitucional (2026-10-29, HTML legado de 24/10, 13 questões): resposta deduzida em 12 C/E e desconhecida na única ME (Q5), que veio só com as alternativas B e D (as outras três apareceram apenas citadas no comentário). Em 8 C/E com resposta Certo (Q2, Q3, Q6, Q7, Q8, Q11, Q12, Q13) o trecho que pareceu falso foi suposto pelo diagnóstico. Sem o ano da prova, três mudanças posteriores só apareceram porque a pesquisa leu o texto atualizado: EC 139/2026 (CF, art. 31, § 1º, e art. 75; Q3), Lei 15.371/2026 (licença-paternidade; Q4) e Lei 15.484/2026 (CPC, art. 988, § 5º; Q5 e Q9). Mesmos itens 1, 2 e 4.
+
+Direito Administrativo 01 (2026-10-29, HTML legado, 14 C/E, a amostra de 14 questões): resposta deduzida nas 14. Em 9 com resposta Certo (Q1, Q3, Q4, Q5, Q6, Q8, Q9, Q12, Q13) o trecho que pareceu falso foi suposto pelo diagnóstico. A Q13 trouxe imagem só por link (não fez falta: decide pelo art. 54 da Lei 9.784/1999). Nenhuma regra mudou depois das provas, mas duas questões (Q9 e Q10) dependem da Lei 14.230/2021, e só o ano da prova diria se a resposta oficial seguiu a redação antiga ou a nova. Mesmos itens 1, 2 e 4.
+
 ## 1. Prioridade alta: mudam a qualidade do diagnóstico
 
 | # | O que exportar | Já existe na extensão? | Para que serve no resumo |
