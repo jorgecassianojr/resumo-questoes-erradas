@@ -205,7 +205,7 @@ Fora isso, use só `<strong>` para os termos que puxam a linha. Não use `<em>`,
 - **Exceção da lei literal:** dentro do texto entre aspas da "Regra que decide" (`box-regra`), "professor", "gabarito" e "enunciado" ficam como a lei os escreve (ex.: CF, art. 37, XVI: "dois cargos de professor"); a verificação só avisa, e o revisor confere. "Comentário" sozinho também é só aviso em todo o documento, porque em TI "comentário de código" é conteúdo; "comentário do professor" é falha. Bancas, autores, plataformas e dados pessoais são falha em qualquer lugar, inclusive entre aspas.
 - Proibido preâmbulo: "como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar".
 - Cada informação aparece **uma vez**, no lugar de maior impacto (vale também entre blocos).
-- Texto entre aspas apresentado como lei é literal e verificado na fonte oficial. Paráfrase nunca vai entre aspas.
+- Texto entre aspas apresentado como lei é literal e verificado no arquivo da pasta de leis (conferida a redação vigente) ou na fonte oficial. Paráfrase nunca vai entre aspas.
 - Nunca invente artigo, súmula, julgado, número ou atribuição. Na dúvida, omita.
 
 ## 7. Antes de entregar o fragmento

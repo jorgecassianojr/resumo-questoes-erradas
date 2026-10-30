@@ -23,6 +23,8 @@ Uma skill do Claude Code que transforma **exports do TEC Concursos** (questões 
 - 2026-10-29: erradas de Direito Administrativo 01 (a amostra de 14 questões), 10 assuntos, 0 falhas, 0 reprovações, 25 páginas, 9 divergências. Vault raso na disciplina: 6 assuntos só da web (design §14).
 - 2026-10-29: contrato com a extensão atualizado para o **schema 2** (pedido do usuário a partir de `docs/sugestoes-extensao.md`): ficha de dados por questão (histórico do aluno, caminho completo do assunto, situação do comentário), imagens do `.md` salvas em `imagens/` e aviso de comentário cortado. O `extrair_tec.py` lê os dois schemas e dá a cada questão `resposta_ultima`, `historico`, `assunto_caminho` e `comentario_situacao`; os campos antigos não mudam. Testado só com o pytest e as amostras regeneradas (a skill completa não rodou, por decisão do usuário); os prompts ainda não usam os campos novos (design §4.1, §8 e §14).
 - 2026-10-29: erradas de Contabilidade Geral 01, 16 questões (HTML legado), 11 assuntos, 0 falhas, 0 reprovações, 32 páginas, 22 divergências. Normas mudaram depois das provas (CPC 18 R3, CPC 12 R1, CPC 51 substituindo o CPC 26 em 2027) e só apareceram nos PDFs oficiais (design §14).
+- 2026-10-30: erradas de AFO 01, 24 questões C/E (HTML atual de 28/10, sem a ficha do schema 2; resposta real em todas), 13 assuntos, 0 falhas, 0 reprovações, 38 páginas, 22 divergências. O revisor teve de pedir "Ponto de atenção" em 4 blocos com divergência (design §14).
+- 2026-10-30: pedido do usuário: ordem de procura do conteúdo (comentário → vault → pasta indicada → conhecimento → pasta de leis `04-Leis Seca`, `.md` primeiro → web) e, no anexo, a coluna Fonte só com norma e dispositivo. Testado só com o pytest; a skill completa ainda não rodou com a mudança (design §5.1, §13 e §14).
 - **Próximo passo:** testar com um export atual da extensão (schema 2: Markdown com ficha e imagens em `imagens/`, em partes e inteiro, e HTML com ficha), rodando a skill completa, e decidir o que fazer com o caderno de questões discursivas e com o uso dos campos novos (design §14).
 - Atualize esta seção a cada marco (primeiro uso real, calibração).
 
@@ -47,6 +49,8 @@ Referências externas (somente leitura):
 - `resumo-material-pdf`: `C:\Users\Jorge\.claude\skills\synced\b416ddc5-bcce-4f63-bf90-b6a411668895_2bd8c9c7-7623-4e8f-8da2-37593ede928b\resumo-material-pdf\` — template, `montar.py`, `verificar.py`, prompts, rubrica. Escrita para o claude.ai: os caminhos `/home/claude` e `/mnt/user-data` não existem aqui.
 - `livro-didatico-erros`: `C:\Users\Jorge\.claude\skills\livro-didatico-erros\` — regras de complementação e honestidade técnica.
 - Vault Obsidian (pasta fixa da skill): `D:\Google Drive\03-Inteligência Artificial (IA)\Obsidian - Material Concursos`.
+- Pasta de leis (pasta fixa com `"papel": "leis"`): `D:\Google Drive\03-Inteligência Artificial (IA)\04-Leis Seca`, normas por disciplina em `.md` (preferidos) e PDF.
+- Ordem de procura do conteúdo (pedido do usuário, 2026-10-30; design §5.1): comentário da questão → vault → pastas indicadas pelo usuário → conhecimento do Claude → pasta de leis → web (completar ou confirmar). É ordem de procura; num conflito vale a regra vigente, e a divergência vai para o anexo.
 
 ## Regras do produto que não podem quebrar
 
@@ -56,9 +60,9 @@ Referências externas (somente leitura):
 3. **Marcas de leitura** (design §6.4): trecho trocado `<s class="trocado">` + correto `<span class="certo">(…)</span>` ao lado; "não/nunca/jamais/nem/nenhum" em vermelho (aplicado pelo `montar.py`); exceção com grifo + sublinhado (`.excecao`); "Por quê" em azul.
 4. **Sem limite de páginas.** Qualidade acima de tudo.
 5. **Qualidade uniforme:** o último bloco com a mesma profundidade e precisão do primeiro. Arquivo grande = mais agentes em paralelo, nunca agentes escrevendo mais.
-6. **Honestidade técnica:** texto entre aspas como lei só se for literal e verificado na fonte oficial; nunca inventar artigo, súmula, julgado ou número. Regra mudou → ensina a atual + "Ponto de atenção".
+6. **Honestidade técnica:** texto entre aspas como lei só se for literal e verificado no arquivo da pasta de leis (conferida a redação vigente) ou na fonte oficial; nunca inventar artigo, súmula, julgado ou número. Regra mudou → ensina a atual + "Ponto de atenção".
 7. **Impessoal:** sem banca, órgão, ano, número de questão, cursinho/plataforma, "professor", "gabarito", "enunciado", autores como fonte, dados pessoais. O texto não revela a origem de nenhuma informação. Única exceção: o anexo "Divergências apontadas" (pedido do usuário, 2026-10-29; design §6.7), que nomeia a nota, a questão e a fonte para o usuário corrigir o material.
-8. **Pastas consultadas são somente leitura.** Nada é criado, alterado ou apagado nelas (inclusive o vault).
+8. **Pastas consultadas são somente leitura.** Nada é criado, alterado ou apagado nelas (inclusive o vault e a pasta de leis).
 9. **Modelo e esforço:** os agentes usam os da conversa: omitir `model` no `Agent` (herda o modelo) e passar `effort` com o esforço da conversa (sem ele, o subagente roda no esforço padrão da definição). Trocar só com aprovação do usuário.
 10. **Template fixo durante uma execução.** Agentes escrevem só fragmentos HTML com o vocabulário do `guia-componentes.md`; nunca CSS ou JS. Mudou o visual? É mudança na skill, não no resumo.
 

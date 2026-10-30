@@ -139,14 +139,18 @@ def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_
     (trabalho_exemplo / "dossies").mkdir()
     (trabalho_exemplo / "dossies" / "a2-1.md").write_text(
         "# 2.1 x (a2-1)\n## Divergências e regra mudou\n"
-        f"- Onde: {fixa['caminho']}\\Direito Administrativo\\Nota.md · Diz: dez anos · Vale: cinco anos · Fonte: https://x.gov\n"
+        f"- Onde: {fixa['caminho']}\\Direito Administrativo\\Nota.md · Diz: dez anos · Vale: cinco anos · Fonte: Lei 9.784/1999, art. 54\n"
         "- Onde: comentário da questão E3 · Diz: é revogável · Vale: não é revogável · Fonte: conhecimento consolidado\n"
+        "- Onde: comentário da questão E4 · Diz: x · Vale: y · Fonte: https://www.planalto.gov.br/lei.htm\n"
+        "- Onde: comentário da questão E4 · Diz: x · Vale: y · Fonte: D:\\Leis\\CF.md, art. 5º, inciso I: texto\n"
         "- linha sem o formato\n## Outra seção\n- Onde: fora · Diz: x · Vale: y · Fonte: z\n", encoding="utf-8")
     (trabalho_exemplo / "dossies" / "a2-2.md").write_text("# 2.2 y (a2-2)\n## Divergências e regra mudou\nNenhuma.\n",
                                                           encoding="utf-8")
     p = _rodar(codigo, trabalho_exemplo, dir_skill)
     assert p.returncode == 0 and not p.stderr, p.stderr
     assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "2 divergência(s)" in p.stdout
+    # No anexo, a fonte é só norma e dispositivo (pedido do usuário, 2026-10-30): URL ou caminho volta ao dossiê.
+    assert p.stdout.count("FONTE COM ENDEREÇO (a2-1)") == 2
     dados = json.loads((trabalho_exemplo / "divergencias.json").read_text(encoding="utf-8"))
     assert [d["onde"] for d in dados] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
                                           "comentário da questão Q3 (TEC 2156818)"]
@@ -158,8 +162,36 @@ def test_pesquisa_e_diagnostico_apontam_as_divergencias(dir_skill):
     diagnostico = p[p.index("## Agente: Diagnóstico"):p.index("## Agente: Pesquisa")]
     pesquisa = p[p.index("## Agente: Pesquisa"):p.index("## Agente: Redação")]
     assert "- Onde: caminho completo da nota |" in pesquisa and "· Diz:" in pesquisa and "· Vale:" in pesquisa
+    assert "· Fonte: norma e dispositivo" in pesquisa and "sem URL nem caminho de arquivo" in pesquisa
     assert "Confira cada nota das pastas que você aproveitar contra a fonte" in pesquisa
     assert '"DIVERGÊNCIA:"' in diagnostico
+
+
+def test_pastas_fixas_tem_o_vault_e_a_pasta_de_leis(dir_skill):
+    fixas = json.loads((dir_skill / "pastas-fixas.json").read_text(encoding="utf-8"))
+    assert fixas[0]["apelido"] == "Obsidian" and "papel" not in fixas[0]  # o teste do comando 3.3 usa a primeira
+    leis = [p for p in fixas if p.get("papel") == "leis"]
+    assert len(leis) == 1 and leis[0]["caminho"].endswith("04-Leis Seca")
+
+
+def test_pesquisa_procura_na_ordem_do_usuario(dir_skill):
+    # Pedido do usuário (2026-10-30): comentário → vault → pasta indicada → conhecimento → leis → web.
+    pesquisa = _secao(_prompts(dir_skill), "## Agente: Pesquisa")
+    ordem = pesquisa.split("ONDE PROCURAR, NESTA ORDEM")[1].split("\n\n")[0]
+    marcos = ["comentário", "vault", "indicadas pelo aluno", "conhecimento", "{LEIS}", "web"]
+    posicoes = [ordem.index(m) for m in marcos]
+    assert posicoes == sorted(posicoes), list(zip(marcos, posicoes))
+    assert "Quem vale num conflito: a regra vigente" in ordem
+
+
+def test_lei_literal_vem_da_pasta_de_leis(dir_skill):
+    p = _prompts(dir_skill)
+    pesquisa, diagnostico = _secao(p, "## Agente: Pesquisa"), _secao(p, "## Agente: Diagnóstico")
+    for agente in (pesquisa, diagnostico):
+        assert "{LEIS}" in agente and "Redação dada pela" in agente
+    assert "ler_pdf.py" in pesquisa.split("A PASTA DE LEIS")[1]
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "pasta de leis" in s.split("7. **Honestidade técnica")[1].split("\n")[0]
 
 
 def test_comando_2_8_limita_cinco_assuntos_por_grupo(dir_skill, tmp_path):
