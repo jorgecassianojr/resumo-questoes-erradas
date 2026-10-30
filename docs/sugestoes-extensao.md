@@ -14,6 +14,8 @@ Direito Constitucional (2026-10-29, HTML legado de 24/10, 13 questões): respost
 
 Direito Administrativo 01 (2026-10-29, HTML legado, 14 C/E, a amostra de 14 questões): resposta deduzida nas 14. Em 9 com resposta Certo (Q1, Q3, Q4, Q5, Q6, Q8, Q9, Q12, Q13) o trecho que pareceu falso foi suposto pelo diagnóstico. A Q13 trouxe imagem só por link (não fez falta: decide pelo art. 54 da Lei 9.784/1999). Nenhuma regra mudou depois das provas, mas duas questões (Q9 e Q10) dependem da Lei 14.230/2021, e só o ano da prova diria se a resposta oficial seguiu a redação antiga ou a nova. Mesmos itens 1, 2 e 4.
 
+Contabilidade Geral 01 (2026-10-29, HTML legado de 24/10, 16 questões: 8 C/E e 8 ME): resposta deduzida nas 8 C/E e desconhecida nas 8 ME (Q1, Q2, Q3, Q4, Q6, Q7, Q11, Q12), cada uma com só uma alternativa errada no export. Na Q6 as alternativas B a D só apareceram citadas no comentário. Em 4 C/E com resposta Certo (Q8, Q13, Q14, Q15), o diagnóstico supôs o trecho que pareceu falso. 5 questões sem comentário (Q9, Q11, Q14, Q15, Q16): o diagnóstico saiu só da fonte oficial (CPC 26, Lei 6.404, Decreto 6.022/2007, manuais da ECD e da ECF). 2 imagens só por link (Q1 baixada e examinada; Q2 não necessária). Sem o ano da prova, a pesquisa não pôde dizer se a Q6 seguiu o CPC 18 (R2) ou o (R3), nem o CPC 12 antes ou depois da revisão (R1). Mesmos itens 1, 2 e 4.
+
 ## 1. Prioridade alta: mudam a qualidade do diagnóstico
 
 | # | O que exportar | Já existe na extensão? | Para que serve no resumo |
