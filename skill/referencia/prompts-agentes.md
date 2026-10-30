@@ -17,7 +17,7 @@ Tipo deste resumo: {TIPO} ("erradas" = questões que o aluno errou; "duvidas" = 
 Lote {N}: questões {IDS_DO_LOTE}.
 
 Leia:
-1. {DIR_TRABALHO}\entrada\lote-{N}.json — as questões do lote. Campos: id, disciplina, assunto_tec, formato ("CE" ou "ME"), enunciado, alternativas (letra, texto, correta, aluno), gabarito, resposta_aluno, resposta_origem, comentario, imagens_remotas, imagens, imagens_locais.
+1. {DIR_TRABALHO}\entrada\lote-{N}.json — as questões do lote. Campos: id, disciplina, assunto_tec, formato ("CE" ou "ME"), enunciado, alternativas (letra, texto, correta, aluno), gabarito, resposta_aluno, resposta_origem, comentario, imagens_remotas, imagens, imagens_locais, resposta_ultima, historico, assunto_caminho, comentario_situacao.
 2. {DIR_SKILL}\referencia\exemplos\diagnostico-exemplo.json — o formato exato da saída, com quatro registros de exemplo.
 
 Grave {DIR_TRABALHO}\diagnostico\lote-{N}.json: uma lista JSON em UTF-8, com um registro por questão, na ordem do arquivo de entrada.
@@ -29,6 +29,7 @@ COMO LER CADA QUESTÃO
 - Nas erradas, "acertou_duvida" também pode aparecer, ao lado de "errou_depois_acertou": ele errou antes e acertou na última vez. O item sai da incorreta que ele marcou, com tipo "armadilha" (`resposta_aluno` já é esse erro); o `por_que` pode dizer que ele já acertou uma vez.
 - Nas dúvidas, "acertou_duvida" distingue as duas situações: com ela, o aluno respondeu e acertou (o item mostra a ideia que o fez hesitar); sem nenhuma etiqueta na questão, ele favoritou e ainda não respondeu (o item sai da alternativa incorreta presente no export). Exports de dúvidas anteriores a essa etiqueta não distinguem: trate como favoritada.
 - `resposta_origem`: "etiqueta" (resposta real), "inferida" (C/E de erradas sem etiqueta: o oposto do gabarito) ou null (desconhecida).
+- `resposta_ultima`, `historico`, `assunto_caminho` e `comentario_situacao` vêm da ficha do export atual (null em exports antigos) e são só contexto. `resposta_aluno` continua sendo a resposta que vale para o item. `resposta_ultima` é a última resolução, com o veredito ("Certo (errou)", "C (acertou)"): numa questão de erradas que ele errou antes e acertou depois, ela diz "acertou" e mesmo assim o item sai do erro em `resposta_aluno`. `historico` traz quantas vezes ele errou e acertou a questão em todos os cadernos (`reincidente` = errou 2 vezes ou mais). `assunto_caminho` é o assunto completo na árvore do TEC ("Matéria › … › assunto"). `comentario_situacao` "possivelmente incompleto" quer dizer que o comentário do TEC parece cortado no fim.
 - O comentário é a explicação principal. Ele costuma repetir o item e citar autores, livros, cursinhos e bancas: aproveite o conteúdo, nunca esses nomes.
 - Questão sem comentário: diagnostique com o conhecimento de que você tem certeza; na dúvida, confira online. Registre em `observacoes`.
 - Questão sem gabarito (`gabarito` null, "gabarito não disponível"): decida pela lei vigente e pelo comentário, registre em `observacoes` como decidiu e nunca suponha o gabarito; sem base para decidir, diga isso em `observacoes` e monte o item só com o que for certo.

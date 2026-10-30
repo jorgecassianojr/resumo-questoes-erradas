@@ -218,6 +218,15 @@ def test_diagnostico_le_a_etiqueta_de_acerto_as_imagens_embutidas_e_o_gabarito_n
     assert "Questão sem gabarito" in diagnostico and "nunca suponha o gabarito" in diagnostico
 
 
+def test_diagnostico_declara_os_campos_da_ficha_e_que_resposta_aluno_vale(dir_skill):
+    # Schema 2 da extensão: o lote leva os campos da ficha; sem a declaração, o agente veria
+    # `resposta_ultima: "C (acertou)"` ao lado de `resposta_aluno: "B"` sem saber qual vale.
+    diagnostico = _secao(_prompts(dir_skill), "## Agente: Diagnóstico")
+    for campo in ("resposta_ultima", "historico", "assunto_caminho", "comentario_situacao"):
+        assert campo in diagnostico, campo
+    assert "`resposta_aluno` continua sendo a resposta que vale" in diagnostico
+
+
 def test_redator_le_o_plano(dir_skill):
     leia = _secao(_prompts(dir_skill), "## Agente: Redação").split("Leia, nesta ordem:")[1].split("Escreva só")[0]
     assert "{DIR_TRABALHO}\\plano.md" in leia
