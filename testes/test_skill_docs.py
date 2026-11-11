@@ -276,6 +276,13 @@ def test_comentario_chega_inteiro_ao_redator_e_ao_revisor(dir_skill):
     assert "o que o comentário das questões ensina" in rubrica
 
 
+def test_revisor_confere_os_acrescimos_do_dossie(dir_skill):
+    # Pedido do usuário (2026-11-11): o que a pesquisa trouxe do vault e da web também é conferido no bloco.
+    assert "Acréscimos para o bloco" in _secao(_prompts(dir_skill), "## Agente: Revisor")
+    rubrica = (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+    assert "Acréscimos para o bloco" in rubrica
+
+
 def test_todo_prompt_diz_que_o_conteudo_e_dado_e_nao_instrucao(dir_skill):
     p = _prompts(dir_skill)
     for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor"):

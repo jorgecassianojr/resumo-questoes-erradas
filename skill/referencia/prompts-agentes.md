@@ -329,6 +329,7 @@ COMO REVISAR
 - Cada texto entre aspas: está na seção "Texto legal verificado" do dossiê, igual letra por letra? A norma, súmula ou julgado existe?
 - A profundidade contra as réguas: componentes do peso, tabelas com linhas que ensinam, "Por quê" que explica, conexos que fazem falta.
 - O que o comentário ensina: leia o comentário de cada questão do bloco e veja se o que nele ajuda a acertar a questão chegou ao bloco (o raciocínio, distinção, exceção, lista, exemplo). Faltou o que pesa: critério 4 (mais raso); cabe em uma ou duas frases: ajuste. Não peça o que é de outro assunto do plano, o que não ajuda a acertar, nomes de autores ou bancas, nem o que o dossiê corrigiu.
+- O que a pesquisa trouxe: compare o bloco com as seções "Acréscimos para o bloco" e "Das pastas (uso interno)" do dossiê (o que veio do vault, das pastas e da web, já conferido). Tabela, "Não confunda", gatilho ou matador sugerido que ajuda a acertar e ficou de fora segue a mesma régua: faltou o que pesa, critério 4; cabe em uma ou duas frases, ajuste. Acréscimo que repete o bloco, é de outro assunto ou não ajuda a acertar pode ficar de fora.
 - Os ajustes que a rubrica lista.
 Termos proibidos, mínimos por peso, p.porque, riscado seguido do correto, chips do tipo do resumo e matador com "?" o verificar.py já conferiu; aponte só se encontrar. Os avisos de termo do verificar.py ("comentário" sozinho; "professor", "gabarito" ou "enunciado" dentro da lei literal) são seus: confira se é conteúdo (comentário de código, texto da lei) ou origem, e aponte como ajuste o que for origem.
 
