@@ -265,6 +265,19 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
 .anexo,.parte-titulo.anexo,.parte-titulo.anexo ~ *{--acc:#5a4a78;--acc-bg:#f1eef6;--acc-bd:#d6cde4}
 .tab-div td.fonte{overflow-wrap:anywhere;min-width:8.5rem;font-size:.82em;color:var(--ink-3)}
 
+/* ---------- SÓ O ESSENCIAL: nos blocos ficam o cartão, a regra, o ponto de atenção e os matadores ---------- */
+body.essencial .conteudo > .parte-titulo[data-escopo=assuntos] ~ p.definicao,
+body.essencial .conteudo > .parte-titulo[data-escopo=assuntos] ~ .tabela-scroll,
+body.essencial .conteudo > .parte-titulo[data-escopo=assuntos] ~ .box-nc,
+body.essencial .conteudo > .parte-titulo[data-escopo=assuntos] ~ .box-numeros,
+body.essencial .conteudo > .parte-titulo[data-escopo=assuntos] ~ h4.fechar,
+body.essencial .conteudo > h4.fechar + p,
+body.essencial .conteudo > h4.fechar + ul.bullets,
+body.essencial .conteudo > h4.fechar + p + ul.bullets{display:none}
+/* a véspera e o anexo vêm depois dos blocos e ficam inteiros */
+body.essencial .conteudo > .parte-titulo.vespera ~ p.definicao,
+body.essencial .conteudo > .parte-titulo.vespera ~ .tabela-scroll{display:block}
+
 /* ---------- IMPRESSÃO A4 ---------- */
 @media print{
   @page{size:A4;margin:15mm 14mm 16mm 14mm}
@@ -318,7 +331,8 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
     <button class="btn" id="btnBusca" title="Buscar no resumo (tecla /)" aria-label="Buscar no resumo" aria-expanded="false" aria-controls="buscaPainel"><span class="ico">🔍</span><span class="txt">Buscar</span></button>
     <button class="btn" id="btnIrMarcador" title="Ir ao ponto onde você parou" hidden><span class="ico">⤵</span><span class="txt">Ir ao marcador</span></button>
     <button class="btn" id="btnMarcar" title="Marcar onde parou (tecla M). Clique e depois toque no trecho, ou dê dois cliques direto no trecho."><span class="ico">🔖</span><span class="txt">Marcar aqui</span></button>
-    <button class="btn primario" id="btnPdf" title="Imprimir / salvar em PDF (A4)"><span class="ico">⎙</span><span class="txt">PDF A4</span></button>
+    <button class="btn" id="btnEssencial" title="Mostrar só o essencial de cada assunto: onde você errou, a regra e os matadores (tecla E). Outro clique mostra tudo." aria-pressed="false"><span class="ico">⚡</span><span class="txt">Só o essencial</span></button>
+    <button class="btn primario" id="btnPdf" title="Imprimir / salvar em PDF (A4). No modo essencial, imprime só o essencial."><span class="ico">⎙</span><span class="txt">PDF A4</span></button>
   </div>
   <div id="progresso" aria-hidden="true"></div>
 </header>
@@ -360,7 +374,7 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
   <div class="partes">{{CAPA_CARTOES}}</div>
   <div class="marcas"><span class="rt">Como ler as marcas</span><span><s>trocado</s> <span class="certo">(correto)</span></span><span><span class="neg">não</span> / <span class="neg">nunca</span> em vermelho</span><span><span class="excecao">exceção</span> grifada e sublinhada</span></div>
   <div class="dicas no-print">
-    <span><kbd>/</kbd> busca qualquer termo</span><span><kbd>M</kbd> marca onde parou</span><span>dois cliques em um trecho também marcam</span><span>a leitura é retomada sozinha ao reabrir</span><span><kbd>PDF A4</kbd> imprime paginado</span>
+    <span><kbd>/</kbd> busca qualquer termo</span><span><kbd>M</kbd> marca onde parou</span><span><kbd>E</kbd> mostra só o essencial</span><span>dois cliques em um trecho também marcam</span><span>a leitura é retomada sozinha ao reabrir</span><span><kbd>PDF A4</kbd> imprime paginado</span>
   </div>
 </div>
 
@@ -435,6 +449,28 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
   }
   function esconderAviso(){ aviso.classList.remove('on'); }
 
+  /* ---------- só o essencial ---------- */
+  var btnEssencial = document.getElementById('btnEssencial');
+  function oculto(el){ return el.getClientRects().length === 0; }
+  function visivelApartirDe(i){ while(blocos[i] && oculto(blocos[i])) i++; return blocos[i] || null; }
+  // liga ou desliga sem perder o lugar: o trecho do topo da tela (ou o próximo visível) continua no topo
+  function definirEssencial(on, silencioso){
+    var i = blocoNoTopo();
+    document.body.classList.toggle('essencial', on);
+    btnEssencial.classList.toggle('ativo', on);
+    btnEssencial.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on) set('essencial', '1'); else del('essencial');
+    if(silencioso) return;
+    var el = i === null ? null : visivelApartirDe(i);
+    if(el && window.pageYOffset > 0) rolarPara(el, false);
+    progresso();
+    mostrarAviso(on ? 'Só o essencial: onde você errou, a regra e os matadores. Outro clique mostra tudo.' : 'Resumo completo de volta.', [], 2600);
+  }
+  // marcador, retomada e busca podem apontar para um trecho que o modo essencial esconde: mostra tudo antes de ir
+  function mostrarSeOculto(el){ if(el && oculto(el) && document.body.classList.contains('essencial')) definirEssencial(false, true); }
+  btnEssencial.addEventListener('click', function(){ definirEssencial(!document.body.classList.contains('essencial')); });
+  if(get('essencial') === '1') definirEssencial(true, true);
+
   /* ---------- marcador manual ---------- */
   var btnMarcar = document.getElementById('btnMarcar'), btnIr = document.getElementById('btnIrMarcador');
   var modoMarcar = false;
@@ -471,11 +507,12 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
     if(el.classList.contains('marcado')){ removerMarcador(); mostrarAviso('Marcador removido.', [], 1800); }
     else aplicarMarcador(blocos.indexOf(el));
   });
-  btnIr.addEventListener('click', function(){ var m = marcadorAtual(); if(m) rolarPara(m, true); });
+  btnIr.addEventListener('click', function(){ var m = marcadorAtual(); if(m){ mostrarSeOculto(m); rolarPara(m, true); } });
   document.addEventListener('keydown', function(e){
     if(e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     if(e.key==='Escape' && modoMarcar) sairModoMarcar();
     else if(e.key==='Escape' && window.__fecharBusca) window.__fecharBusca();
+    if((e.key==='e' || e.key==='E') && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); definirEssencial(!document.body.classList.contains('essencial')); }
     if((e.key==='m' || e.key==='M') && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); var i=blocoNoTopo(); if(i!==null){ if(blocos[i].classList.contains('marcado')){ removerMarcador(); mostrarAviso('Marcador removido.', [], 1800);} else aplicarMarcador(i); } }
   });
   // restaurar o marcador salvo
@@ -510,11 +547,12 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
     if(!p || p.i<3) return; // ainda no início do mapa: não interrompe
     var el = blocos[p.i];
     if(!el || assinatura(el)!==p.s){ var achou=-1; for(var i=0;i<blocos.length;i++){ if(assinatura(blocos[i])===p.s){achou=i;break;} } if(achou<0) return; el=blocos[achou]; }
+    if(oculto(el)){ el = visivelApartirDe(p.i); if(!el) return; p.off = 0; } // o trecho salvo está escondido pelo modo essencial
     var top = el.getBoundingClientRect().top + window.pageYOffset - alturaBarra() - 4 + (p.off||0);
     window.scrollTo(0, Math.max(0, top));
     progresso();
     var bts = [['Ir ao início', function(){ window.scrollTo({top:0, behavior:'smooth'}); }]];
-    if(marcadorAtual()) bts.unshift(['Ir ao marcador', function(){ rolarPara(marcadorAtual(), true); }]);
+    if(marcadorAtual()) bts.unshift(['Ir ao marcador', function(){ mostrarSeOculto(marcadorAtual()); rolarPara(marcadorAtual(), true); }]);
     mostrarAviso('Retomando de onde você parou ('+(p.p||0)+'% lido).', bts, 6000);
   });
 
@@ -661,6 +699,7 @@ mark.busca.atual{background:#ff9f43;color:#1c1200;box-shadow:0 0 0 2px #e07b00}
       Array.prototype.forEach.call(lista.querySelectorAll('button.atual'), function(b){ b.classList.remove('atual'); });
       var bt = lista.querySelector('button[data-i="' + i + '"]'); if(bt) bt.classList.add('atual');
       mostrarLista(false);
+      mostrarSeOculto(grupos[i].marcas[0]);
       grupos[i].marcas[0].scrollIntoView({block: 'center', inline: 'nearest'});
     }
     function primeiroAbaixo(){

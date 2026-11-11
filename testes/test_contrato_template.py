@@ -55,7 +55,7 @@ def test_paleta_de_partes_e_vespera_por_ultimo(dir_skill):
 def test_ids_e_classes_que_o_js_e_a_verificacao_usam(dir_skill):
     t = (dir_skill / "referencia/template.html").read_text(encoding="utf-8")
     for i in ["topo", "aviso", "buscaPainel", "buscaInput", "sidebar", "btnMarcar",
-              "btnIrMarcador", "btnPdf", "progresso", "pct", "clStatus", "clReset"]:
+              "btnIrMarcador", "btnEssencial", "btnPdf", "progresso", "pct", "clStatus", "clReset"]:
         assert f'id="{i}"' in t, i
     for filtro in ["tudo", "assuntos", "vespera"]:
         assert f'data-filtro="{filtro}"' in t, filtro

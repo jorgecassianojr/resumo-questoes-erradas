@@ -317,3 +317,5 @@ O template numera os itens de 1 a N sem reiniciar entre os grupos, salva o progr
 ```
 
 A fonte vai como texto, nunca como link.
+
+**Modo "Só o essencial"** (botão da barra e tecla `E`; o redator não escreve nada para ele). O template esconde, nos blocos, a definição (`p.definicao`), as tabelas (`.tabela-scroll`), "Não confunda" (`.box-nc`), "Números que caem" (`.box-numeros`) e "Para fechar o assunto" (`h4.fechar` com o `<p>` e a `ul.bullets` que o seguem). Ficam o título, o contador, o cartão, a "Regra que decide", o "Ponto de atenção" e os matadores; o mapa, a véspera e o anexo não mudam. Nada é apagado: outro clique mostra tudo. Consequência para o redator: o cartão, a regra e os matadores precisam fazer sentido sozinhos, sem depender de uma tabela ("como na tabela acima" não serve).

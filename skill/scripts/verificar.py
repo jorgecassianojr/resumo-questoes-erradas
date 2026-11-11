@@ -237,8 +237,36 @@ def teste_impressao(sessao: Sessao, plano: dict) -> None:
         exigir(not visiveis, f"na impressão continuam visíveis: {', '.join(visiveis)}")
 
 
+_VISIVEIS = ("(sel) => Array.from(document.querySelectorAll(sel))"
+             ".filter(e => e.getClientRects().length > 0).length")
+
+
+def teste_essencial(sessao: Sessao, plano: dict) -> None:
+    """O botão "Só o essencial" esconde tabelas, "Não confunda" e conexos dos blocos e deixa o cartão, a regra,
+    os matadores, a véspera e o anexo; outro clique mostra tudo de novo; a escolha fica salva."""
+    ocultos = ".conteudo > .tabela-scroll:has(.tab-exp, .tab-comp), .conteudo > .box-nc, .conteudo > h4.fechar"
+    ficam = (".conteudo > .erro-card", ".conteudo > .box-regra", ".conteudo > .matadores", ".checklist li")
+    with sessao.pagina() as pagina:
+        antes = pagina.evaluate(_VISIVEIS, ocultos)
+        exigir(antes > 0, "o resumo não tem tabela, Não confunda nem conexos para esconder")
+        anexo = pagina.evaluate(_VISIVEIS, ".tab-div")
+        pagina.locator("#btnEssencial").click()
+        aguardar('o botão "Só o essencial" não ligou o modo', pagina.wait_for_selector, "body.essencial", state="attached")
+        restam = pagina.evaluate(_VISIVEIS, ocultos)
+        exigir(restam == 0, f"no modo essencial continuam visíveis {restam} tabelas, Não confunda ou conexos")
+        sumiram = [s for s in ficam if pagina.evaluate(_VISIVEIS, s) == 0]
+        exigir(not sumiram, f"o modo essencial escondeu o que devia ficar: {', '.join(sumiram)}")
+        exigir(pagina.evaluate(_VISIVEIS, ".tab-div") == anexo, "o modo essencial escondeu a tabela do anexo")
+        pagina.reload(wait_until="load")
+        exigir(pagina.locator("body.essencial").count() == 1, "o modo essencial não ficou salvo ao recarregar")
+        pagina.keyboard.press("E")
+        aguardar("a tecla E não desligou o modo essencial", pagina.wait_for_selector, "body:not(.essencial)", state="attached")
+        depois = pagina.evaluate(_VISIVEIS, ocultos)
+        exigir(depois == antes, f"ao voltar ao completo, {depois} de {antes} elementos reapareceram")
+
+
 TESTES_INTERATIVOS = (("busca", teste_busca), ("marcador", teste_marcador), ("retomada", teste_retomada),
-                      ("checklist", teste_checklist), ("impressao", teste_impressao))
+                      ("checklist", teste_checklist), ("essencial", teste_essencial), ("impressao", teste_impressao))
 
 
 # --- telas, PDF e o que as páginas aprontaram ----------------------------------------------------------------
