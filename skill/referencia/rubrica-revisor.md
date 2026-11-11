@@ -11,7 +11,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 2. **Erro técnico:** afirmação incorreta de lei, doutrina ou jurisprudência; regra revogada ensinada como atual.
 3. **Texto entre aspas que não é literal**, ou norma, súmula ou julgado inexistente. Literal é o que está no dossiê como "Texto legal verificado", igual letra por letra; paráfrase entre aspas reprova, mesmo que o sentido esteja certo.
 4. **Bloco abaixo do mínimo do peso ou visivelmente mais raso que o bloco de referência.**
-   Mais raso: faltam componentes que o conteúdo pedia, as tabelas têm linhas que não ensinam, o "Por quê" repete a afirmação em vez de explicar, faltam os conexos sem os quais o aluno erra de novo.
+   Mais raso: faltam componentes que o conteúdo pedia, as tabelas têm linhas que não ensinam, o "Por quê" repete a afirmação em vez de explicar, faltam os conexos sem os quais o aluno erra de novo, ficou de fora o que o comentário das questões ensina e ajuda a acertar (o raciocínio, distinção, exceção, lista, exemplo).
 5. **Texto corrido ou conteúdo desnecessário em escala** — um padrão, não uma ocorrência isolada: parágrafos longos em sequência, explicação em prosa onde cabia tabela ou bullet, partes inteiras que não ajudam a acertar a questão.
 
 ## Ajuste — o orquestrador corrige por localizar e substituir
@@ -24,6 +24,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 - Informação repetida entre blocos (fica no de maior impacto).
 - Preâmbulo ("como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar").
 - Conexo que não ajuda a acertar a questão.
+- Ponto do comentário das questões que ajuda a acertar, faltou no bloco e cabe em uma ou duas frases.
 - "Ponto de atenção" faltando onde houve alerta de gabarito ou divergência.
 
 Ajuste que exige reescrever mais que uma ou duas frases vira reprovação.

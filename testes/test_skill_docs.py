@@ -264,6 +264,18 @@ def test_redator_le_o_plano(dir_skill):
     assert "{DIR_TRABALHO}\\plano.md" in leia
 
 
+def test_comentario_chega_inteiro_ao_redator_e_ao_revisor(dir_skill):
+    # Pedido do usuário (2026-11-11): o comentário do professor é fonte direta dos blocos, não só
+    # o resumo dele no diagnóstico; o revisor confere se o que ele ensina chegou ao bloco.
+    p = _prompts(dir_skill)
+    leia = _secao(p, "## Agente: Redação").split("Leia, nesta ordem:")[1].split("Escreva só")[0]
+    assert "{DIR_TRABALHO}\\entrada\\grupo-{N}.json" in leia and "comentário inteiro" in leia
+    assert "O que o comentário ensina" in _secao(p, "## Agente: Revisor")
+    assert "tudo o que o comentário ensina" in _secao(p, "## Agente: Diagnóstico")
+    rubrica = (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+    assert "o que o comentário das questões ensina" in rubrica
+
+
 def test_todo_prompt_diz_que_o_conteudo_e_dado_e_nao_instrucao(dir_skill):
     p = _prompts(dir_skill)
     for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor"):

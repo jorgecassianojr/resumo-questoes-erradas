@@ -203,7 +203,7 @@ Todo item tem uma linha **Por quê** (uma ou duas frases). Nenhum item copia o e
 ### 5.1 As fontes e a ordem de procura
 
 **Ordem de procura (pedido do usuário, 2026-10-30).** Os agentes procuram o conteúdo nesta ordem:
-1. **Comentário do professor** no export (HTML ou Markdown): explicação principal de cada questão. Transcrições de lei que ele traz são conferidas antes de irem entre aspas.
+1. **Comentário do professor** no export (HTML ou Markdown): explicação principal de cada questão. Transcrições de lei que ele traz são conferidas antes de irem entre aspas. Desde 2026-11-11 (pedido do usuário) ele chega inteiro a três agentes: o diagnóstico o condensa (o `apoio` leva tudo o que ele ensina e ajuda a acertar), a pesquisa o confere e o redator o lê junto com o diagnóstico e o dossiê; o revisor confere se o que ele ensina chegou ao bloco.
 2. **Vault Obsidian** (pasta fixa de estudo): dicas, gatilhos, esquemas, tabelas, mnemônicos, pegadinhas, pontos que o diagnóstico pode ter deixado passar.
 3. **Pastas indicadas pelo usuário** na execução: o mesmo papel do vault.
 4. **Conhecimento do Claude**, só com certeza. Na dúvida, conferir (itens 5 e 6) ou omitir.
@@ -344,9 +344,9 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 | 1 · Diagnóstico | 1 agente a cada ~15 questões, em paralelo | Lote de `questoes.json` | `diagnostico\lote-N.json` |
 | 2 · Plano | Orquestrador | Todos os lotes | `plano.json`, `plano.md`, `config.json` → mostrado ao usuário, e a execução segue |
 | 3 · Pesquisa | 1 agente por grupo de assuntos, em paralelo | Diagnóstico do grupo + pastas + web | `dossies\{assunto}.md` |
-| 4 · Redação | 1 agente a cada ~5 assuntos, em paralelo | Diagnóstico + dossiês + guia | `fragmentos\grupo-N.html` |
+| 4 · Redação | 1 agente a cada ~5 assuntos, em paralelo | Diagnóstico + comentário das questões + dossiês + guia | `fragmentos\grupo-N.html` |
 | 5 · Montagem | `montar.py` + `verificar.py` | Fragmentos + plano | `resumo.html` + relatório |
-| 6 · Revisão | 1 revisor a cada ~10 blocos, em paralelo | HTML + diagnóstico + dossiês + bloco de referência | `revisao\lote-N.md` |
+| 6 · Revisão | 1 revisor a cada ~10 blocos, em paralelo | HTML + questões com o comentário + diagnóstico + dossiês + bloco de referência | `revisao\lote-N.md` |
 | 7 · Entrega | Orquestrador | — | HTML na pasta do export + mensagem |
 
 ### Etapa 0 — Preparar
@@ -379,6 +379,7 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 
 ### Etapa 4 — Redação (paralelo)
 - Um agente por grupo (~5 assuntos) **[escolha do designer; calibrar]**, todos com o **mesmo prompt literal** e o mesmo `guia-componentes.md`.
+- Fontes do redator: o diagnóstico, os dossiês e o **comentário inteiro** das questões do grupo (`entrada\grupo-N.json`, pedido do usuário, 2026-11-11). O item e a regra vêm do diagnóstico e do dossiê, que valem num conflito; do comentário entra o que ensina e ajuda a acertar a questão e o diagnóstico não trouxe, sem nomes de autores ou bancas.
 - Cada `li` do cartão leva `data-q="E3"` (id interno) para a checagem de cobertura; o `montar.py` remove esses atributos no final.
 - O orquestrador confere rápido cada fragmento ao chegar (o bloco "CONFERÊNCIA" do prompt, com `checagens.py`): nº de `h2` = nº de assuntos do grupo, itens = plano, termos proibidos, componentes por peso, chips do tipo do resumo.
 
@@ -503,7 +504,7 @@ As checagens estáticas do HTML (sem navegador), usadas pelo `verificar.py` e pe
 1. Item do cartão que **não corresponde ao erro real** da questão, ou questão sem item.
 2. **Erro técnico**: afirmação incorreta de lei, doutrina ou jurisprudência; regra revogada ensinada como atual.
 3. Texto **entre aspas que não é literal**, ou norma/súmula/julgado inexistente.
-4. Bloco **abaixo do mínimo do peso** ou visivelmente mais raso que o bloco de referência.
+4. Bloco **abaixo do mínimo do peso** ou visivelmente mais raso que o bloco de referência, inclusive quando deixa de fora o que o comentário das questões ensina e ajuda a acertar (desde 2026-11-11; o que cabe em uma ou duas frases é ajuste).
 5. **Texto corrido** ou conteúdo desnecessário em escala (padrão, não ocorrência isolada).
 
 **Ajuste** (o orquestrador corrige):
@@ -550,6 +551,7 @@ O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de 
 - **Ficha de dados por questão e imagens locais no export (2026-10-29):** pedido do usuário, a partir de `docs/sugestoes-extensao.md` (itens 3, 6 e 8 e o caminho completo do assunto). Desenho na extensão: `C:\Claude-Code\extensao-tec\docs\superpowers\specs\2026-10-29-tipo-do-erro-e-ficha-do-export-design.md`; o usuário autorizou que o leitor desta skill mude junto com qualquer mudança de formato. Aqui só o **leitor** mudou (§4.1.1, §4.1.2, §8): usar os campos novos no plano, nos prompts e na rubrica (pesar a reincidência, por exemplo) ficou para depois, também por decisão do usuário.
 - **Campos da ficha declarados ao diagnóstico (2026-10-29):** pedido do usuário. O prompt do diagnóstico (`prompts-agentes.md`) lista `resposta_ultima`, `historico`, `assunto_caminho` e `comentario_situacao`, diz o que cada um significa e que `resposta_aluno` continua sendo a resposta que vale (o lote já levava esses campos, e o agente via `resposta_ultima: "C (acertou)"` ao lado de `resposta_aluno: "B"` sem saber qual valia). Só declara; o uso deles no plano e na rubrica continua em aberto (§14).
 - **Ordem de procura e pasta de leis (2026-10-30):** "ordem de procura de conteúdo para o resumo das questões: comentário do professor na questão, que está no html ou no markdown; vault do Obsidian; pasta indicada pelo usuário; conhecimento do Claude; para leis pode consultar as leis na pasta `D:\Google Drive\03-Inteligência Artificial (IA)\04-Leis Seca`, dê preferência para os arquivos em markdown; pesquisa web caso precise de complemento ou confirmação". Confirmou que é ordem de procura, não de autoridade, e que as divergências continuam reportadas; aceitou que o texto do `.md` vá entre aspas sem passar pela web (que entra só quando a norma não está na pasta ou mudou depois do arquivo, e o arquivo desatualizado vira divergência). Lembrou que o resumo não diz de onde tirou as informações e escolheu que a coluna Fonte do anexo mostre só a norma e o dispositivo (§5.1, §6.6, §6.7). A pasta de leis como fixa com `"papel": "leis"`, o campo `{LEIS}` dos prompts, o `.md` antes do PDF, a checagem `FONTE COM ENDEREÇO` do comando 3.3 e o diagnóstico sem vault (que fica com a pesquisa) são escolhas do construtor.
+- **Comentário do professor como fonte direta (2026-11-11):** "nos arquivos que você cria os resumos, há os comentários do professor; quero que eles também sejam utilizados para criar os resumos". Até então só o diagnóstico (que o condensava em poucos campos) e a pesquisa liam o comentário; o redator o via de segunda mão. Agora o `apoio` do diagnóstico leva tudo o que o comentário ensina e ajuda a acertar, o redator lê o comentário inteiro (`entrada\grupo-N.json`) e o revisor confere se ele chegou ao bloco (§5.1, §7, §10). O resumo continua impessoal: o conteúdo entra, a origem não aparece. A forma (diagnóstico e dossiê valem num conflito; falta que pesa é critério 4, falta curta é ajuste) é escolha do construtor.
 - Só export do TEC (extensão própria), em **HTML e Markdown** (os dois formatos suportados).
 - **Um resumo por arquivo**: erros e dúvidas sempre separados, nunca juntar arquivos.
 - Execução da construção com **subagentes**.
