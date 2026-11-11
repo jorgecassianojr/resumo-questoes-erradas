@@ -143,18 +143,62 @@ def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_
         "- Onde: comentário da questão E3 · Diz: é revogável · Vale: não é revogável · Fonte: conhecimento consolidado\n"
         "- Onde: comentário da questão E4 · Diz: x · Vale: y · Fonte: https://www.planalto.gov.br/lei.htm\n"
         "- Onde: comentário da questão E4 · Diz: x · Vale: y · Fonte: D:\\Leis\\CF.md, art. 5º, inciso I: texto\n"
+        "- Onde: resposta oficial da questão E3 · Diz: a E3 diz x · Vale: y · Fonte: gov.br/sped\n"
+        "- Onde: regra mudou (questão E4) · Diz: a E3 e a E4 dizem x · Vale: y · Fonte: Lei 9.784/1999, art. 54\n"
+        "- Onde: comentário da questão E3 · Diz: x · Vale: y · Fonte: Manual do Autor, 3ª ed., cap. 4, p. 120\n"
+        "- Nenhuma. (as demais notas conferem)\n"
         "- linha sem o formato\n## Outra seção\n- Onde: fora · Diz: x · Vale: y · Fonte: z\n", encoding="utf-8")
     (trabalho_exemplo / "dossies" / "a2-2.md").write_text("# 2.2 y (a2-2)\n## Divergências e regra mudou\nNenhuma.\n",
                                                           encoding="utf-8")
     p = _rodar(codigo, trabalho_exemplo, dir_skill)
     assert p.returncode == 0 and not p.stderr, p.stderr
-    assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "2 divergência(s)" in p.stdout
-    # No anexo, a fonte é só norma e dispositivo (pedido do usuário, 2026-10-30): URL ou caminho volta ao dossiê.
-    assert p.stdout.count("FONTE COM ENDEREÇO (a2-1)") == 2
+    assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "4 divergência(s)" in p.stdout
+    assert p.stdout.count("FORA DO FORMATO") == 1  # "- Nenhuma." com traço é ignorado, não acusado
+    # No anexo, a fonte é só norma e dispositivo (pedido do usuário, 2026-10-30): URL, domínio ou caminho volta ao dossiê.
+    assert p.stdout.count("FONTE COM ENDEREÇO (a2-1)") == 3
+    assert p.stdout.count("FONTE A CONFERIR (a2-1)") == 1  # livro, capítulo e página: aviso, e a linha entra
     dados = json.loads((trabalho_exemplo / "divergencias.json").read_text(encoding="utf-8"))
-    assert [d["onde"] for d in dados] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
-                                          "comentário da questão Q3 (TEC 2156818)"]
+    assert [d["onde"] for d in dados][:2] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
+                                              "comentário da questão Q3 (TEC 2156818)"]
+    mudou = dados[2]
+    assert mudou["onde"].startswith("regra mudou (questão Q4, TEC ") and "((" not in mudou["onde"]
+    assert "E3" not in mudou["diz"] and "E4" not in mudou["diz"] and "Q3 (TEC 2156818)" in mudou["diz"]
     assert 'id="parte-divergencias"' in montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
+
+
+def test_memoria_tem_o_formato_que_os_agentes_leem(dir_skill):
+    # Pedido do usuário (2026-11-11): memória entre execuções, com os defeitos já vistos nas pastas e as decisões dele.
+    memoria = json.loads((dir_skill / "memoria.json").read_text(encoding="utf-8"))
+    assert set(memoria) == {"defeitos_das_pastas", "decisoes_do_aluno"}
+    apelidos = {p["apelido"] for p in json.loads((dir_skill / "pastas-fixas.json").read_text(encoding="utf-8"))}
+    for d in memoria["defeitos_das_pastas"]:
+        assert set(d) == {"onde", "diz", "vale", "fonte", "visto_em"} and d["onde"].split(" · ")[0] in apelidos, d
+    for d in memoria["decisoes_do_aluno"]:
+        assert set(d) == {"disciplina", "ponto", "decisao", "data"}, d
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "memoria.json" in _secao(_prompts(dir_skill), "## Agente: Pesquisa")
+    assert "memoria.json" in _secao(s, "### Etapa 0") and "memoria.json" in _secao(s, "### Etapa 3")
+
+
+def test_comando_7_2_guarda_na_memoria_so_os_defeitos_das_pastas_e_sem_repetir(dir_skill, tmp_path):
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**7.2 Memória.**")
+    fixa = json.loads((dir_skill / "pastas-fixas.json").read_text(encoding="utf-8"))[0]["apelido"]
+    memoria = tmp_path / "memoria.json"
+    memoria.write_text(json.dumps({"defeitos_das_pastas": [], "decisoes_do_aluno": [{"disciplina": "x", "ponto": "y",
+                                                                                   "decisao": "z", "data": "2026-11-08"}]}),
+                       encoding="utf-8")
+    (tmp_path / "divergencias.json").write_text(json.dumps([
+        {"assunto": "a1-1", "onde": f"{fixa} · Direito/Nota.md", "diz": "Dez anos", "vale": "cinco anos", "fonte": "Lei X, art. 1º"},
+        {"assunto": "a1-2", "onde": f"{fixa} · Direito/Nota.md", "diz": "dez  anos", "vale": "cinco anos", "fonte": "Lei X, art. 1º"},
+        {"assunto": "a1-1", "onde": "comentário da questão Q3 (TEC 1)", "diz": "x", "vale": "y", "fonte": "z"}],
+        ensure_ascii=False), encoding="utf-8")
+    for esperado in ("1 defeito(s) novo(s)", "0 defeito(s) novo(s)"):  # a segunda execução não repete
+        p = _rodar(codigo, tmp_path, dir_skill, memoria)
+        assert p.returncode == 0 and esperado in p.stdout, p.stderr + p.stdout
+    gravado = json.loads(memoria.read_text(encoding="utf-8"))
+    assert [d["onde"] for d in gravado["defeitos_das_pastas"]] == [f"{fixa} · Direito/Nota.md"]
+    assert re.fullmatch(r"\d{4}-\d\d-\d\d", gravado["defeitos_das_pastas"][0]["visto_em"])
+    assert len(gravado["decisoes_do_aluno"]) == 1  # as decisões ficam como estavam
 
 
 def test_pesquisa_e_diagnostico_apontam_as_divergencias(dir_skill):

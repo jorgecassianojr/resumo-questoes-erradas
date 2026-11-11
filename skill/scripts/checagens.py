@@ -400,22 +400,34 @@ def _avisos_de_preambulo(textos: list[_Texto]) -> list[str]:
             for nome, padrao in _PADROES_PREAMBULOS for m in padrao.finditer(t.texto)]
 
 
-def _densidade(grupo: list[tuple[str, int, int]]) -> float:
-    itens = sum(n for _, _, n in grupo)
-    return sum(c for _, c, _ in grupo) / itens if itens else 0.0
+def _avisos_de_regra_mudou(bid: str, frag: BeautifulSoup) -> list[str]:
+    """Item "Regra mudou" no cartão sem o box "Ponto de atenção" no bloco (regra do produto: ensina a atual
+    e avisa). É aviso: quando o item já diz tudo, o box pode não fazer falta, e o revisor julga."""
+    if frag.select("div.erro-card .chip.regra") and not frag.select("div.box.box-atencao"):
+        return [f'{bid}: item "Regra mudou" sem o box "Ponto de atenção" no bloco']
+    return []
 
 
 def _avisos_de_densidade(medidas: list[tuple[str, int, int]]) -> list[str]:
-    """Caracteres por item no último terço dos blocos contra o primeiro terço. `medidas`: (id, caracteres, itens)."""
+    """Caracteres por bloco no último terço contra o que os blocos de mesmo peso têm no primeiro terço.
+    `medidas`: (id, caracteres, itens). Peso que só existe num dos terços fica fora da conta; sem peso em
+    comum, não há comparação. (Por item, a medida acusava bloco fundo com muitos itens: design §14.)"""
     if len(medidas) < MIN_BLOCOS_DENSIDADE:
         return []
     terco = len(medidas) // 3
     primeiro, ultimo = medidas[:terco], medidas[-terco:]
-    base, atual = _densidade(primeiro), _densidade(ultimo)
+    por_peso: dict[int, list[int]] = {}
+    for _, caracteres, itens in primeiro:
+        por_peso.setdefault(_peso(itens), []).append(caracteres)
+    comparaveis = [(caracteres, por_peso[_peso(itens)]) for _, caracteres, itens in ultimo if _peso(itens) in por_peso]
+    base = sum(sum(ref) / len(ref) for _, ref in comparaveis)
+    atual = sum(caracteres for caracteres, _ in comparaveis)
     if base <= 0 or atual >= LIMIAR_DENSIDADE * base:
         return []
-    return [f"queda de densidade: {atual:.0f} caracteres por item nos blocos {ultimo[0][0]} a {ultimo[-1][0]} "
-            f"contra {base:.0f} em {primeiro[0][0]} a {primeiro[-1][0]} ({atual / base:.0%}; limiar {LIMIAR_DENSIDADE:.0%})"]
+    n = len(comparaveis)
+    return [f"queda de densidade: {atual / n:.0f} caracteres por bloco nos blocos {ultimo[0][0]} a {ultimo[-1][0]} "
+            f"contra {base / n:.0f} nos de mesmo peso em {primeiro[0][0]} a {primeiro[-1][0]} "
+            f"({atual / base:.0%}; limiar {LIMIAR_DENSIDADE:.0%})"]
 
 
 # --- ponto de entrada -----------------------------------------------------------------------------------------
@@ -450,7 +462,7 @@ def checar(html: str, plano: dict, tipo: str | None = None) -> Relatorio:
         relatorio.falhas += [*_falhas_de_minimos(bid, frag, itens), *_falhas_do_cartao(bid, frag, itens),
                              *_falhas_de_trocado(bid, frag), *_falhas_de_matadores(bid, frag),
                              *_falhas_de_chips(bid, frag, tipo), *_falhas_de_marcacao(bid, frag)]
-        relatorio.avisos += _avisos_do_bloco(bid, frag)
+        relatorio.avisos += [*_avisos_do_bloco(bid, frag), *_avisos_de_regra_mudou(bid, frag)]
         medidas.append((bid, _comprimento(frag), itens))
     relatorio.avisos += _avisos_de_densidade(medidas)
     return relatorio

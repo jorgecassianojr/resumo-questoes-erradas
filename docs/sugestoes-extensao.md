@@ -69,6 +69,11 @@ Erradas LTE-AL 01 (2026-11-10, Markdown **schema 2** de 8/11 em 6 partes, 47 que
 | 3 | **Histórico do aluno na questão**: quantos erros e acertos, data de cada resolução | **Feito na extensão em 2026-10-29 (schema 2):** o campo `historico` da ficha (`3 erros, 1 acerto; última resolução em 23/10/2026 — ⚠ errou 2 vezes ou mais`). Sai a data da última resolução, não a de cada uma. O `extrair_tec.py` o lê em `historico` (`erros`, `acertos`, `ultima_resolucao`, `reincidente`) | Pesar o assunto pelo erro reincidente (errou 3 vezes pesa mais que 1) e destacar na véspera o que ele erra sempre. **Falta usar:** o plano, os prompts e a rubrica ainda não leem `historico.reincidente`. |
 | 4 | **Todas as alternativas nas ME** (uma opção no export) | Não: o export usa o modo `ultima-resolucao` (gabarito + o erro mais recente); o modo "Todas as assertivas" saiu do export em 2026-10-25. Desde 2026-10-31 o "Copiar para o Claude" e os cards do Anki já levam todas as alternativas (`todasAsAlternativas`, `lib/copiar-claude.js`): o código existe, falta uma opção no export | As outras alternativas são as variações que a prova repete. Em Economia (Q2, Q30, Q35), elas só apareceram como pista no comentário; com o texto real, o "Não confunda" e os matadores cobrem cada distrator. Custo: arquivo maior (mais partes no `.md`), sem problema para a skill. |
 
+**Decisões do usuário (2026-11-11):**
+- **Item 4 (todas as alternativas nas ME): não fazer.** Ele exporta só duas de propósito: boa parte das outras ele já domina, e trazê-las só gastaria tokens. Não sugerir de novo.
+- **Item 1 (motivo do erro):** ele observou que o site do TEC não tem onde escrever o motivo para o export levar. Caminho sugerido, sem depender do site: a extensão guardar, por questão, o "Tipo de dificuldade" que o menu "Copiar para o Claude" já oferece (Desconhecimento, Confusão, Insegurança), com uma linha livre opcional, e levar os dois à ficha do export (`dificuldade:` e `motivo:`). O aluno marcaria ao errar, na própria página da questão. Aguardando a decisão dele.
+- **Item 9 (tipo × etiquetas):** resolvido do lado da skill em 2026-11-11: o `extrair_tec.py` avisa quando o arquivo se declara de erradas e só traz etiquetas de acerto com dúvida.
+
 ## 2. Prioridade média
 
 | # | O que exportar | Já existe? | Para que serve |

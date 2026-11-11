@@ -580,14 +580,31 @@ def test_densidade_so_vale_com_seis_blocos_ou_mais(tmp_path, dir_skill, n_blocos
     assert _tem(checar(html, plano).avisos, "queda de densidade") is avisa
 
 
-def test_densidade_usa_os_itens_do_plano(tmp_path, dir_skill):
-    # blocos do fim com mais itens no plano diluem os caracteres por item: o limiar passa a ser rompido
+def test_densidade_compara_blocos_de_mesmo_peso(tmp_path, dir_skill):
+    # Mais itens no plano não é bloco raso: a medida é caracteres por bloco, entre blocos de mesmo peso
+    # (dois usos reais deram aviso falso quando a medida era por item; design §14).
     trabalho, plano = _documento_grande(tmp_path, dir_skill)
     html = montar(trabalho, dir_skill).read_text(encoding="utf-8")
-    assert not _tem(checar(html, plano).avisos, "densidade")
     for a in plano["disciplinas"][0]["temas"][1]["assuntos"][2:]:
         a["itens"] = 5
-    assert _tem(checar(html, plano).avisos, "queda de densidade")
+    assert not _tem(checar(html, plano).avisos, "densidade")
+
+
+def test_densidade_sem_peso_em_comum_nao_avisa():
+    from checagens import _avisos_de_densidade
+    # primeiro terço só com blocos de 1 item, último só com blocos de 3: não há o que comparar
+    medidas = [("a1", 3000, 1), ("a2", 3000, 1), ("a3", 4000, 2), ("a4", 4000, 2), ("a5", 3100, 3), ("a6", 3100, 3)]
+    assert _avisos_de_densidade(medidas) == []
+    raso = [("a1", 6000, 3), ("a2", 3000, 1), ("a3", 4000, 2), ("a4", 4000, 2), ("a5", 3100, 3), ("a6", 1000, 1)]
+    assert _tem(_avisos_de_densidade(raso), "queda de densidade", "a5 a a6")
+
+
+def test_regra_mudou_sem_ponto_de_atencao_avisa(html_ok, plano_ok):
+    regra = '<span class="chip regra">Regra mudou</span>'
+    html = html_ok.replace('<span class="chip erro">Armadilha</span>', regra, 1)
+    sem_box = "box-atencao" not in html.split('<h2 id="a2-1">')[1].split("<h2")[0]
+    assert _tem(checar(html, plano_ok).avisos, "a2-1", "Regra mudou", "Ponto de atenção") is sem_box
+    assert not _tem(checar(html_ok, plano_ok).avisos, "Regra mudou")
 
 
 def test_documento_gerado_por_fabricar_trabalho_so_falha_nos_minimos(tmp_path, dir_skill):

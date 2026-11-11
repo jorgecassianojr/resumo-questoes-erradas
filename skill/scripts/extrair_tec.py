@@ -855,8 +855,15 @@ def _relatar_partes(export: dict) -> None:
               "Pergunte ao usuário se segue assim ou se passa as que faltam.")
 
 
+def _so_acertos_com_duvida(questoes: list[dict]) -> bool:
+    """Nenhuma questão com erro marcado e ao menos uma com a etiqueta de acerto com dúvida."""
+    etiquetas = {a["aluno"] for q in questoes for a in q["alternativas"]}
+    return "acertou_duvida" in etiquetas and not etiquetas & _ETIQUETAS_ERRO
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Grava o resultado de `preparar`. Saída: 0 ok (com `AVISO:` se faltar parte); 2 tipo
+    """Grava o resultado de `preparar`. Saída: 0 ok (com `AVISO:` se faltar parte ou se o tipo
+    declarado contradisser as etiquetas); 2 tipo
     indefinido; 1 não é um export, versão desconhecida, índice, exports diferentes ou arquivo ilegível.
     """
     ap = _Argumentos(description="Lê um export de questões (.html ou .md) e grava o JSON padronizado.")
@@ -878,6 +885,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{info['n']} questões ({info['tipo']}, {info['formato_export']}) gravadas em {args.saida}")
     if "partes" in info:
         _relatar_partes(info)
+    if info["tipo"] == "erradas" and args.tipo is None and _so_acertos_com_duvida(resultado["questoes"]):
+        print("AVISO: o arquivo se declara de erradas, mas nenhuma questão traz erro marcado: só a etiqueta de "
+              "acerto com dúvida. Pergunte ao usuário se é um caderno de dúvidas; se for, rode de novo com "
+              "--tipo duvidas.")
     return 0
 
 

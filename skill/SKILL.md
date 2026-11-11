@@ -16,7 +16,7 @@ O problema não é falta de conteúdo: é material que o aluno não lê. Nas pal
 ## Regras invioláveis
 
 1. **Um bloco por assunto**, consolidando todas as questões dele, no Modelo A ("Do erro à regra"). Nunca questão a questão.
-2. **Um resumo por arquivo.** Erros e dúvidas sempre em resumos separados; nunca juntar dois exports. Entrada em HTML (legado ou atual) ou Markdown (`schema_version: 1`).
+2. **Um resumo por arquivo.** Erros e dúvidas sempre em resumos separados; nunca juntar dois exports. Entrada em HTML (legado ou atual) ou Markdown (`schema_version: 1` ou `2`).
 3. **Nada de texto corrido.** Bullets, tabelas e boxes; parágrafo de até 3 linhas e só como exceção. "Na medida": nada que não ajude a acertar a questão.
 4. **Marcas de leitura:** trecho trocado `<s class="trocado">` + correto `<span class="certo">(…)</span>` ao lado; "não/nunca/jamais/nem/nenhum" em vermelho (aplicado pelo `montar.py`); exceção com grifo + sublinhado (`.excecao`); "Por quê" em azul.
 5. **Sem limite de páginas.** Qualidade acima de tudo.
@@ -69,6 +69,10 @@ Os subagentes concentram a maior parte do consumo. O esforço de cada subagente 
 - **Da vez:** antes de cada resumo, mostre as fixas (e se existem) e pergunte se o usuário quer incluir outras. Ele cola o caminho, sem janela de seleção. Também pode deixar uma fixa de fora só desta vez. Caminho inexistente: avise e siga sem ele.
 - **Além das pastas, sempre** (regra do usuário): o conhecimento seguro e a web, na ordem acima. O que as pastas não cobrem, um assunto inteiro ou um ponto dele, a pesquisa completa pela pasta de leis e pela web, sem perguntar: fonte oficial primeiro; na falta dela, fonte técnica confiável, conferida. Entre aspas, só o texto da pasta de leis ou da fonte oficial; nada inventado. A pergunta da vez é só sobre pastas, nunca sobre pesquisar fora.
 - **Divergências, sempre apontadas** (regra do usuário): o pesquisador confere contra a fonte cada nota das pastas que aproveita, e o diagnóstico marca o comentário que contradiz a fonte. Toda divergência vai para o anexo "Divergências apontadas", no fim do resumo, e para a entrega: nota × fonte, arquivo da pasta de leis desatualizado, comentário × fonte, gabarito × lei ou doutrina majoritária, regra que mudou. No anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item), sem URL nem caminho de arquivo. Os blocos ensinam o que vale, sem dizer de onde veio; quando a prova puder cobrar as duas posições, com "Ponto de atenção".
+- **Memória entre execuções** (regra do usuário): `{DIR_SKILL}\memoria.json` guarda o que já se sabe de execuções anteriores, para não redescobrir nem perguntar de novo. Os arquivos das pastas continuam onde estão; a memória só os cita.
+  - `defeitos_das_pastas`: nota do vault ou arquivo da pasta de leis que já foi ao anexo de divergências (`onde` = "apelido · caminho dentro da pasta", `diz`, `vale`, `fonte`, `visto_em`). A pesquisa confere só se o arquivo continua como descrito: continua, a divergência vai de novo ao anexo, sem pesquisar a fonte outra vez; foi corrigido, sai da memória.
+  - `decisoes_do_aluno`: o que o usuário decidiu quando uma regra mudou ou uma divergência mudava o que se ensina (`disciplina`, `ponto`, `decisao`, `data`). O mesmo ponto não é perguntado de novo: aplique a decisão e diga na entrega.
+  - Quem grava é só você, o orquestrador, na Etapa 7 (comando 7.2) e ao registrar uma decisão; os agentes só leem.
 - **Manutenção, em qualquer conversa** (mesmo sem export):
   - "adiciona a pasta X às fixas": confira que a pasta existe (se não existir, avise e pergunte), acrescente `{"caminho": "X", "apelido": "<nome curto>"}` ao `{DIR_SKILL}\pastas-fixas.json` (UTF-8; no JSON a barra invertida é dobrada: `D:\\Pasta`) e mostre a lista nova; pasta de leis leva também `"papel": "leis"`;
   - "tira a pasta Y": remova a entrada pelo caminho ou apelido e mostre a lista nova;
@@ -119,7 +123,7 @@ EOF
 python "{DIR_SKILL}\scripts\extrair_tec.py" "{DIR_TRABALHO}\questoes.json" "<caminho do export>"
 ```
 
-- Saída 0: `questoes.json` com `export` (arquivo, título, escopo, formato, tipo, n e a completude que a extensão declara: `questoes_no_caderno`, `questoes_com_falha`, `exportacao_interrompida`; num export em partes, também `partes` e `partes_faltando`) e as `questoes` com ids estáveis (`E1..En` nas erradas, `D1..Dn` nas dúvidas). As imagens que vieram embutidas no HTML, ou salvas na pasta `imagens\` ao lado do `.md`, ficam em `{DIR_TRABALHO}\entrada\imagens\{id}-{k}.{ext}` (campo `imagens_locais` da questão). Linha `AVISO:` na saída (parte faltando): pergunte ao usuário antes de seguir. Linha `AVISO:` no stderr dizendo que uma imagem de `imagens\` não está ao lado do `.md` (o arquivo foi movido sem a pasta): siga sem ela e diga nas premissas, ou peça a pasta se a questão depender da figura.
+- Saída 0: `questoes.json` com `export` (arquivo, título, escopo, formato, tipo, n e a completude que a extensão declara: `questoes_no_caderno`, `questoes_com_falha`, `exportacao_interrompida`; num export em partes, também `partes` e `partes_faltando`) e as `questoes` com ids estáveis (`E1..En` nas erradas, `D1..Dn` nas dúvidas). As imagens que vieram embutidas no HTML, ou salvas na pasta `imagens\` ao lado do `.md`, ficam em `{DIR_TRABALHO}\entrada\imagens\{id}-{k}.{ext}` (campo `imagens_locais` da questão). Linha `AVISO:` na saída: pergunte ao usuário antes de seguir. Ela diz que falta parte, ou que o arquivo se declara de erradas mas só traz etiquetas de acerto com dúvida (caderno de dúvidas exportado como erradas: com o sim do usuário, rode de novo com `--tipo duvidas`). Linha `AVISO:` no stderr dizendo que uma imagem de `imagens\` não está ao lado do `.md` (o arquivo foi movido sem a pasta): siga sem ela e diga nas premissas, ou peça a pasta se a questão depender da figura.
 - Saída 2, `TIPO INDEFINIDO: <arquivo>`: nada no arquivo diz se é de erradas ou de dúvidas. Pergunte ao usuário (`AskUserQuestion`: "Questões que errei" / "Questões com dúvida") e rode de novo com `--tipo erradas` ou `--tipo duvidas` no fim do comando.
 - Saída 1: não é um export da extensão, a versão do formato é desconhecida, é o índice de um export em partes, ou os arquivos são de exports diferentes (um export por resumo). Mostre a mensagem `ERRO:` e peça o arquivo certo. Versão desconhecida, ou etiqueta do aluno desconhecida, quer dizer que a extensão mudou o formato: o `extrair_tec.py` do projeto `C:\Claude-Code\resumo-questoes-erradas` precisa ser atualizado antes.
 
@@ -153,6 +157,8 @@ Export incompleto: diga nas premissas o que falta (o resumo cobre só as questõ
 ```
 python -c "import json,os,sys;[print('ok' if os.path.isdir(p['caminho']) else 'NÃO EXISTE','|',p['apelido'],'|',p.get('papel','estudo'),'|',p['caminho']) for p in json.load(open(sys.argv[1],encoding='utf-8'))]" "{DIR_SKILL}\pastas-fixas.json"
 ```
+
+Leia também `{DIR_SKILL}\memoria.json` (seção "Pastas"): diga nas premissas quantos defeitos conhecidos das pastas há e quais decisões do aluno valem para a disciplina deste export.
 
 **0.6 Premissas.** Declare o export e o tipo (o tipo vale para o arquivo inteiro); se ele está incompleto (o "export incompleto" do retrato); o número de questões (C/E × ME, sem comentário, com imagem omitida ou embutida, resposta do aluno real, inferida ou desconhecida); as pastas (fixas, com o papel de cada uma, + "quer incluir outras ou deixar alguma de fora?"), lembrando que a web completa o que elas não cobrirem; a estimativa de agentes por etapa (seção "Escala"); o modelo · esforço de cada agente; o nome e a pasta do arquivo final (Etapa 7); o diretório de trabalho. Pergunte, de uma vez só, apenas o que muda o resumo (pastas da vez, o perfil de erro do aluno quando ajudar a dar a ênfase, modelo ou esforço quando a sugestão diferir, export incompleto). Sem pergunta, siga direto para a Etapa 1.
 
@@ -305,11 +311,12 @@ EOF
 
 **3.2 Retorno.** Confira que há um dossiê por assunto do plano e leia de cada um as seções "Correções ao diagnóstico" e "Divergências e regra mudou":
 - correção que muda um item (outro ponto de erro, item a mais ou a menos): atualize `plano.md` e `plano.json` e rode o 2.8;
-- regra mudou ou divergência que muda o que o resumo ensina: conte ao usuário e pergunte antes de seguir;
+- regra mudou ou divergência que muda o que o resumo ensina: veja antes as `decisoes_do_aluno` do `{DIR_SKILL}\memoria.json`. O mesmo ponto já decidido: aplique a decisão, sem perguntar, e diga na entrega. Ponto novo: conte ao usuário e pergunte antes de seguir, e acrescente a resposta às `decisoes_do_aluno` (`disciplina`, `ponto`, `decisao`, `data` em AAAA-MM-DD), com a ferramenta Edit;
+- linha `Memória superada: <onde> — <o que mudou>` na seção "Das pastas" (o arquivo foi corrigido): tire essa entrada de `defeitos_das_pastas`, com a ferramenta Edit;
 - texto marcado NÃO VERIFICADO (nem na pasta de leis nem online): vai parafraseado e entra nas pendências da entrega;
 - linha `PDF não lido: <caminho> — <motivo>` ou `PDF não lido (parcial): <caminho> — páginas N–M` na seção "Das pastas": anote-a para a entrega (o usuário pode trocar o PDF por uma versão com texto, ou tirar a senha, e pedir de novo).
 
-**3.3 Divergências.** O comando junta as linhas `- Onde: … · Diz: … · Vale: … · Fonte: …` dos dossiês em `{DIR_TRABALHO}\divergencias.json`, que o `montar.py` transforma no anexo. Ele troca o caminho da nota por "apelido · caminho dentro da pasta" e o id interno da questão (E16) pelo número dela no caderno e no TEC. Linha `FORA DO FORMATO`: acerte-a no dossiê e rode de novo. Linha `FONTE COM ENDEREÇO`: no anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item); troque a URL ou o caminho no dossiê e rode de novo. Depois, leia o arquivo: junte a mesma divergência repetida em dois assuntos (fica no de maior impacto) e acrescente, no mesmo formato, a que só você viu (no plano ou no diagnóstico). Nenhuma divergência: o arquivo fica com `[]` e o resumo sai sem anexo.
+**3.3 Divergências.** O comando junta as linhas `- Onde: … · Diz: … · Vale: … · Fonte: …` dos dossiês em `{DIR_TRABALHO}\divergencias.json`, que o `montar.py` transforma no anexo. Ele troca o caminho da nota por "apelido · caminho dentro da pasta" e o id interno da questão (E16) pelo número dela no caderno e no TEC. Linha `FORA DO FORMATO`: acerte-a no dossiê e rode de novo. Linha `FONTE COM ENDEREÇO`: no anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item); troque a URL, o domínio ou o caminho no dossiê e rode de novo. Linha `FONTE A CONFERIR` (a linha entra no arquivo mesmo assim): a fonte parece livro ou autor (capítulo, página, editora, ano entre parênteses); tire o nome do autor e troque o livro por "conhecimento consolidado", mantendo norma, documento oficial e artigo original. A linha `- Nenhuma.` com traço é ignorada. Depois, leia o arquivo: junte a mesma divergência repetida em dois assuntos (fica no de maior impacto) e acrescente, no mesmo formato, a que só você viu (no plano ou no diagnóstico). Nenhuma divergência: o arquivo fica com `[]` e o resumo sai sem anexo.
 
 ```bash
 python - "{DIR_TRABALHO}" "{DIR_SKILL}" <<'EOF'
@@ -319,22 +326,26 @@ trab, skill = Path(sys.argv[1]), Path(sys.argv[2])
 questoes = {q["id"]: q for q in json.loads((trab / "questoes.json").read_text(encoding="utf-8"))["questoes"]}
 pastas = json.loads((skill / "pastas-fixas.json").read_text(encoding="utf-8"))
 linha_ok = re.compile(r"^- Onde:\s*(.+?)\s*·\s*Diz:\s*(.+?)\s*·\s*Vale:\s*(.+?)\s*·\s*Fonte:\s*(.+?)\s*$")
-endereco = re.compile(r"https?://|www\.|\b[A-Za-z]:[/" + chr(92) * 2 + "]")  # URL ou caminho (D:\ ou D:/)
+endereco = re.compile(r"https?://|www\.|\b[A-Za-z]:[/" + chr(92) * 2 + r"]|\b[\w-]+\.(?:gov|jus|leg|mp|com|org|net|edu)\b|\.br\b", re.I)  # URL, domínio ou caminho (D:\ ou D:/)
+livro = re.compile(r"\bcap\.|\bcapítulo\b|\bpp?\.\s*\d|\bet al\b|\beditora\b|\bISBN\b|\(\d{4}\)", re.I)  # livro ou autor: a fonte é norma ou documento oficial
+nenhuma = re.compile(r"^- Nenhuma?\b", re.I)  # "- Nenhuma." com traço: seção sem divergência
 def questao(m):
     q = questoes.get(m[0])
     return f'{q.get("numero") or m[0]} (TEC {q["tec_id"]})' if q and q.get("tec_id") else m[0]
+def sem_id(texto):  # o id interno (E16) vira o número da questão; "(questão Q6 (TEC 1))" vira "(questão Q6, TEC 1)"
+    return re.sub(r"\((questão [^()]*?) \(TEC (\d+)\)\)", r"(\1, TEC \2)", re.sub(r"\b[ED]\d+\b", questao, texto))
 barras = "/" + chr(92)  # chr(92) é a barra invertida, sem depender de escape no shell
 def onde_legivel(onde):
     for p in pastas:
         raiz = p["caminho"].rstrip(barras)
         if onde.lower().startswith(raiz.lower()):
             return p["apelido"] + " · " + onde[len(raiz):].lstrip(barras).replace(chr(92), "/")
-    return re.sub(r"\b[ED]\d+\b", questao, onde)
+    return sem_id(onde)
 divergencias = []
 for dossie in sorted((trab / "dossies").glob("a*.md")):
     secao = re.search(r"^## Divergências e regra mudou\s*$(.*?)(?=^## |\Z)", dossie.read_text(encoding="utf-8"), re.M | re.S)
     for linha in (secao[1] if secao else "").splitlines():
-        if not linha.startswith("- "):
+        if not linha.startswith("- ") or nenhuma.match(linha):
             continue
         if not (m := linha_ok.match(linha.strip())):
             print(f"FORA DO FORMATO ({dossie.stem}): {linha.strip()}")
@@ -342,7 +353,9 @@ for dossie in sorted((trab / "dossies").glob("a*.md")):
         if endereco.search(m[4]):
             print(f"FONTE COM ENDEREÇO ({dossie.stem}): {linha.strip()}")
             continue
-        divergencias.append({"assunto": dossie.stem, "onde": onde_legivel(m[1]), "diz": m[2], "vale": m[3], "fonte": m[4]})
+        if livro.search(m[4]):
+            print(f"FONTE A CONFERIR ({dossie.stem}): {linha.strip()}")
+        divergencias.append({"assunto": dossie.stem, "onde": onde_legivel(m[1]), "diz": sem_id(m[2]), "vale": sem_id(m[3]), "fonte": m[4]})
 (trab / "divergencias.json").write_text(json.dumps(divergencias, ensure_ascii=False, indent=2), encoding="utf-8")
 for d in divergencias:
     print(f'{d["assunto"]} | {d["onde"]} | {d["diz"]} → {d["vale"]}')
@@ -400,7 +413,34 @@ print(destino)
 EOF
 ```
 
-`JÁ EXISTE`: pergunte se pode sobrescrever; com o sim, rode de novo com `--sobrescrever` depois do caminho do export. Depois, a mensagem da seção "Entrega", que encerra a execução. O diretório de trabalho fica em `%TEMP%`, para depuração.
+`JÁ EXISTE`: pergunte se pode sobrescrever; com o sim, rode de novo com `--sobrescrever` depois do caminho do export.
+
+**7.2 Memória.** O comando acrescenta a `{DIR_SKILL}\memoria.json` as divergências desta execução que são defeito de arquivo das pastas (nota do vault ou arquivo da pasta de leis: o `onde` começa pelo apelido de uma pasta fixa), sem repetir as que já estão lá. As de comentário, de resposta oficial e de regra que mudou não entram: são da questão, não da pasta.
+
+```bash
+python - "{DIR_TRABALHO}" "{DIR_SKILL}" "{DIR_SKILL}\memoria.json" <<'EOF'
+import json, sys, time
+from pathlib import Path
+trab, skill, arquivo = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+ler = lambda caminho: json.loads(caminho.read_text(encoding="utf-8"))
+apelidos = tuple(p["apelido"] + " · " for p in ler(skill / "pastas-fixas.json"))
+memoria = ler(arquivo)
+chave = lambda d: (d["onde"].lower(), " ".join(d["diz"].lower().split()))
+conhecidos = {chave(d) for d in memoria["defeitos_das_pastas"]}
+novos = []
+for d in ler(trab / "divergencias.json"):
+    if d["onde"].startswith(apelidos) and chave(d) not in conhecidos:
+        conhecidos.add(chave(d))
+        novos.append({"onde": d["onde"], "diz": d["diz"], "vale": d["vale"], "fonte": d["fonte"], "visto_em": time.strftime("%Y-%m-%d")})
+memoria["defeitos_das_pastas"] += novos
+arquivo.write_text(json.dumps(memoria, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+for d in novos:
+    print(f'{d["onde"]} | {d["diz"]}')
+print(f"{len(novos)} defeito(s) novo(s) na memória; {len(memoria['defeitos_das_pastas'])} no total")
+EOF
+```
+
+Depois, a mensagem da seção "Entrega", que encerra a execução. O diretório de trabalho fica em `%TEMP%`, para depuração.
 
 ## Escala
 
@@ -429,7 +469,9 @@ Mensagem curta ao usuário:
 - os alertas de gabarito tratados (a regra atual ensinada) e os textos que ficaram sem verificação online;
 - as divergências apontadas: quantas e de que tipo (nota × fonte, comentário × fonte, gabarito × doutrina), lembrando que a lista completa está no anexo do fim do resumo;
 - o que no export limitou o diagnóstico (resposta deduzida, ME só com duas alternativas, imagem só por link, comentário cortado), com a sugestão para a extensão do usuário (`C:\Claude-Code\extensao-tec`), registrada em `C:\Claude-Code\resumo-questoes-erradas\docs\sugestoes-extensao.md` (regra do usuário);
+- a memória: quantos defeitos das pastas entraram nela nesta execução (comando 7.2), quais saíram por terem sido corrigidos e quais decisões do aluno foram aplicadas sem perguntar;
 - os PDFs das pastas que não puderam ser lidos, inteiros ou em parte (caminho e motivo ou páginas, das linhas "PDF não lido" dos dossiês);
+- **medição pendente** (pedido do usuário em 2026-11-11; apague este item do `SKILL.md` depois de cumprido uma vez): as mudanças daquele dia só passaram pelo pytest. Nesta entrega, diga ao usuário, sem ele pedir: se os blocos trazem o que o comentário e os "Acréscimos" do dossiê ensinam (o que o revisor apontou de falta); quantas páginas o resumo tem, frente a usos parecidos (design §14 do projeto); se a pesquisa leu a memória e o 7.2 gravou; se as checagens novas dispararam certo (aviso de "Regra mudou" sem "Ponto de atenção", densidade, `FONTE A CONFERIR`);
 - uma frase lembrando que a busca (tecla `/`), o marcador (tecla `M`), a retomada e o checklist da véspera funcionam no arquivo aberto no navegador (não em janela anônima) e que o botão **PDF A4** imprime paginado.
 
 ## Campos dos prompts

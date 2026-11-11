@@ -550,3 +550,21 @@ def test_cli_arquivo_que_nao_e_export_ou_versao_desconhecida_sai_com_1(ti, tmp_p
 def test_cli_uso_incorreto_nao_se_confunde_com_tipo_indefinido(ti, tmp_path):
     assert _cli(tmp_path / "q.json", ti["erradas_md"], "--tipo", "outro").returncode == 1
     assert _cli(tmp_path / "q.json").returncode == 1
+
+
+def test_cli_avisa_quando_o_arquivo_de_erradas_so_tem_acerto_com_duvida(sinteticas, tmp_path):
+    # Uso real (Dúvidas TI - SOF 01): caderno de dúvidas exportado como "Erradas" no filtro manual.
+    original = (sinteticas / "Revisão Dúvidas Sintética (Dúvidas).md").read_text(encoding="utf-8")
+    assert ACERTOU_DUVIDA in original and 'escopo: "duvidas"' in original
+    trocado = tmp_path / "Caderno.md"
+    trocado.write_text(original.replace('escopo: "duvidas"', 'escopo: "erros"'), encoding="utf-8")
+    p = _cli(tmp_path / "q.json", trocado)
+    assert p.returncode == 0 and "(erradas," in p.stdout
+    assert "AVISO: o arquivo se declara de erradas" in p.stdout and "--tipo duvidas" in p.stdout
+    p = _cli(tmp_path / "q.json", trocado, "--tipo", "erradas")   # o usuário decidiu: sem aviso
+    assert p.returncode == 0 and "AVISO" not in p.stdout
+
+
+def test_cli_nao_avisa_conflito_de_tipo_nas_erradas_de_verdade(ti, tmp_path):
+    p = _cli(tmp_path / "q.json", ti["erradas_md"])
+    assert p.returncode == 0 and "AVISO" not in p.stdout

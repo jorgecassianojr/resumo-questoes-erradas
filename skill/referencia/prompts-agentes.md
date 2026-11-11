@@ -150,6 +150,12 @@ DIVERGÊNCIAS (regra do aluno: aponte todas; elas vão para o anexo "Divergênci
 - Confira cada nota das pastas que você aproveitar contra a fonte: não basta achar a nota, é preciso ver se ela está certa.
 - Cada divergência é uma linha na seção "Divergências e regra mudou" do dossiê, no formato da SAÍDA. O resumo ensina sempre o que vale; quando a prova puder cobrar as duas posições, o redator usa o box "Ponto de atenção", sem dizer de onde veio.
 
+A MEMÓRIA DE EXECUÇÕES ANTERIORES (só leitura)
+Leia {DIR_SKILL}\memoria.json antes de pesquisar.
+- `defeitos_das_pastas`: notas do vault e arquivos da pasta de leis em que uma execução anterior já achou erro (`onde` = "apelido da pasta · caminho dentro dela", `diz`, `vale`, `fonte`). Antes de aproveitar uma nota ou um arquivo de lei, veja se ele está lá. Estando, abra o arquivo e confira só se ele continua como o `diz` descreve. Continua: use o que `vale`, sem pesquisar a fonte de novo, e repita a linha na seção "Divergências e regra mudou", no formato da SAÍDA, quando o defeito tocar um assunto do grupo. Foi corrigido: escreva na seção "Das pastas" a linha `- Memória superada: <onde> — <o que mudou>`. Defeito conhecido não dispensa conferir o resto do arquivo.
+- `decisoes_do_aluno`: o que o aluno já decidiu sobre um ponto (`disciplina`, `ponto`, `decisao`). Se um assunto do grupo tocar o ponto, siga a decisão ao montar os acréscimos e escreva, na seção "Acréscimos para o bloco", a linha `- Decisão do aluno aplicada: <ponto> — <decisão>`.
+A memória é pista, não fonte: nada dela vai entre aspas, e o que ela diz de uma norma vale só enquanto o arquivo e a regra vigente o confirmarem.
+
 O QUE AS PASTAS NÃO COBREM
 - Assunto inteiro, ou ponto de um assunto, sem material nas pastas (ou com material raso): complete com a pasta de leis (o que for lei) e com a web, sem pedir autorização. Fonte oficial primeiro; na falta dela, fonte técnica confiável (órgão público, centro de resposta a incidentes, organismo normalizador, documentação do fabricante, publicação acadêmica), conferida em mais de uma quando não for oficial. Fórum, blog e material de cursinho servem só de pista, nunca de base.
 - O que vier da web fora da fonte oficial entra como paráfrase, nunca entre aspas. No dossiê, ponha a URL ao lado do acréscimo (uso interno; o resumo não diz de onde veio).
