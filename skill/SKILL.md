@@ -24,12 +24,17 @@ O problema não é falta de conteúdo: é material que o aluno não lê. Nas pal
 7. **Honestidade técnica:** texto entre aspas como lei só se for literal e verificado no arquivo da pasta de leis (conferida a redação vigente) ou na fonte oficial; nunca inventar artigo, súmula, julgado ou número. Regra mudou → ensina a atual + "Ponto de atenção".
 8. **Impessoal:** sem banca, órgão, ano, número de questão, cursinho ou plataforma, "professor", "gabarito", "enunciado", autores como fonte, dados pessoais. O texto não revela a origem de nenhuma informação. Única exceção: o anexo "Divergências apontadas" (seção "Pastas"), que nomeia a nota e a questão para o aluno corrigir o material; a fonte, nele, é só a norma e o dispositivo, sem URL nem caminho de arquivo.
 9. **Pastas consultadas são somente leitura.** Nada é criado, alterado ou apagado nelas (inclusive o vault e a pasta de leis).
-10. **Modelo e esforço:** os agentes usam os da conversa: herdam o modelo (omitir `model` no `Agent`) e recebem o esforço no parâmetro `effort`. Trocar só com aprovação do usuário.
+10. **Modelo e esforço:** cada agente usa o modelo e o esforço que o usuário escolheu para ele no início do resumo (seção "Modelo e esforço"); "da conversa" = herda o modelo (omitir `model` no `Agent`) e recebe o esforço da conversa no parâmetro `effort`. Fora do escolhido, só com nova aprovação do usuário.
 11. **Template fixo durante uma execução.** O HTML final sai sempre de `referencia/template.html`, preenchido por `scripts/montar.py`. Agentes escrevem só fragmentos HTML com o vocabulário de `referencia/guia-componentes.md`; nunca CSS ou JS. Mudou o visual? É mudança na skill, não no resumo.
+12. **Posição cobrada** (regra do usuário): o bloco ensina a posição cobrada, nesta ordem: a resposta oficial; para explicá-la, a explicação do professor (o comentário); depois, as notas do vault. O que a pesquisa achar de divergente dessa posição (lei, jurisprudência, doutrina majoritária, fonte técnica) não a substitui: entra no bloco como "Ponto de atenção" e no anexo de divergências. Dois limites: norma que mudou depois da prova continua na regra 7 (ensina a atual, com item "Regra mudou" e "Ponto de atenção"); erro factual puro do comentário ou de uma nota, que contraria a própria resposta oficial ou a fonte oficial e não é posição defensável, não se ensina: o bloco traz o certo e o erro vai só para o anexo.
 
 ## Modelo e esforço
 
-**Regra.** Todos os agentes usam o modelo e o esforço da conversa. Em toda chamada `Agent`, **omita o parâmetro `model`** (o subagente herda o modelo) e **passe `effort`** com o esforço da conversa, o que o comando abaixo imprime (`low`, `medium`, `high`, `xhigh` ou `max`): sem `effort`, o subagente roda no esforço padrão da definição dele, não no da conversa (só um fork herda o esforço de quem o chama). Nunca troque em silêncio: modelo ou esforço diferente só com aprovação do usuário nesta conversa, e então só para o agente aprovado.
+**Regra (do usuário).** No início de cada resumo o usuário escolhe o modelo e o esforço de cada agente: diagnóstico, pesquisa, redação e revisão. Em toda chamada `Agent`, passe o que foi escolhido para aquele agente:
+- `model`: `fable`, `opus`, `sonnet` ou `haiku`. Quando a escolha for "da conversa", **omita o parâmetro `model`** (o subagente herda o modelo).
+- `effort`: `low`, `medium`, `high`, `xhigh` ou `max`. "Da conversa" é o esforço que o comando abaixo imprime. **Passe `effort` sempre**: sem ele, o subagente roda no esforço padrão da definição dele, não no da conversa (só um fork herda o esforço de quem o chama).
+
+Nunca troque em silêncio: modelo ou esforço fora do escolhido só com nova aprovação do usuário nesta conversa, e então só para o agente aprovado. Rodadas extras (reescrita, rodada 2 da revisão) usam a escolha do mesmo agente. O modelo e o esforço da conversa principal (a orquestração) só o usuário troca, no seletor.
 
 **Descobrir o atual** (antes da Etapa 0):
 
@@ -39,19 +44,30 @@ python "{DIR_SKILL}\scripts\modelo_esforco.py"
 
 Imprime `modelo esforço` (ex.: `claude-opus-5-5 xhigh`), lendo o `.jsonl` mais recente de `%USERPROFILE%\.claude\projects\*\`. `xhigh` aparece no seletor como **Extra**; os outros são `low`, `medium`, `high` e `max`. Saiu `?`, ou o modelo difere do informado no seu system prompt (outra sessão do Claude Code aberta ao mesmo tempo grava no mesmo lugar)? Vale o modelo do system prompt; pergunte o esforço ao usuário.
 
-**Sugestões por tarefa** (mostre nas premissas, marcando o que coincide com o atual):
+**A escolha** (Etapa 0.6, na mesma chamada da pergunta das pastas). Leia `{DIR_SKILL}\preferencias.json`, que guarda a escolha do último resumo, e pergunte com `AskUserQuestion`:
+- **"Igual à última vez (Recomendado)"**, com o modelo · esforço de cada agente na descrição;
+- **"Tudo igual à conversa"**: {modelo · esforço atual} nos quatro agentes (se a última vez já foi essa, fica uma opção só);
+- **"Escolher por agente"**.
 
-| Tarefa | Onde roda | Sugestão | Mais econômica |
-|---|---|---|---|
-| Orquestração: preparo, plano, ajustes, entrega | conversa principal | Opus · Extra (`xhigh`) | Opus · `high` |
-| Diagnóstico | subagente | Opus · Extra | Sonnet · `high` |
-| Pesquisa | subagente | Opus · Extra | Sonnet · `high` |
-| Redação | subagente | Opus · Extra | Sonnet · `high` |
-| Revisão | subagente | Opus · Extra | Opus · `high` |
+Com "Escolher por agente", faça uma segunda chamada `AskUserQuestion` com quatro perguntas, uma por agente (Diagnóstico, Pesquisa, Redação, Revisão). Cada uma oferece até quatro combinações `modelo · esforço`: a da conversa; a da última vez, se for outra; o modelo da conversa um nível de esforço acima; e uma mais econômica (`sonnet · high`). O usuário pode digitar outra em "Other" (ex.: `opus xhigh`). Resposta que não der um modelo e um esforço das listas acima: pergunte de novo só aquele agente.
 
-Os subagentes concentram a maior parte do consumo. O esforço de cada subagente é o `effort` que você passa: o da conversa, ou o da sugestão da tarefa se o usuário escolher "Usar as sugestões". O da conversa principal (orquestração) só o usuário troca, no seletor.
+Sem resposta, ou sem usuário presente: vale a última vez; diga isso nas premissas.
 
-**Quando perguntar.** Se alguma sugestão diferir do atual, pergunte antes da Etapa 0 com `AskUserQuestion`: primeira opção **"Manter {modelo · esforço atual} em tudo (Recomendado)"**; segunda, **"Usar as sugestões"**, listando o que muda. Se tudo coincidir, só informe. Sem resposta, ou sem usuário presente, mantenha o da conversa e registre nas premissas. Antes de disparar qualquer agente com modelo ou esforço diferente do da conversa (inclusive em rodadas extras), pergunte de novo. Na entrega, informe o modelo · esforço de cada agente: o `effort` que você efetivamente passou.
+**Gravar a escolha.** Depois da resposta, grave-a em `{DIR_SKILL}\preferencias.json` (ferramenta Write, UTF-8), neste formato; `"conversa"` quer dizer herdar o modelo ou o esforço da conversa:
+
+```json
+{
+  "agentes": {
+    "diagnostico": {"modelo": "conversa", "esforco": "conversa"},
+    "pesquisa": {"modelo": "conversa", "esforco": "conversa"},
+    "redacao": {"modelo": "opus", "esforco": "high"},
+    "revisao": {"modelo": "conversa", "esforco": "xhigh"}
+  },
+  "data": "2026-11-12"
+}
+```
+
+Na entrega, informe o modelo · esforço de cada agente: o `model` e o `effort` que você efetivamente passou.
 
 ## Pastas
 
@@ -68,10 +84,10 @@ Os subagentes concentram a maior parte do consumo. O esforço de cada subagente 
 - **Pasta de leis:** as normas por disciplina, convertidas das páginas oficiais, com as notas "Redação dada pela…". O texto vai entre aspas direto do arquivo: o `.md` de preferência, o PDF (com o `ler_pdf.py`) quando a norma só estiver nele, conferida a nota de redação e que o trecho não está riscado nem revogado. A web só entra quando a norma não está na pasta ou há sinal de mudança posterior à data do arquivo; confirmada a mudança, vale o texto oficial atual e o arquivo desatualizado vira divergência.
 - **Da vez:** antes de cada resumo, mostre as fixas (e se existem) e pergunte se o usuário quer incluir outras. Ele cola o caminho, sem janela de seleção. Também pode deixar uma fixa de fora só desta vez. Caminho inexistente: avise e siga sem ele.
 - **Além das pastas, sempre** (regra do usuário): o conhecimento seguro e a web, na ordem acima. O que as pastas não cobrem, um assunto inteiro ou um ponto dele, a pesquisa completa pela pasta de leis e pela web, sem perguntar: fonte oficial primeiro; na falta dela, fonte técnica confiável, conferida. Entre aspas, só o texto da pasta de leis ou da fonte oficial; nada inventado. A pergunta da vez é só sobre pastas, nunca sobre pesquisar fora.
-- **Divergências, sempre apontadas** (regra do usuário): o pesquisador confere contra a fonte cada nota das pastas que aproveita, e o diagnóstico marca o comentário que contradiz a fonte. Toda divergência vai para o anexo "Divergências apontadas", no fim do resumo, e para a entrega: nota × fonte, arquivo da pasta de leis desatualizado, comentário × fonte, gabarito × lei ou doutrina majoritária, regra que mudou. No anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item), sem URL nem caminho de arquivo. Os blocos ensinam o que vale, sem dizer de onde veio; quando a prova puder cobrar as duas posições, com "Ponto de atenção".
+- **Divergências, sempre apontadas** (regra do usuário): o pesquisador confere contra a fonte cada nota das pastas que aproveita, e o diagnóstico marca o comentário que contradiz a fonte. Toda divergência vai para o anexo "Divergências apontadas", no fim do resumo, e para a entrega: nota × fonte, arquivo da pasta de leis desatualizado, comentário × fonte, gabarito × lei ou doutrina majoritária, regra que mudou. No anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item), sem URL nem caminho de arquivo. Os blocos ensinam a posição cobrada (regra 12), sem dizer de onde veio; o que diverge dela entra como "Ponto de atenção". Só a norma que mudou depois da prova e o erro factual puro do comentário ou da nota mudam o que o bloco ensina.
 - **Memória entre execuções** (regra do usuário): `{DIR_SKILL}\memoria.json` guarda o que já se sabe de execuções anteriores, para não redescobrir nem perguntar de novo. Os arquivos das pastas continuam onde estão; a memória só os cita.
   - `defeitos_das_pastas`: nota do vault ou arquivo da pasta de leis que já foi ao anexo de divergências (`onde` = "apelido · caminho dentro da pasta", `diz`, `vale`, `fonte`, `visto_em`). A pesquisa confere só se o arquivo continua como descrito: continua, a divergência vai de novo ao anexo, sem pesquisar a fonte outra vez; foi corrigido, sai da memória.
-  - `decisoes_do_aluno`: o que o usuário decidiu quando uma regra mudou ou uma divergência mudava o que se ensina (`disciplina`, `ponto`, `decisao`, `data`). O mesmo ponto não é perguntado de novo: aplique a decisão e diga na entrega.
+  - `decisoes_do_aluno`: o que o usuário decidiu quando uma regra mudou (`disciplina`, `ponto`, `decisao`, `data`). O mesmo ponto não é perguntado de novo: aplique a decisão e diga na entrega.
   - Quem grava é só você, o orquestrador, na Etapa 7 (comando 7.2) e ao registrar uma decisão; os agentes só leem.
 - **Manutenção, em qualquer conversa** (mesmo sem export):
   - "adiciona a pasta X às fixas": confira que a pasta existe (se não existir, avise e pergunte), acrescente `{"caminho": "X", "apelido": "<nome curto>"}` ao `{DIR_SKILL}\pastas-fixas.json` (UTF-8; no JSON a barra invertida é dobrada: `D:\\Pasta`) e mostre a lista nova; pasta de leis leva também `"papel": "leis"`;
@@ -94,7 +110,13 @@ Os subagentes concentram a maior parte do consumo. O esforço de cada subagente 
 
 Chame `{DIR_SKILL}` o diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`) e `{DIR_TRABALHO}` o diretório de trabalho criado na Etapa 0. Escreva os dois por extenso em cada comando: o estado do shell não persiste entre chamadas. Os comandos de uma linha (`python "…"`) funcionam igual no Bash e no PowerShell; os blocos `bash` usam heredoc e rodam na ferramenta Bash (Git Bash). Caminhos sempre entre aspas e sem barra invertida no fim.
 
-Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, sem `model`, com `effort` igual ao esforço da conversa (seção "Modelo e esforço"), com o prompt da seção correspondente de `referencia/prompts-agentes.md` **copiado literalmente**, trocando só os campos entre chaves (tabela "Campos dos prompts", no fim). Os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
+Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, com o `model` e o `effort` escolhidos para aquele agente (seção "Modelo e esforço"; `model` omitido quando a escolha for "da conversa"). O prompt de cada agente é **gerado por script** (regra do usuário), nunca redigitado: o `scripts/gerar_prompt.py` copia o bloco literal da seção correspondente de `referencia/prompts-agentes.md`, troca só os campos entre chaves (tabela "Campos dos prompts", no fim), grava o resultado em `{DIR_TRABALHO}\prompts\` e imprime a ordem de uma linha que você passa, como está, no `prompt` do `Agent`:
+
+```
+python "{DIR_SKILL}\scripts\gerar_prompt.py" "<Agente>" "{DIR_TRABALHO}" "{DIR_SKILL}" <N> [CAMPO=valor | CAMPO=@arquivo] …
+```
+
+`<Agente>` é `Diagnóstico`, `Pesquisa`, `Redação` ou `Revisor`; `<N>`, o número do lote ou do grupo. O script preenche sozinho o que está no diretório de trabalho (coluna "De onde vem" da tabela); o resto vai em `CAMPO=valor` (texto de várias linhas: grave num arquivo do `{DIR_TRABALHO}` e passe `CAMPO=@arquivo`). `ERRO: campo sem valor: …`: passe o campo que faltou. Um comando por agente; os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
 
 **Sempre prossiga até o resumo final** (regra do usuário). Terminou uma etapa, comece a seguinte: nunca pare só para perguntar se pode seguir para os próximos agentes. Pergunte só o que for muito relevante e mudar a estrutura ou o conteúdo do resumo, no início (Etapa 0) ou no meio da execução, quando surgir: tipo do export indefinido, parte faltando, regra mudou ou divergência que muda o que se ensina. O plano (Etapa 2) é mostrado e a execução segue; a entrega (Etapa 7) a encerra.
 
@@ -160,7 +182,7 @@ python -c "import json,os,sys;[print('ok' if os.path.isdir(p['caminho']) else 'N
 
 Leia também `{DIR_SKILL}\memoria.json` (seção "Pastas"): diga nas premissas quantos defeitos conhecidos das pastas há e quais decisões do aluno valem para a disciplina deste export.
 
-**0.6 Premissas.** Declare o export e o tipo (o tipo vale para o arquivo inteiro); se ele está incompleto (o "export incompleto" do retrato); o número de questões (C/E × ME, sem comentário, com imagem omitida ou embutida, resposta do aluno real, inferida ou desconhecida); as pastas (fixas, com o papel de cada uma, + "quer incluir outras ou deixar alguma de fora?"), lembrando que a web completa o que elas não cobrirem; a estimativa de agentes por etapa (seção "Escala"); o modelo · esforço de cada agente; o nome e a pasta do arquivo final (Etapa 7); o diretório de trabalho. Pergunte, de uma vez só, apenas o que muda o resumo (pastas da vez, o perfil de erro do aluno quando ajudar a dar a ênfase, modelo ou esforço quando a sugestão diferir, export incompleto). Sem pergunta, siga direto para a Etapa 1.
+**0.6 Premissas.** Declare o export e o tipo (o tipo vale para o arquivo inteiro); se ele está incompleto (o "export incompleto" do retrato); o número de questões (C/E × ME, sem comentário, com imagem omitida ou embutida, resposta do aluno real, inferida ou desconhecida); as pastas (fixas, com o papel de cada uma, + "quer incluir outras ou deixar alguma de fora?"), lembrando que a web completa o que elas não cobrirem; a estimativa de agentes por etapa (seção "Escala"); o modelo · esforço de cada agente, da última vez (`preferencias.json`); o nome e a pasta do arquivo final (Etapa 7); o diretório de trabalho. Pergunte, de uma vez só: as pastas da vez e o modelo e o esforço dos agentes (seção "Modelo e esforço"), sempre; e, quando for o caso, o que mais muda o resumo (o perfil de erro do aluno quando ajudar a dar a ênfase, export incompleto). Depois, siga direto para a Etapa 1.
 
 ### Etapa 1 — Diagnóstico (paralelo)
 
@@ -311,7 +333,8 @@ EOF
 
 **3.2 Retorno.** Confira que há um dossiê por assunto do plano e leia de cada um as seções "Correções ao diagnóstico" e "Divergências e regra mudou":
 - correção que muda um item (outro ponto de erro, item a mais ou a menos): atualize `plano.md` e `plano.json` e rode o 2.8;
-- regra mudou ou divergência que muda o que o resumo ensina: veja antes as `decisoes_do_aluno` do `{DIR_SKILL}\memoria.json`. O mesmo ponto já decidido: aplique a decisão, sem perguntar, e diga na entrega. Ponto novo: conte ao usuário e pergunte antes de seguir, e acrescente a resposta às `decisoes_do_aluno` (`disciplina`, `ponto`, `decisao`, `data` em AAAA-MM-DD), com a ferramenta Edit;
+- resposta oficial discutível, ou explicação e notas que divergem da fonte: não pergunte. Vale a regra 12: o bloco ensina a posição cobrada e a divergência entra como "Ponto de atenção" (confira que o dossiê a traz nos "Acréscimos para o bloco");
+- regra mudou (norma ou julgado posterior à prova que muda o que o resumo ensina): veja antes as `decisoes_do_aluno` do `{DIR_SKILL}\memoria.json`. O mesmo ponto já decidido: aplique a decisão, sem perguntar, e diga na entrega. Ponto novo: conte ao usuário e pergunte antes de seguir, e acrescente a resposta às `decisoes_do_aluno` (`disciplina`, `ponto`, `decisao`, `data` em AAAA-MM-DD), com a ferramenta Edit;
 - linha `Memória superada: <onde> — <o que mudou>` na seção "Das pastas" (o arquivo foi corrigido): tire essa entrada de `defeitos_das_pastas`, com a ferramenta Edit;
 - texto marcado NÃO VERIFICADO (nem na pasta de leis nem online): vai parafraseado e entra nas pendências da entrega;
 - linha `PDF não lido: <caminho> — <motivo>` ou `PDF não lido (parcial): <caminho> — páginas N–M` na seção "Das pastas": anote-a para a entrega (o usuário pode trocar o PDF por uma versão com texto, ou tirar a senha, e pedir de novo).
@@ -387,7 +410,7 @@ python "{DIR_SKILL}\scripts\verificar.py" "{DIR_TRABALHO}\resumo.html" "{DIR_TRA
 
 **6.2 Ajustes.** Aplique cada um no fragmento com a ferramenta Edit, que só aceita trecho único (o equivalente a `assert s.count(antigo) == 1`).
 
-**6.3 Reprovações.** Um redator por grupo com blocos reprovados (nunca dois no mesmo arquivo), com o mesmo prompt, `{ASSUNTOS_DO_GRUPO}` só com os blocos reprovados e `{REPROVACAO}` com o texto exato da reprovação. Depois, a Etapa 5 de novo.
+**6.3 Reprovações.** Um redator por grupo com blocos reprovados (nunca dois no mesmo arquivo), com o mesmo prompt, gerado de novo com `ASSUNTOS_DO_GRUPO=@arquivo` (só as linhas dos blocos reprovados) e `REPROVACAO=@arquivo` (o texto exato da reprovação). Depois, a Etapa 5 de novo.
 
 **6.4 Rodada 2.** Revisores só para os blocos reescritos, com `{RODADA}` = 2 e `{N}` = `<lote>-r2`. Ajustes e reprovações como acima. Não há terceira rodada de reescrita: depois da rodada 2, remonte, verifique, confira você mesmo os blocos reescritos contra a reprovação e entregue; o que não se resolveu vira pendência declarada em uma frase.
 
@@ -471,22 +494,23 @@ Mensagem curta ao usuário:
 - o que no export limitou o diagnóstico (resposta deduzida, ME só com duas alternativas, imagem só por link, comentário cortado), com a sugestão para a extensão do usuário (`C:\Claude-Code\extensao-tec`), registrada em `C:\Claude-Code\resumo-questoes-erradas\docs\sugestoes-extensao.md` (regra do usuário);
 - a memória: quantos defeitos das pastas entraram nela nesta execução (comando 7.2), quais saíram por terem sido corrigidos e quais decisões do aluno foram aplicadas sem perguntar;
 - os PDFs das pastas que não puderam ser lidos, inteiros ou em parte (caminho e motivo ou páginas, das linhas "PDF não lido" dos dossiês);
-- **medição pendente** (pedido do usuário em 2026-11-11; apague este item do `SKILL.md` depois de cumprido uma vez): as mudanças daquele dia só passaram pelo pytest. Nesta entrega, diga ao usuário, sem ele pedir: se os blocos trazem o que o comentário e os "Acréscimos" do dossiê ensinam (o que o revisor apontou de falta); quantas páginas o resumo tem, frente a usos parecidos (design §14 do projeto); se a pesquisa leu a memória e o 7.2 gravou; se as checagens novas dispararam certo (aviso de "Regra mudou" sem "Ponto de atenção", densidade, `FONTE A CONFERIR`);
 - uma frase lembrando que a busca (tecla `/`), o marcador (tecla `M`), o modo "Só o essencial" (tecla `E`: só o cartão, a regra e os matadores de cada assunto; outro clique mostra tudo), a retomada e o checklist da véspera funcionam no arquivo aberto no navegador (não em janela anônima) e que o botão **PDF A4** imprime paginado.
 
 ## Campos dos prompts
 
+O `gerar_prompt.py` preenche sozinho os campos marcados com ✔; os outros você passa em `CAMPO=valor`. Um `CAMPO=valor` na linha de comando vale mais que o valor que o script acharia.
+
 | Campo | Agentes | De onde vem |
 |---|---|---|
-| `{DIR_TRABALHO}` | todos | O caminho absoluto impresso pelo comando 0.3. |
-| `{DIR_SKILL}` | todos | O diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`). |
-| `{TIPO}` | todos | `export.tipo` do `questoes.json`: `erradas` ou `duvidas`. |
-| `{N}` | todos | Diagnóstico: o número do lote (comando 1.1). Pesquisa e Redação: o número do grupo (comando 2.8). Revisor: o número do lote de revisão (rodada 2: `<lote>-r2`). |
-| `{IDS_DO_LOTE}` | Diagnóstico | Os ids do lote, como o comando 1.1 imprime (ex.: `E1, E2, E5`). |
-| `{ASSUNTOS_DO_GRUPO}` | Pesquisa, Redação | As linhas do grupo na seção "Grupos" do `plano.md`, copiadas como estão (cada `- a… ·` com seus itens `N. data-q="…"`). Numa reprovação, só as dos blocos reprovados. |
-| `{PASTAS}` | Pesquisa | As pastas de estudo confirmadas na Etapa 0, uma por linha: primeiro as fixas sem `papel` que existem, menos as deixadas de fora (`- apelido (fixa): caminho`), depois as da vez (`- apelido (indicada pelo aluno): caminho`). Sem nenhuma: `nenhuma (só a web e o conhecimento seguro)`. |
-| `{LEIS}` | Diagnóstico, Pesquisa | As pastas fixas com `"papel": "leis"` confirmadas na Etapa 0, uma por linha: `- apelido: caminho`. Sem nenhuma: `nenhuma (a lei vem da fonte oficial na web)`. |
-| `{REPROVACAO}` | Redação | `nenhuma (primeira redação)`; ou o texto exato das reprovações do revisor para os blocos listados; ou as falhas e avisos da conferência e do `verificar.py` (Etapas 4 e 5). |
+| `{DIR_TRABALHO}` | todos | ✔ O caminho absoluto impresso pelo comando 0.3 (argumento do script). |
+| `{DIR_SKILL}` | todos | ✔ O diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`). |
+| `{TIPO}` | todos | ✔ `export.tipo` do `questoes.json`: `erradas` ou `duvidas`. |
+| `{N}` | todos | ✔ O argumento `<N>` do script. Diagnóstico: o número do lote (comando 1.1). Pesquisa e Redação: o número do grupo (comando 2.8). Revisor: o número do lote de revisão (rodada 2: `<lote>-r2`). |
+| `{IDS_DO_LOTE}` | Diagnóstico | ✔ Os ids do lote, do `entrada\lote-N.json`, como o comando 1.1 imprime (ex.: `E1, E2, E5`). |
+| `{ASSUNTOS_DO_GRUPO}` | Pesquisa, Redação | ✔ As linhas do grupo na seção "Grupos" do `plano.md`, copiadas como estão (cada `- a… ·` com seus itens `N. data-q="…"`). Numa reprovação, passe só as dos blocos reprovados. |
+| `{PASTAS}` | Pesquisa | ✔ só as fixas que existem; com pasta da vez, ou fixa deixada de fora, passe o campo. As pastas de estudo confirmadas na Etapa 0, uma por linha: primeiro as fixas sem `papel` que existem, menos as deixadas de fora (`- apelido (fixa): caminho`), depois as da vez (`- apelido (indicada pelo aluno): caminho`). Sem nenhuma: `nenhuma (só a web e o conhecimento seguro)`. |
+| `{LEIS}` | Diagnóstico, Pesquisa | ✔ As pastas fixas com `"papel": "leis"` confirmadas na Etapa 0, uma por linha: `- apelido: caminho`. Sem nenhuma: `nenhuma (a lei vem da fonte oficial na web)`. |
+| `{REPROVACAO}` | Redação | ✔ `nenhuma (primeira redação)`; passe o campo quando for:  o texto exato das reprovações do revisor para os blocos listados; ou as falhas e avisos da conferência e do `verificar.py` (Etapas 4 e 5). |
 | `{BLOCOS_DO_LOTE}` | Revisor | Os ids dos blocos do lote com o grupo de cada um, ex.: `a1-1, a1-2, a1-3 (grupo 1); a2-1, a2-2 (grupo 2)`. |
 | `{BLOCO_REFERENCIA}` | Revisor | O id e o fragmento do primeiro bloco ●●● do documento (sem ●●●, o de mais itens), ex.: `a1-1, em fragmentos\grupo-1.html`. |
-| `{RODADA}` | Revisor | `1` ou `2`. |
+| `{RODADA}` | Revisor | ✔ `1`; na rodada 2, passe `RODADA=2`. |

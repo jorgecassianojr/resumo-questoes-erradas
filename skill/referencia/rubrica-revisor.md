@@ -8,7 +8,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 
 1. **Item do cartão que não corresponde ao erro real da questão, ou questão sem item.**
    O erro real: na C/E com gabarito Errado, o trecho que tornava a afirmação falsa; na C/E com gabarito Certo, a versão falsa plausível em que o aluno acreditou; na ME, a alternativa que ele marcou (ou as erradas tentadoras, quando a resposta é desconhecida); nas dúvidas, a ideia que fazia a afirmação parecer duvidosa. Item que ensina outro ponto do assunto, ainda que certo, não serve.
-2. **Erro técnico:** afirmação incorreta de lei, doutrina ou jurisprudência; regra revogada ensinada como atual.
+2. **Erro técnico:** afirmação incorreta de lei, doutrina ou jurisprudência; regra revogada ensinada como atual; posição cobrada (a da resposta oficial) trocada pela divergente sem que a norma tenha mudado. Não é erro técnico a resposta oficial discutível ensinada como posição cobrada, com a divergência em "Ponto de atenção" (regra do usuário, 2026-11-12).
 3. **Texto entre aspas que não é literal**, ou norma, súmula ou julgado inexistente. Literal é o que está no dossiê como "Texto legal verificado", igual letra por letra; paráfrase entre aspas reprova, mesmo que o sentido esteja certo.
 4. **Bloco abaixo do mínimo do peso ou visivelmente mais raso que o bloco de referência.**
    Mais raso: faltam componentes que o conteúdo pedia, as tabelas têm linhas que não ensinam, o "Por quê" repete a afirmação em vez de explicar, faltam os conexos sem os quais o aluno erra de novo, ficou de fora o que o comentário das questões ensina e ajuda a acertar (o raciocínio, distinção, exceção, lista, exemplo), ou o que o dossiê sugere em "Acréscimos para o bloco" e "Das pastas" (vault, pastas, web) e ajuda a acertar.
@@ -25,7 +25,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 - Preâmbulo ("como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar").
 - Conexo que não ajuda a acertar a questão.
 - Ponto do comentário das questões, ou dos "Acréscimos para o bloco" do dossiê, que ajuda a acertar, faltou no bloco e cabe em uma ou duas frases.
-- "Ponto de atenção" faltando onde houve alerta de gabarito ou divergência.
+- "Ponto de atenção" faltando onde houve alerta de gabarito ou divergência da posição cobrada (linha "Ponto de atenção" dos "Acréscimos para o bloco" do dossiê).
 
 Ajuste que exige reescrever mais que uma ou duas frases vira reprovação.
 

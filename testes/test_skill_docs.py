@@ -225,7 +225,48 @@ def test_pesquisa_procura_na_ordem_do_usuario(dir_skill):
     marcos = ["comentário", "vault", "indicadas pelo aluno", "conhecimento", "{LEIS}", "web"]
     posicoes = [ordem.index(m) for m in marcos]
     assert posicoes == sorted(posicoes), list(zip(marcos, posicoes))
-    assert "Quem vale num conflito: a regra vigente" in ordem
+
+
+def test_posicao_cobrada_e_regra_em_todos_os_agentes(dir_skill, raiz):
+    # Pedido do usuário (2026-11-12): o bloco ensina a posição cobrada; o que diverge vira "Ponto de atenção".
+    p = _prompts(dir_skill)
+    for agente in ("Diagnóstico", "Pesquisa"):
+        secao = _secao(p, f"## Agente: {agente}")
+        assert "POSIÇÃO COBRADA (regra do aluno)" in secao and "erro factual puro" in secao, agente
+        assert "norma que mudou depois da prova" in secao, agente
+    assert "Quem vale num conflito: a regra vigente" not in p and "ensina sempre a regra atual" not in p
+    assert '`tipo: "divergente"`' in _secao(p, "## Agente: Diagnóstico")
+    assert "- Ponto de atenção:" in p.split("## Agente: Pesquisa")[1].split("## Agente: Redação")[0].split("\nSAÍDA\n")[1]
+    for agente in ("Redação", "Revisor"):
+        assert "Posição cobrada (regra do aluno)" in _secao(p, f"## Agente: {agente}"), agente
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "12. **Posição cobrada** (regra do usuário)" in s
+    assert "resposta oficial discutível" in _secao(s, "### Etapa 3").split("**3.3")[0]
+    assert "posição cobrada" in (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+    assert "Posição cobrada" in (raiz / "CLAUDE.md").read_text(encoding="utf-8")
+
+
+def test_usuario_escolhe_modelo_e_esforco_de_cada_agente(dir_skill):
+    # Pedido do usuário (2026-11-12): a escolha é feita no início e fica gravada em preferencias.json.
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    secao = _secao(s, "## Modelo e esforço")
+    for trecho in ("Igual à última vez", "Tudo igual à conversa", "Escolher por agente", "preferencias.json"):
+        assert trecho in secao, trecho
+    assert "Opus · Extra" not in s and "Usar as sugestões" not in s
+    preferencias = json.loads((dir_skill / "preferencias.json").read_text(encoding="utf-8"))
+    assert set(preferencias["agentes"]) == {"diagnostico", "pesquisa", "redacao", "revisao"}
+    modelos, esforcos = {"conversa", "fable", "opus", "sonnet", "haiku"}, {"conversa", "low", "medium", "high", "xhigh", "max"}
+    for agente, escolha in preferencias["agentes"].items():
+        assert escolha["modelo"] in modelos and escolha["esforco"] in esforcos, agente
+    exemplo = json.loads(re.search(r"```json\n(.*?)```", secao, re.S).group(1))
+    assert set(exemplo["agentes"]) == set(preferencias["agentes"])
+
+
+def test_prompts_sao_gerados_por_script(dir_skill):
+    # Pedido do usuário (2026-11-12): o prompt não é redigitado; o agente lê o arquivo gerado.
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "scripts/gerar_prompt.py" in _secao(s, "## Fluxo") and "gerar_prompt.py" in _prompts(dir_skill).split("---")[0]
+    assert "copiado literalmente" not in s
 
 
 def test_lei_literal_vem_da_pasta_de_leis(dir_skill):

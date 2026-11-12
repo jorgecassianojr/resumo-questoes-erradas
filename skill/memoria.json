@@ -76,6 +76,125 @@
       "vale": "o texto limpo das leis de Alagoas está em \"Vade Mecum LTE-AL - Tudo.md\"",
       "fonte": "Lei 6.555, art. 3º, IV, a",
       "visto_em": "2026-11-10"
+    },
+    {
+      "onde": "Obsidian · TI/Anomalia de dependência funcional em chave composta.md",
+      "diz": "se o nome da forma normal não é 1FN, 2FN, 3FN ou BCNF, provavelmente é invenção da prova",
+      "vale": "a 4FN (dependência multivalorada) e a 5FN (dependência de junção) existem e são cobradas como alternativas legítimas",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Anomalia de dependência funcional em chave composta.md",
+      "diz": "as formas normais foram criadas por Codd nos anos 1970",
+      "vale": "isso vale para a 1FN, a 2FN e a 3FN (e a FNBC, com Boyce); a 4FN e a 5FN foram propostas depois, por outro autor",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Operação relacional de concatenação condicional.md",
+      "diz": "lista a junção entre as operações fundamentais da álgebra relacional (e, na mesma frase, diz que ela é derivada)",
+      "vale": "as fundamentais são seleção, projeção, união, diferença, produto cartesiano e renomeação; a junção é derivada (produto cartesiano seguido de seleção)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Data lake primeira etapa.md",
+      "diz": "a governança (catálogo, metadados) se consolida no estágio de maturidade do data lake",
+      "vale": "a governança forte, com marcação e classificação dos dados, é exigida já no primeiro estágio (captura), justamente para evitar o pântano de dados",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Data mining e os 4 Vs.md",
+      "diz": "Big Data é uma arquitetura utilizada para armazenar grandes quantidades de dados estruturados e não estruturados",
+      "vale": "Big Data são os conjuntos de dados com volume, velocidade, variedade e variabilidade tais que exigem arquitetura escalável; a arquitetura é a resposta, não o conceito",
+      "fonte": "NIST SP 1500-1r2, seção 3.1",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Visualização de dados lineares.md",
+      "diz": "põe o gráfico de dispersão, o histograma e a pizza em \"multidimensional\" e define \"de rede\" só como nós e conexões (grafo, diagrama de arco, matriz de adjacência)",
+      "vale": "na classificação que a questão cobra, dispersão, bolhas e nuvem de palavras são exemplos de visualização de rede, e os de multidimensional são barras, pizza e barras empilhadas; a nota induz ao erro em item que copie esses exemplos",
+      "fonte": "conhecimento consolidado (material técnico de fornecedor de nuvem em que a questão se baseia, seção dos cinco tipos de visualização)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Mineração de dados fraudes e modelagem.md",
+      "diz": "detectar fraudes de tipo novo é, de fato, aplicação típica da modelagem descritiva, e o único erro do item é o meio (classificação)",
+      "vale": "na resposta oficial o item tem dois erros: a técnica é a detecção de anomalias, tratada como técnica separada da modelagem descritiva (que é agrupamento), e o mecanismo não é classificação de padrões predefinidos",
+      "fonte": "justificativa oficial do item; conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Mineração de dados em BI.md",
+      "diz": "a Tabela 3 classifica a detecção de anomalias como tarefa \"descritiva\", sem ressalva",
+      "vale": "essa é uma das duas classificações em uso; na cobrada no item sobre fraudes novas, a detecção de anomalias é técnica à parte e modelagem descritiva é só agrupamento",
+      "fonte": "justificativa oficial do item; conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Mineração de dados em fraudes.md",
+      "diz": "a detecção de anomalias está entre as tarefas descritivas, e a detecção de fraudes é aplicação dela, sem avisar que há classificação que separa as duas",
+      "vale": "a mesma ressalva: na classificação cobrada no item sobre fraudes novas, fraude é detecção de anomalias e não modelagem descritiva",
+      "fonte": "justificativa oficial do item; conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Seleção de dados na mineração de dados.md",
+      "diz": "a Tabela 4 classifica a detecção de anomalias como \"descritiva\", sem ressalva",
+      "vale": "a mesma ressalva das duas linhas acima",
+      "fonte": "justificativa oficial do item; conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Fase de modelagem no CRISP-DM.md",
+      "diz": "a relação entre preparação e modelagem é a única do CRISP-DM com seta bidirecional no diagrama",
+      "vale": "o diagrama tem duas idas e voltas: entendimento do negócio com entendimento dos dados, e preparação com modelagem",
+      "fonte": "guia CRISP-DM 1.0, figura das fases do modelo de referência",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Etapa de avaliação no CRISP-DM.md",
+      "diz": "uma seta externa do diagrama liga a implantação de volta ao entendimento do negócio",
+      "vale": "a seta de retorno ao entendimento do negócio sai da avaliação; o círculo externo apenas simboliza a natureza cíclica da mineração de dados",
+      "fonte": "guia CRISP-DM 1.0, figura das fases do modelo de referência",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Fase de preparação de dados no CRISP-DM.md",
+      "diz": "a preparação consome de 50% a 80% do esforço do projeto (outras notas do vault dizem 50% a 70%)",
+      "vale": "o guia não fixa percentual; o seguro é dizer que a preparação costuma ser a fase mais trabalhosa",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Dado ruidoso em mineração.md",
+      "diz": "no destaque inicial, \"ruído = erro ou distorção dentro do domínio válido\", como se o domínio fizesse parte da definição",
+      "vale": "ruído se define pelo erro aleatório na medição; um ruído forte pode até levar o valor para fora do domínio, como o corpo da própria nota reconhece",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Aprendizado por reforço vs. não supervisionado.md",
+      "diz": "no trecho inicial, que o reforço \"não é essencialmente um método supervisionado\" e que é um modelo \"semelhante ao aprendizado supervisionado\"",
+      "vale": "o item tratava de aprendizado não supervisionado, e o reforço é paradigma próprio, distinto do supervisionado e do não supervisionado; apresentá-lo como semelhante ao supervisionado induz a erro",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Regressão linear em questão de TI.md",
+      "diz": "na parte inicial, que o modelo com função polinomial \"se chama Regressão Polinomial, e não Regressão Linear\" e que a regressão linear não é método estocástico; na parte expandida, o contrário (a polinomial é caso de regressão linear e o caráter estocástico se sustenta)",
+      "vale": "o modelo de regressão linear é estatístico, por ter termo de erro aleatório; a regressão polinomial é linear nos parâmetros; o item cai porque a regressão linear relaciona a variável dependente às independentes por função linear, e não variáveis a uma função polinomial",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Árvores de decisão e bootstrap.md",
+      "diz": "num trecho, que de um conjunto de 100 exemplos a amostra bootstrap pode ser criada com 80; adiante, que a amostra tem o mesmo tamanho n do conjunto original",
+      "vale": "a amostra bootstrap padrão tem o tamanho do conjunto original; amostra menor é opção de configuração, não a regra",
+      "fonte": "documentação do scikit-learn, RandomForestClassifier, parâmetro max_samples",
+      "visto_em": "2026-11-12"
     }
   ],
   "decisoes_do_aluno": [

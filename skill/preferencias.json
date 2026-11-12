@@ -1,0 +1,21 @@
+{
+  "agentes": {
+    "diagnostico": {
+      "modelo": "conversa",
+      "esforco": "conversa"
+    },
+    "pesquisa": {
+      "modelo": "conversa",
+      "esforco": "conversa"
+    },
+    "redacao": {
+      "modelo": "conversa",
+      "esforco": "conversa"
+    },
+    "revisao": {
+      "modelo": "conversa",
+      "esforco": "conversa"
+    }
+  },
+  "data": "2026-11-12"
+}
