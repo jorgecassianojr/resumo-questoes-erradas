@@ -1,21 +1,9 @@
 {
   "agentes": {
-    "diagnostico": {
-      "modelo": "conversa",
-      "esforco": "conversa"
-    },
-    "pesquisa": {
-      "modelo": "conversa",
-      "esforco": "conversa"
-    },
-    "redacao": {
-      "modelo": "conversa",
-      "esforco": "conversa"
-    },
-    "revisao": {
-      "modelo": "conversa",
-      "esforco": "conversa"
-    }
+    "diagnostico": {"modelo": "fable", "esforco": "medium"},
+    "pesquisa": {"modelo": "opus", "esforco": "high"},
+    "redacao": {"modelo": "opus", "esforco": "xhigh"},
+    "revisao": {"modelo": "fable", "esforco": "medium"}
   },
   "data": "2026-11-12"
 }

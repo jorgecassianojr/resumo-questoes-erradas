@@ -195,6 +195,286 @@
       "vale": "a amostra bootstrap padrão tem o tamanho do conjunto original; amostra menor é opção de configuração, não a regra",
       "fonte": "documentação do scikit-learn, RandomForestClassifier, parâmetro max_samples",
       "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imunidade de IBS e CBS nas exportações.md",
+      "diz": "aponta o art. 149-B da CF como base da imunidade das exportações e cita o art. 8º da LC 214 com a redação do art. 79 (“exportações de bens e de serviços para o exterior”)",
+      "vale": "a imunidade está no art. 156-A, § 1º, III (IBS), estendida à CBS pelo art. 195, § 16; o art. 8º diz “exportações de bens e de serviços, nos termos do Capítulo V deste Título”",
+      "fonte": "CF, art. 156-A, § 1º, III, e art. 195, § 16; LC 214/2025, art. 8º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "grafa o dispositivo incluído no art. 80 como “§ 1º A”",
+      "vale": "é o § 1º-A, incluído pela LC 227/2026",
+      "fonte": "LC 227/2026, alteração do art. 80 da LC 214/2025",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Redução de alíquotas IBS e CBS.md",
+      "diz": "no trecho inicial, transcreve o art. 142, II com a redação revogada (“operações e prestações de serviços… NBS e NCM/SH”) sem marcar que mudou",
+      "vale": "“fornecimento de serviços… NBS”, só serviços; a parte expandida da própria nota já traz a redação certa",
+      "fonte": "LC 214/2025, art. 142, II, com redação da LC 227/2026",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "traz o Anexo XIV (lista de medicamentos com alíquota zero) sem marca de revogação, e o novo art. 146 só com a nota “Redação dada pela LC 227/2026” no § 4º",
+      "vale": "o Anexo XIV foi revogado pela LC 227/2026, que deu nova redação ao art. 146 inteiro (caput e §§ 1º a 4º)",
+      "fonte": "LC 227/2026, art. 181, V, p, e nova redação do art. 146 da LC 214/2025",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Alíquotas zero IBS e CBS.md",
+      "diz": "“a alíquota zero começa no anexo XII e vai até o XV”",
+      "vale": "o Anexo XIV foi revogado; a Cesta Básica (Anexo I) também tem alíquota zero; e os Anexos IV, V e VI chegam a zero na compra pública ou de entidade com Cebas",
+      "fonte": "LC 227/2026, art. 181, V, p; LC 214/2025, arts. 125, 144, II, 145, II, e 146, § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Alíquotas do IBS e CBS.md",
+      "diz": "o único caso em que a compra pública leva a redução de 60% a zero é o dos dispositivos médicos do Anexo IV",
+      "vale": "também dispositivos de acessibilidade do Anexo V, medicamentos registrados na Anvisa e os produtos do Anexo VI, na compra pela administração direta, autarquias, fundações públicas ou entidades com Cebas",
+      "fonte": "LC 214/2025, art. 145, II; art. 146, § 1º, I e II, e § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 149, II, b e c e o art. 150, § 1º aparecem com as expressões “severa ou profunda”, “de nível moderado ou grave” e “grau moderado ou grave”, sem nota do julgamento",
+      "vale": "essas expressões foram declaradas nulas, com redução de texto, pelo STF em 3/8/2026; o art. 152, II foi declarado constitucional",
+      "fonte": "STF, ADIs 7779 e 7790 (Informativo 1224)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Contribuintes do IBS segundo a LC 2142025.md",
+      "diz": "cita entre aspas o art. 165, § 2º como “será irrevogável para todo o ano-calendário” (e repete “irrevogável” na explicação)",
+      "vale": "a lei diz “irretratável”",
+      "fonte": "LC 214/2025, art. 165, § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Produtor rural e limite de receita.md",
+      "diz": "“Os artigos 164 a 168 não têm marcação da LC 227/2026”",
+      "vale": "os arts. 164 a 167 não foram alterados, mas o art. 168, § 6º tem redação dada pela LC 227/2026 (percentuais do crédito presumido diferenciados também por nível de receita e tipologia do produtor)",
+      "fonte": "LC 214/2025, art. 168, § 6º, com a redação da LC 227/2026",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Créditos de combustíveis na reforma tributária.md",
+      "diz": "o art. 156-A, § 6º, I, da CF permite reduzir ou restabelecer as alíquotas dos combustíveis sem observar a anterioridade anual",
+      "vale": "o art. 156-A, § 6º, I não traz essa ressalva; ela é do ICMS monofásico (CF, art. 155, § 4º, IV, c), e para o IBS e a CBS a LC 214 manda reajustar no ano anterior ao da vigência e observar a noventena na majoração",
+      "fonte": "CF, art. 156-A, § 6º, I, e art. 155, § 4º, IV, c; LC 214/2025, art. 174, II",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Créditos de combustíveis na reforma tributária.md",
+      "diz": "na Tabela 2, a regra geral de anterioridade do IBS e da CBS na majoração é \"anual + nonagesimal\"",
+      "vale": "só o IBS segue as duas pela regra geral; a CBS, contribuição do art. 195, V, observa só a noventena",
+      "fonte": "CF, art. 195, § 6º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Anterioridade nonagesimal no imposto de renda.md",
+      "diz": "IBS e CBS submetem-se às duas anterioridades como regra",
+      "vale": "o IBS, sim; a CBS observa só a noventena, como as demais contribuições do art. 195",
+      "fonte": "CF, art. 195, § 6º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Lei Kandir.md",
+      "diz": "a gorjeta excluída da base do ICMS pelo Convênio ICMS 125/2011 é a \"limitada a 10% da conta\"",
+      "vale": "desde 19/2/2026, o limite é de 15% do valor da conta para os contribuintes de São Paulo e de 10% para os das demais unidades federadas; a nota está desatualizada",
+      "fonte": "Convênio ICMS 125/2011, cláusula primeira, I e II (redação do Convênio ICMS 8/26)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 192 traz riscados, como se revogados, o inciso V (inclusive na redação da LC 227/2026), o inciso VI e os §§ 1º a 6º",
+      "vale": "todos estão em vigor; a LC 227/2026 só deu nova redação ao inciso V, e os §§ 5º e 6º seguem na redação original",
+      "fonte": "LC 214/2025, art. 192, com a redação da LC 227/2026 no inciso V",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Base de cálculo IBS e CBS em saúde.md",
+      "diz": "no resumo manuscrito do topo, a receita inclui \"contraprestações recebidas (inclusive coparticipação)\", soma \"receitas de serviços\" às contraprestações como se fossem parcelas distintas e lista só três deduções (indenizações, cancelamentos e estornos, intermediação)",
+      "vale": "a receita dos serviços é formada pelos prêmios e contraprestações, inclusive por corresponsabilidade assumida (não \"coparticipação\"), e pelas receitas financeiras liquidadas; as deduções são quatro, incluindo a taxa de administração paga às administradoras de benefícios e os demais valores pagos a outras entidades do regime",
+      "fonte": "LC 214/2025, art. 235, I, \"a\" e \"b\", e II, \"a\" a \"d\"",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Base de cálculo IBS e CBS em saúde.md",
+      "diz": "atribui o § 6º do art. 156-A à \"EC 132/2023, art. 156-A\"",
+      "vale": "o dispositivo é da Constituição (CF, art. 156-A, § 6º, II), incluído pela EC 132/2023; a emenda não tem art. 156-A",
+      "fonte": "CF, art. 156-A, § 6º, II (EC 132/2023)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Fato gerador do IBS na alienação de imóvel.md",
+      "diz": "na anotação manuscrita do topo, \"Alienação ⇢ No ato de formalização da alienação (ex: Escritura feito o ITBI)\"",
+      "vale": "a promessa, a carta de reserva com princípio de pagamento e qualquer documento de compromisso já são alienação, e o fato gerador pode ocorrer antes da escritura e do ITBI",
+      "fonte": "LC 214/2025, art. 254, I e § 1º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Alíquotas do IBS e CBS sobre imóveis.md",
+      "diz": "atribui o § 6º do art. 156-A à \"EC 132/2023, art. 156-A\"",
+      "vale": "o dispositivo é da Constituição (CF, art. 156-A, § 6º, II), incluído pela EC 132/2023",
+      "fonte": "CF, art. 156-A, § 6º, II (EC 132/2023)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 338, I chama a hipótese de “embargo à fiscalização”",
+      "vale": "o termo da lei é “embaraço à fiscalização”",
+      "fonte": "LC 214/2025, art. 338, I",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Regime Especial de Fiscalização (REF).md",
+      "diz": "chama a hipótese do inciso I de “embargo à fiscalização” em toda a nota (tabelas, resumo e correlações)",
+      "vale": "o termo da lei é “embaraço à fiscalização”; item que troque os nomes pode ser julgado pela palavra",
+      "fonte": "LC 214/2025, art. 338, I",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/01-Código Tributário Nacional - Lei 5.172_1966.md",
+      "diz": "o art. 200 traz “efetivação dê medida prevista na legislação tributária”",
+      "vale": "“efetivação de medida prevista na legislação tributária”",
+      "fonte": "CTN, art. 200",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Regime Especial de Fiscalização (REF).md",
+      "diz": "chama de “reincidência” a prática reiterada do REF (“deixar de entregar uma declaração … conta para a reincidência”), com a janela de 5 anos-calendário",
+      "vale": "no REF o termo legal é “prática reiterada” (últimos 5 anos-calendário, inclusive infração acessória); “reincidência” é a do art. 341-F, que conta só infração qualificada em 3 anos do lançamento anterior",
+      "fonte": "LC 214/2025, art. 338, § 2º, I, e art. 341-F, § 2º, V",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Contencioso administrativo do IBS.md",
+      "diz": "na tabela, o incidente de uniformização (por matérias repetitivas ou por inobservância de provimento vinculante) “gera súmula vinculante”, sem distinguir as modalidades",
+      "vale": "só o julgamento do incidente de matérias repetitivas fixa tese e leva a súmula com caráter de provimento vinculante; o de inobservância só aponta o provimento já existente que deixou de ser aplicado",
+      "fonte": "LC 227/2026, art. 81, § 1º, e art. 86",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto sobre bens prejudiciais à saúde e meio ambiente.md",
+      "diz": "apresenta como “transcrição literal” do art. 153, § 6º, um texto em que o IS “poderá integrar a sua própria base de cálculo e a base de cálculo” do IBS e da CBS (inciso III), com incisos fora de ordem (exportações no II, alíquotas no IV, mesmo fato gerador no VI) e uma “transcrição” do art. 10 da LC 214 sobre alíquotas do IS que não existe (o art. 10 trata do momento do fato gerador do IBS e da CBS)",
+      "vale": "o § 6º diz que o IS não incidirá sobre exportações, energia elétrica e telecomunicações (I), incidirá uma única vez (II), não integrará sua própria base (III), integrará a base de ICMS, ISS, IBS e CBS (IV), poderá ter o mesmo fato gerador e base de outros tributos (V) e terá alíquotas fixadas em lei ordinária (VI)",
+      "fonte": "CF, art. 153, § 6º, I a VI; LC 214/2025, art. 10",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto Seletivo na extração conforme EC 1322023.md",
+      "diz": "apresenta como “transcrição literal” um § 6º em que o IS “não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 155, II, e 156-A” nem das contribuições do art. 195, IV, e resume que o IS não integra a base do IBS e da CBS; põe a regra da extração (1% do valor de mercado) no inciso IV e fala em alíquotas “reduzidas em 100%” na exportação",
+      "vale": "o IS integra a base do ICMS, do ISS, do IBS e da CBS (inciso IV), não incide sobre as exportações (inciso I) e, na extração, é cobrado independentemente da destinação, com alíquota máxima de 1% do valor de mercado (inciso VII)",
+      "fonte": "CF, art. 153, § 6º, I, IV e VII",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "o caput do art. 156-B está cortado (começa em \"integrada, exclusivamente por meio do Comitê Gestor…\")",
+      "vale": "o texto completo está na EC 132/2023 e no PDF da CF",
+      "fonte": "CF, art. 156-B",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competências do Comitê Gestor do IBS.md",
+      "diz": "na Tabela 1, a linha \"Representação administrativa e judicial\" marca ❌ para o Comitê, como se ele não tivesse papel nenhum",
+      "vale": "o Comitê coordena a representação administrativa e judicial, executada pelas administrações tributárias e pelas Procuradorias dos entes",
+      "fonte": "CF, art. 156-B, § 2º, V; LC 227/2026, art. 2º, § 1º, VI, a e b, e art. 5º, caput",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competências do Comitê Gestor do IBS.md",
+      "diz": "na Tabela 2, quem representa os entes no contencioso administrativo é a \"estrutura do próprio Comitê\"",
+      "vale": "a representação administrativa é feita pelas administrações tributárias e pelas Procuradorias dos entes; o Comitê decide o contencioso e coordena a representação",
+      "fonte": "CF, art. 156-B, § 2º, V; LC 227/2026, art. 2º, § 1º, VI, a e b",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "no art. 8º, § 6º, \"Frente Nacional de Prefeitos e Prefeitos (FNP)\"",
+      "vale": "\"Frente Nacional de Prefeitas e Prefeitos (FNP)\", como no art. 480, § 2º, do mesmo arquivo",
+      "fonte": "LC 227/2026, art. 8º, § 6º, e art. 480, § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "o art. 68, § 5º termina em \"nulidade dos atos praticados e dos que lhes forem subsequentes\"",
+      "vale": "o texto oficial termina em \"dos que lhes forem consequentes\"",
+      "fonte": "LC 227/2026, art. 68, § 5º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Recurso voluntário e devolução.md",
+      "diz": "na anotação do topo, que o recurso especial, para a legislação comum do IBS e da CBS, é “dirigido à Câmara Superior do IBS”",
+      "vale": "o recurso especial é apreciado pela Câmara Nacional de Integração do Contencioso Administrativo do IBS e da CBS; a Câmara Superior do IBS recebe o recurso de uniformização, sobre a legislação específica do IBS",
+      "fonte": "LC 214/2025, art. 323-G, caput e § 1º; LC 227/2026, art. 79, caput e § 6º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "há erro de conversão no art. 212-A, II, c (“alíneas \" a\" e \" b\" do art. inciso I”)",
+      "vale": "o texto da fonte oficial",
+      "fonte": "CF, art. 212-A, II, c",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "nos arts. 158, § 2º, e 159, § 2º, “art. 7º. da Lei nº 9.250” (ponto depois do ordinal)",
+      "vale": "o texto oficial é “art. 7º da Lei nº 9.250”, sem o ponto (erro de conversão)",
+      "fonte": "LC 227/2026, art. 158, § 2º, e art. 159, § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "o art. 155 está trocado: o § 1º, II traz a redação anterior à EC 132/2023 (Estado onde se processar o inventário ou arrolamento), e o texto novo aparece no lugar do caput, II, que é o ICMS (defeito já registrado na memória; continua)",
+      "vale": "o caput, II é o ICMS; o § 1º, II tem a redação dada pela EC 132/2023 (domicílio do de cujus ou do doador)",
+      "fonte": "CF, art. 155, com a EC 132/2023",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Questão ITCMD bens móveis.md",
+      "diz": "o § 2º cria uma presunção legal “absoluta/objetiva” (trecho copiado do comentário)",
+      "vale": "a lei diz só “presumir-se-á”, sem qualificar a presunção",
+      "fonte": "LC 227/2026, art. 159, § 2º",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência tributária do ITCMD em herança internacional.md",
+      "diz": "a EC 132/2023 alterou o art. 155, § 1º, III, b, da CF, que passaria a dizer “cabendo, nesse caso, a competência ao Estado onde era domiciliado o de cujus”, dispensando a lei complementar (apresentado como transcrição literal)",
+      "vale": "a EC 132/2023 não mudou o § 1º, III, que continua a exigir lei complementar; ela fixou regra provisória no seu art. 16, até a lei complementar, e hoje a competência com elemento no exterior está na LC 227/2026 (arts. 158, II, e 159, I, b, e III)",
+      "fonte": "CF, art. 155, § 1º, III; EC 132/2023, arts. 1º e 16; LC 227/2026, arts. 158 e 159",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência do ITCMD conforme EC 1322023.md",
+      "diz": "a progressividade obrigatória do ITCMD está no “§ 1º-A” do art. 155",
+      "vale": "está no art. 155, § 1º, VI, incluído pela EC 132/2023",
+      "fonte": "CF, art. 155, § 1º, VI (EC 132/2023, art. 1º)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Fato gerador do ITCMD.md",
+      "diz": "num trecho, o marco é o óbito do autor da herança; logo abaixo, que na substituição fideicomissária o fato gerador ocorre no óbito do fiduciário, e que a transmissão ao fideicomissário é tributada",
+      "vale": "a lei diz só “do óbito”; a posição cobrada é a da incidência na instituição, com a extinção do fideicomisso fora do imposto (art. 150, IV); a nota se contradiz e precisa escolher e ressalvar a leitura",
+      "fonte": "LC 227/2026, art. 150, IV, e art. 151, I, d",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Fideicomisso e incidência de ITCD.md",
+      "diz": "o fideicomisso tem dois fatos geradores; a substituição efetivada (bem ao fideicomissário) gera nova incidência, e só a consolidação no fiduciário fica fora do imposto",
+      "vale": "o art. 150, IV afasta o ITCMD na extinção do fideicomisso também quando a consolidação beneficia o fideicomissário; a posição cobrada é a da incidência na instituição, sem novo imposto na extinção, e a dupla incidência é leitura sem texto expresso",
+      "fonte": "LC 227/2026, art. 150, IV, e art. 151, I, d",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imunidade e não incidência do ITCMD.md",
+      "diz": "a passagem do bem ao fideicomissário pela substituição fideicomissária é transmissão tributada, com fato gerador próprio, e o inciso IV só impede cobrar duas vezes",
+      "vale": "a posição cobrada é a de que o imposto incide na instituição e a extinção do fideicomisso não sofre ITCMD, consolide-se a propriedade no fiduciário ou no fideicomissário; a leitura da nota é defensável, mas não é a cobrada e precisa de ressalva",
+      "fonte": "LC 227/2026, art. 150, IV, e art. 151, I, d",
+      "visto_em": "2026-11-12"
     }
   ],
   "decisoes_do_aluno": [

@@ -116,3 +116,8 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 
 - **Escrever a anotação de uma linha ao errar** (item 1) é o que mais melhora o resumo, mesmo antes de a extensão exportá-la: o hábito já obriga a nomear o erro.
 - Exportar logo depois de resolver o caderno: o histórico, as imagens e os comentários estão completos e os links ainda no ar.
+
+## Uso de 2026-11-12 (erradas de Reforma Tributária, 73 questões, schema 2 em 8 partes)
+
+- O export chegou completo e sem aviso. O único limite foi o já conhecido (item 1 da prioridade alta): nas 6 questões de múltipla escolha vieram só a alternativa correta e a marcada; as outras três só puderam ser aproveitadas porque o comentário as transcrevia.
+- Em várias questões C/E de resposta "Certo" (ao menos 14, pelos relatos do diagnóstico) o comentário só transcreve o artigo, sem dizer o que torna o item plausível como falso; o trecho riscado do bloco é a confusão mais provável, escolhida pelo diagnóstico. Para as revisões: anotar em uma linha, ao errar um "Certo", o que pareceu errado.
