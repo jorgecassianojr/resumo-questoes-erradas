@@ -8,3 +8,10 @@ Resumo * (Claude).html
 /*.html
 /*.md
 !/CLAUDE.md
+# Pastas de export postas na raiz para criar o resumo (apagadas depois): ficam só no PC
+/*/
+!/amostras/
+!/docs/
+!/ferramentas/
+!/skill/
+!/testes/

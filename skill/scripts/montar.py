@@ -54,7 +54,7 @@ _CHAVES_CONFIG = ("tipo", "titulo", "subtitulo", "disciplina", "marca_sub", "doc
 
 _NEGACAO = re.compile(r"\b(não|nunca|jamais|nem|nenhuma|nenhum)\b", re.IGNORECASE)
 # a marca de negação fica fora destes elementos (guia-componentes.md, seção 5)
-_SEM_NEGACAO = "h2, h3, h4, caption, thead, .chip, .box-t, .tema-titulo, .vgrupo, s.trocado, .certo, .neg"
+_SEM_NEGACAO = "h2, h3, h4, caption, thead, .chip, .box-t, .tema-titulo, .vgrupo, s.trocado, .certo, .neg, code"
 _PLACEHOLDER = re.compile(r"\{\{[A-Z][A-Z_]*\}\}")
 
 

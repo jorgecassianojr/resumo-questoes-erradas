@@ -84,6 +84,13 @@ class _Texto:
     texto: str
     na_regra: bool = False
     no_anexo: bool = False
+    sem_codigo: str | None = None  # o texto sem o que está em <code>; None = igual a `texto`
+
+    @property
+    def para_termos(self) -> str:
+        """Onde se procuram os termos proibidos: nome de tabela, coluna ou função em <code> é conteúdo da
+        questão (`cod_professor`), não origem."""
+        return self.texto if self.sem_codigo is None else self.sem_codigo
 
 
 @dataclass
@@ -98,12 +105,15 @@ def _normalizar(texto: str) -> str:
     return re.sub(r"\s+", " ", texto).strip()
 
 
-def _texto(no: Tag) -> str:
+def _texto(no: Tag, sem_codigo: bool = False) -> str:
     """Texto visível de `no` para procurar termos: sem o que está em <script>/<style>, com um espaço entre
-    os pedaços de texto (células e itens vizinhos não se grudam) e espaços normalizados."""
+    os pedaços de texto (células e itens vizinhos não se grudam) e espaços normalizados. Com `sem_codigo`,
+    também sem o que está dentro de <code>."""
     if no.name in ("script", "style"):
         return ""
-    return _ESPACO_ANTES_DE_PONTUACAO.sub(r"\1", _normalizar(" ".join(no.stripped_strings)))
+    pedacos = (s.strip() for s in no.find_all(string=True)
+               if type(s) is NavigableString and not (sem_codigo and s.find_parent("code")))
+    return _ESPACO_ANTES_DE_PONTUACAO.sub(r"\1", _normalizar(" ".join(p for p in pedacos if p)))
 
 
 def _comprimento(no: Tag) -> int:
@@ -174,7 +184,8 @@ def _textos_do_conteudo(conteudo: Tag) -> list[_Texto]:
     for rotulo, no in _filhos_rotulados(conteudo):
         no_anexo = rotulo == "anexo"
         if isinstance(no, Tag):
-            textos.append(_Texto(rotulo, _texto(no), "box-regra" in no.get("class", []), no_anexo))
+            textos.append(_Texto(rotulo, _texto(no), "box-regra" in no.get("class", []), no_anexo,
+                                 _texto(no, sem_codigo=True) if no.find("code") else None))
         elif type(no) is NavigableString and no.strip():
             textos.append(_Texto(rotulo, _normalizar(no), no_anexo=no_anexo))
     return textos
@@ -200,23 +211,25 @@ def _blocos(regioes: list[tuple[str | None, Tag]], assuntos: dict[str, dict]) ->
 
 def _termos_do_texto(t: _Texto) -> tuple[list[str], list[str]]:
     """(falhas, avisos) de termos de um texto. Um achado dentro de outro maior ("professor" em "comentário
-    do professor") conta uma vez só. O anexo de divergências fica fora: cita a origem de propósito."""
+    do professor") conta uma vez só. O anexo de divergências fica fora: cita a origem de propósito; o que está em <code> também (é nome
+    que vem do código da questão)."""
     if t.no_anexo:
         return [], []
-    literal =[m.span() for m in _ASPAS.finditer(t.texto)] if t.na_regra else []
-    achados = [(m.start(), m.end(), nome) for nome, padrao in _PADROES_TERMOS for m in padrao.finditer(t.texto)]
+    texto = t.para_termos
+    literal =[m.span() for m in _ASPAS.finditer(texto)] if t.na_regra else []
+    achados = [(m.start(), m.end(), nome) for nome, padrao in _PADROES_TERMOS for m in padrao.finditer(texto)]
     achados = [a for a in achados if not any(b != a and b[0] <= a[0] and a[1] <= b[1] for b in achados)]
     falhas, avisos = [], []
     for inicio, fim, nome in achados:
-        trecho = _trecho(t.texto, inicio, fim)
+        trecho = _trecho(texto, inicio, fim)
         if nome in TERMOS_DE_ORIGEM and any(a <= inicio and fim <= b for a, b in literal):
             avisos.append(_com_rotulo(t.rotulo, f'termo de origem "{nome}" em texto literal da regra '
                                                 f'(confira se é o texto da lei): {trecho}'))
         else:
             falhas.append(_com_rotulo(t.rotulo, f'termo proibido "{nome}": {trecho}'))
     avisos += [_com_rotulo(t.rotulo, f'termo "{nome}" (só como conteúdo, ex.: comentário de código; '
-                                     f'nunca como origem): {_trecho(t.texto, m.start(), m.end())}')
-               for nome, padrao in _PADROES_AVISO for m in padrao.finditer(t.texto)]
+                                     f'nunca como origem): {_trecho(texto, m.start(), m.end())}')
+               for nome, padrao in _PADROES_AVISO for m in padrao.finditer(texto)]
     return falhas, avisos
 
 

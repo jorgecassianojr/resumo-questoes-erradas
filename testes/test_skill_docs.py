@@ -146,6 +146,7 @@ def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_
         "- Onde: resposta oficial da questão E3 · Diz: a E3 diz x · Vale: y · Fonte: gov.br/sped\n"
         "- Onde: regra mudou (questão E4) · Diz: a E3 e a E4 dizem x · Vale: y · Fonte: Lei 9.784/1999, art. 54\n"
         "- Onde: comentário da questão E3 · Diz: x · Vale: y · Fonte: Manual do Autor, 3ª ed., cap. 4, p. 120\n"
+        "- Onde: comentário da questão E3 · Diz: x · Vale: y · Fonte: conhecimento consolidado; ver E4\n"
         "- Nenhuma. (as demais notas conferem)\n"
         "- linha sem o formato\n## Outra seção\n- Onde: fora · Diz: x · Vale: y · Fonte: z\n", encoding="utf-8")
     (trabalho_exemplo / "dossies" / "a2-2.md").write_text("# 2.2 y (a2-2)\n## Divergências e regra mudou\nNenhuma.\n",
@@ -157,6 +158,7 @@ def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_
     # No anexo, a fonte é só norma e dispositivo (pedido do usuário, 2026-10-30): URL, domínio ou caminho volta ao dossiê.
     assert p.stdout.count("FONTE COM ENDEREÇO (a2-1)") == 3
     assert p.stdout.count("FONTE A CONFERIR (a2-1)") == 1  # livro, capítulo e página: aviso, e a linha entra
+    assert p.stdout.count("FONTE COM QUESTÃO (a2-1)") == 1  # id interno na fonte: volta ao dossiê (2026-11-18)
     dados = json.loads((trabalho_exemplo / "divergencias.json").read_text(encoding="utf-8"))
     assert [d["onde"] for d in dados][:2] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
                                               "comentário da questão Q3 (TEC 2156818)"]

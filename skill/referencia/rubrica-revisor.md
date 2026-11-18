@@ -17,6 +17,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 ## Ajuste — o orquestrador corrige por localizar e substituir
 
 - Termo proibido (banca, órgão, ano, número de questão, cursinho ou plataforma, "professor", "comentário", "gabarito", "enunciado", "julgue o item", autor como fonte, dado pessoal). Exceções que o `verificar.py` só avisa e você julga: "professor", "gabarito" e "enunciado" dentro da transcrição literal entre aspas da "Regra que decide" (é o texto da lei: fica) e "comentário" usado como conteúdo, como o comentário de código em TI (fica). Quando o aviso aponta a origem da informação, é ajuste.
+- Código da questão renomeado ou adaptado (tabela, coluna, função ou comando diferente do que a questão traz): ajuste, devolvendo o nome original em `<code>`. Palavra proibida dentro de `<code>` não é termo proibido.
 - Exceção ou ressalva sem `<span class="excecao">`.
 - "Por quê" ausente ou longo (mais de duas frases).
 - Matador que é pergunta ou tem mais de uma linha.

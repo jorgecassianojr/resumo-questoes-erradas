@@ -8,7 +8,8 @@ from types import SimpleNamespace
 import pytest
 
 from montar import montar
-from verificar import Falha, chrome_mais_novo, conferir_console, conferir_rede, contar_paginas, main
+from verificar import (TIMEOUT_MS, Falha, bloco_para_olhar, chrome_mais_novo, conferir_console, conferir_rede,
+                       contar_paginas, main, tempo_da_captura)
 
 SCRIPT = Path(__file__).resolve().parent.parent / "skill" / "scripts" / "verificar.py"
 TESTES_INTERATIVOS = ["busca", "marcador", "retomada", "checklist", "impressao", "sem rede", "sem erro de console"]
@@ -43,7 +44,8 @@ def test_verificar_exemplo_passa(trabalho_montado):
     p = rodar_verificar(trabalho_montado / "resumo.html", trabalho_montado / "plano.json")
     assert p.returncode == 0, p.stdout + p.stderr
     assert "RESULTADO: 0 falha(s)" in p.stdout
-    for f in ["tela-375.png", "tela-820.png", "tela-1440.png", "resumo.pdf"]:
+    for f in ["tela-375.png", "tela-820.png", "tela-1440.png", "resumo.pdf",
+              "perto-capa.png", "perto-bloco.png", "perto-vespera.png", "perto-bloco-375.png"]:
         assert (trabalho_montado / "_verif" / f).stat().st_size > 0
 
 
@@ -126,3 +128,19 @@ def test_cli_sem_argumentos_e_arquivo_inexistente(tmp_path, capsys):
     assert main([]) == 1 and capsys.readouterr().err.startswith("ERRO: ")
     assert main([str(tmp_path / "nao-existe.html"), str(tmp_path / "plano.json")]) == 1
     assert capsys.readouterr().err.startswith("ERRO: ")
+
+
+def test_tempo_da_captura_cresce_com_as_paginas():
+    assert tempo_da_captura(0) == TIMEOUT_MS
+    assert tempo_da_captura(128) > 10 * TIMEOUT_MS  # 128 páginas estouravam os 10 s fixos
+    assert tempo_da_captura(-1) == TIMEOUT_MS
+
+
+def _plano_de(*assuntos):
+    return {"disciplinas": [{"temas": [{"assuntos": [{"id": i, "peso": p, "itens": n} for i, p, n in assuntos]}]}]}
+
+
+def test_bloco_para_olhar_e_o_primeiro_de_peso_3_ou_o_de_mais_itens():
+    assert bloco_para_olhar(_plano_de(("a1-1", 2, 2), ("a1-2", 3, 3), ("a2-1", 3, 5))) == "a1-2"
+    assert bloco_para_olhar(_plano_de(("a1-1", 1, 1), ("a1-2", 2, 2))) == "a1-2"
+    assert bloco_para_olhar({"disciplinas": []}) is None

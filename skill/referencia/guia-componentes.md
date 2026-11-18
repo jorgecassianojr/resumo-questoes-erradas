@@ -189,11 +189,12 @@ Os componentes 8 e 9 entram em qualquer peso quando o conteúdo pede. O número 
 | Marca | HTML | Quando |
 |---|---|---|
 | Trocado → correto | `<s class="trocado">…</s> <span class="certo">(…)</span>` | No cartão (e em "Não confunda", se ajudar). O riscado sempre seguido do correto. |
-| Negação | `<span class="neg">não</span>` | **Automática: não escreva.** O `montar.py` marca toda palavra inteira não, nunca, jamais, nem, nenhum e nenhuma (qualquer caixa) nos nós de texto dos blocos e da véspera. Ficam de fora `h2`, `h3`, `h4`, legenda (`caption`), cabeçalho de tabela (`thead`), etiquetas (`.chip`), títulos de caixa (`.box-t`), `.tema-titulo`, `.vgrupo`, `s.trocado`, `.certo` e o que já é `.neg`. Capa, mapa e sumário não recebem a marca. |
+| Negação | `<span class="neg">não</span>` | **Automática: não escreva a marca, mas escreva a palavra.** "Não", "nunca" e "nem" entram normalmente no texto; nunca troque o "não" por "deixa de" ou outro rodeio, que muda o sentido. O `montar.py` marca toda palavra inteira não, nunca, jamais, nem, nenhum e nenhuma (qualquer caixa) nos nós de texto dos blocos e da véspera. Ficam de fora `h2`, `h3`, `h4`, legenda (`caption`), cabeçalho de tabela (`thead`), etiquetas (`.chip`), títulos de caixa (`.box-t`), `.tema-titulo`, `.vgrupo`, `s.trocado`, `.certo`, `code` e o que já é `.neg`. Capa, mapa e sumário não recebem a marca. |
 | Exceção | `<span class="excecao">…</span>` | Toda exceção ou ressalva: "salvo…", "exceto…", "ressalvado…", "a não ser que…", "mas também…", listas de exceções. Quem marca é o redator. |
 | Por quê | `<p class="porque"><b>Por quê</b>…</p>` | Um por item do cartão, logo abaixo da afirmação. |
 | Destaque | `<span class="destaque">…</span>` | A ideia-chave (com moderação: uma ou duas por bloco). |
 | Palavra decisiva em texto literal | `<mark>…</mark>` | Só dentro de transcrição de lei ou súmula. |
+| Código da questão | `<code>…</code>` | Nome que vem do código ou do comando da questão (tabela, coluna, função, parâmetro, comando): escrito **exatamente como na questão**, nunca renomeado. Dentro de `<code>` a verificação não procura termo proibido (`cod_professor` é conteúdo) e a negação não é marcada. Só para código: prosa nunca vai em `<code>`. |
 
 Fora isso, use só `<strong>` para os termos que puxam a linha. Não use `<em>`, `<u>`, `<b>` (exceto no "Por quê") nem cores próprias.
 

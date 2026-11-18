@@ -339,7 +339,7 @@ EOF
 - texto marcado NÃO VERIFICADO (nem na pasta de leis nem online): vai parafraseado e entra nas pendências da entrega;
 - linha `PDF não lido: <caminho> — <motivo>` ou `PDF não lido (parcial): <caminho> — páginas N–M` na seção "Das pastas": anote-a para a entrega (o usuário pode trocar o PDF por uma versão com texto, ou tirar a senha, e pedir de novo).
 
-**3.3 Divergências.** O comando junta as linhas `- Onde: … · Diz: … · Vale: … · Fonte: …` dos dossiês em `{DIR_TRABALHO}\divergencias.json`, que o `montar.py` transforma no anexo. Ele troca o caminho da nota por "apelido · caminho dentro da pasta" e o id interno da questão (E16) pelo número dela no caderno e no TEC. Linha `FORA DO FORMATO`: acerte-a no dossiê e rode de novo. Linha `FONTE COM ENDEREÇO`: no anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item); troque a URL, o domínio ou o caminho no dossiê e rode de novo. Linha `FONTE A CONFERIR` (a linha entra no arquivo mesmo assim): a fonte parece livro ou autor (capítulo, página, editora, ano entre parênteses); tire o nome do autor e troque o livro por "conhecimento consolidado", mantendo norma, documento oficial e artigo original. A linha `- Nenhuma.` com traço é ignorada. Depois, leia o arquivo: junte a mesma divergência repetida em dois assuntos (fica no de maior impacto) e acrescente, no mesmo formato, a que só você viu (no plano ou no diagnóstico). Nenhuma divergência: o arquivo fica com `[]` e o resumo sai sem anexo.
+**3.3 Divergências.** O comando junta as linhas `- Onde: … · Diz: … · Vale: … · Fonte: …` dos dossiês em `{DIR_TRABALHO}\divergencias.json`, que o `montar.py` transforma no anexo. Ele troca o caminho da nota por "apelido · caminho dentro da pasta" e o id interno da questão (E16) pelo número dela no caderno e no TEC. Linha `FORA DO FORMATO`: acerte-a no dossiê e rode de novo. Linha `FONTE COM ENDEREÇO`: no anexo, a fonte é só a norma e o dispositivo (ou o documento oficial e o item); troque a URL, o domínio ou o caminho no dossiê e rode de novo. Linha `FONTE COM QUESTÃO`: a fonte cita uma questão pelo id interno (E14); questão não é fonte: troque-a no dossiê pela norma, pelo documento oficial ou por "conhecimento consolidado" e rode de novo. Linha `FONTE A CONFERIR` (a linha entra no arquivo mesmo assim): a fonte parece livro ou autor (capítulo, página, editora, ano entre parênteses); tire o nome do autor e troque o livro por "conhecimento consolidado", mantendo norma, documento oficial e artigo original. A linha `- Nenhuma.` com traço é ignorada. Depois, leia o arquivo: junte a mesma divergência repetida em dois assuntos (fica no de maior impacto) e acrescente, no mesmo formato, a que só você viu (no plano ou no diagnóstico). Nenhuma divergência: o arquivo fica com `[]` e o resumo sai sem anexo.
 
 ```bash
 python - "{DIR_TRABALHO}" "{DIR_SKILL}" <<'EOF'
@@ -352,6 +352,7 @@ linha_ok = re.compile(r"^- Onde:\s*(.+?)\s*·\s*Diz:\s*(.+?)\s*·\s*Vale:\s*(.+?
 endereco = re.compile(r"https?://|www\.|\b[A-Za-z]:[/" + chr(92) * 2 + r"]|\b[\w-]+\.(?:gov|jus|leg|mp|com|org|net|edu)\b|\.br\b", re.I)  # URL, domínio ou caminho (D:\ ou D:/)
 livro = re.compile(r"\bcap\.|\bcapítulo\b|\bpp?\.\s*\d|\bet al\b|\beditora\b|\bISBN\b|\(\d{4}\)", re.I)  # livro ou autor: a fonte é norma ou documento oficial
 nenhuma = re.compile(r"^- Nenhuma?\b", re.I)  # "- Nenhuma." com traço: seção sem divergência
+id_interno = re.compile(r"\b[ED]\d+\b")  # questão citada como fonte: a fonte é norma ou documento oficial
 def questao(m):
     q = questoes.get(m[0])
     return f'{q.get("numero") or m[0]} (TEC {q["tec_id"]})' if q and q.get("tec_id") else m[0]
@@ -375,6 +376,9 @@ for dossie in sorted((trab / "dossies").glob("a*.md")):
             continue
         if endereco.search(m[4]):
             print(f"FONTE COM ENDEREÇO ({dossie.stem}): {linha.strip()}")
+            continue
+        if id_interno.search(m[4]):
+            print(f"FONTE COM QUESTÃO ({dossie.stem}): {linha.strip()}")
             continue
         if livro.search(m[4]):
             print(f"FONTE A CONFERIR ({dossie.stem}): {linha.strip()}")
@@ -400,9 +404,9 @@ python "{DIR_SKILL}\scripts\verificar.py" "{DIR_TRABALHO}\resumo.html" "{DIR_TRA
 ```
 
 - `montar.py` grava `resumo.html`: confere a cobertura (toda questão em algum `data-q`), os blocos × plano e os placeholders; aplica a negação em vermelho; reescreve o contador de cada bloco a partir do plano; gera capa, mapa, sumário, a Véspera da prova e, se o `divergencias.json` tiver itens, o anexo "Divergências apontadas". `ERRO:` → corrija os fragmentos (ou o plano, ou o `divergencias.json`) e rode de novo.
-- `verificar.py` imprime `FALHA:`, `AVISO:` e `OK:` e termina com `RESULTADO: …`; grava `_verif\tela-375.png`, `tela-820.png`, `tela-1440.png` e `resumo.pdf`. Corrija sempre nos fragmentos, nunca no `resumo.html` (ele é refeito a cada montagem), e repita até `0 falha(s)`.
+- `verificar.py` imprime `FALHA:`, `AVISO:` e `OK:` e termina com `RESULTADO: …`; grava `_verif\tela-375.png`, `tela-820.png`, `tela-1440.png`, `resumo.pdf` e as telas de perto `perto-capa.png`, `perto-bloco.png` (o primeiro bloco ●●●; sem ●●●, o de mais itens), `perto-vespera.png`, `perto-anexo.png` (se houver anexo) e `perto-bloco-375.png`. O tempo da captura da página inteira cresce com o número de páginas. Corrija sempre nos fragmentos, nunca no `resumo.html` (ele é refeito a cada montagem), e repita até `0 falha(s)`.
 - Avisos de parágrafo longo, comparativa curta e preâmbulo: corrija você mesmo. **Queda de densidade** no último terço = blocos finais mais rasos: o redator desses grupos de novo, com o aviso em `{REPROVACAO}`.
-- **Abra e olhe** as três telas (Read). Em documento longo a tela inteira sai reduzida; para ver de perto, leia `_verif\resumo.pdf` com Read, que mostra as páginas de PDF de até 10 páginas. Acima disso, o visual fica com as telas, e o texto de páginas escolhidas sai com `python "{DIR_SKILL}\scripts\ler_pdf.py" "{DIR_TRABALHO}\_verif\resumo.pdf" --paginas 1-3`. Confira: capa com o título do tipo certo, mapa, um bloco ●●● com riscado e correto, negação em vermelho, exceção grifada e "Por quê" azul, a véspera em checklist, o botão "Só o essencial" na barra, e 375 px sem rolagem lateral.
+- **Abra e olhe** as telas de perto (Read em cada `perto-*.png`): elas mostram um trecho em tamanho de leitura. As três telas da página inteira servem para o conjunto (em documento longo saem reduzidas). O `_verif\resumo.pdf` abre no Read só onde houver o `pdftoppm`; o texto de páginas escolhidas sai com `python "{DIR_SKILL}\scripts\ler_pdf.py" "{DIR_TRABALHO}\_verif\resumo.pdf" --paginas 1-3`. Confira: capa com o título do tipo certo, mapa, um bloco ●●● com riscado e correto, negação em vermelho, exceção grifada e "Por quê" azul, a véspera em checklist, o botão "Só o essencial" na barra, e 375 px sem rolagem lateral.
 
 ### Etapa 6 — Revisão de qualidade (paralelo, até 2 rodadas)
 
@@ -467,7 +471,18 @@ print(f"{len(novos)} defeito(s) novo(s) na memória; {len(memoria['defeitos_das_
 EOF
 ```
 
-Depois, a mensagem da seção "Entrega", que encerra a execução. O diretório de trabalho fica em `%TEMP%`, para depuração.
+**7.3 Limpeza** (regra do usuário). Depois de entregue o arquivo e gravada a memória, apague o que não serve mais para as próximas sessões:
+
+```
+python "{DIR_SKILL}\scripts\limpar.py" "{DIR_TRABALHO}" "<caminho do arquivo final entregue>"
+```
+
+- O script só mexe em `%TEMP%\resumo-questoes-erradas`: apaga inteiros os diretórios de trabalho das execuções anteriores e, no desta, as telas e o PDF de verificação, os prompts gerados, os lotes e as imagens de entrada, as cópias cruas das fontes e os scripts de apoio que você gravou lá.
+- Fica no diretório desta execução o que permite ajustar o resumo e montá-lo de novo (questões, plano, config, divergências, diagnósticos, dossiês, fragmentos, revisão e o `resumo.html`); a execução seguinte o apaga.
+- O export, o resumo entregue, as pastas consultadas, a memória e o projeto não são tocados. `ERRO:` (o resumo entregue não existe, ou a pasta não é um diretório de trabalho): não apague nada à mão; diga na entrega.
+- Arquivos que você criou fora do diretório de trabalho durante a execução (scripts ou rascunhos no scratchpad da sessão, por exemplo): apague-os também. Nunca apague nada na pasta do export, nas pastas consultadas nem no projeto.
+
+Por último, a mensagem da seção "Entrega", que encerra a execução.
 
 ## Escala
 
@@ -498,6 +513,7 @@ Mensagem curta ao usuário:
 - o que no export limitou o diagnóstico (resposta deduzida, ME só com duas alternativas, imagem só por link, comentário cortado), com a sugestão para a extensão do usuário (`C:\Claude-Code\extensao-tec`), registrada em `C:\Claude-Code\resumo-questoes-erradas\docs\sugestoes-extensao.md` (regra do usuário);
 - a memória: quantos defeitos das pastas entraram nela nesta execução (comando 7.2), quais saíram por terem sido corrigidos e quais decisões do aluno foram aplicadas sem perguntar;
 - os PDFs das pastas que não puderam ser lidos, inteiros ou em parte (caminho e motivo ou páginas, das linhas "PDF não lido" dos dossiês);
+- a limpeza (7.3): quantos itens foram apagados e quanto espaço foi liberado, ou o `ERRO:` que a impediu;
 - uma frase lembrando que a busca (tecla `/`), o marcador (tecla `M`), o modo "Só o essencial" (tecla `E`: só o cartão, a regra e os matadores de cada assunto; outro clique mostra tudo), a retomada e o checklist da véspera funcionam no arquivo aberto no navegador (não em janela anônima) e que o botão **PDF A4** imprime paginado.
 
 ## Campos dos prompts

@@ -614,3 +614,26 @@ def test_documento_gerado_por_fabricar_trabalho_so_falha_nos_minimos(tmp_path, d
     r = checar(html, plano)
     assert r.falhas and all("abaixo do mínimo" in f for f in r.falhas)
     assert len(r.falhas) == 40 and r.avisos == []
+
+
+# --- código da questão em <code> -------------------------------------------------------
+
+def test_nome_de_codigo_em_code_nao_e_termo_proibido(html_ok, plano_ok):
+    html = html_ok.replace("<li><strong>Vinculados</strong>",
+                           "<li><strong>Chave</strong>: <code>cod_professor</code> liga <code>professores</code> a "
+                           "<code>-- comentário</code>.</li><li><strong>Vinculados</strong>", 1)
+    r = checar(html, plano_ok)
+    assert r.falhas == [] and not _tem(r.avisos, '"comentário"')
+
+
+def test_termo_proibido_fora_do_code_continua_falha(html_ok, plano_ok):
+    html = html_ok.replace("<li><strong>Vinculados</strong>",
+                           "<li>O professor usa <code>cod_professor</code>.</li><li><strong>Vinculados</strong>", 1)
+    falhas = [f for f in checar(html, plano_ok).falhas if '"professor"' in f]
+    assert len(falhas) == 1 and "O professor usa" in falhas[0]
+
+
+def test_dado_pessoal_em_code_continua_falha(html_ok, plano_ok):
+    html = html_ok.replace("<li><strong>Vinculados</strong>",
+                           "<li><code>fulano@exemplo.com</code></li><li><strong>Vinculados</strong>", 1)
+    assert _tem(checar(html, plano_ok).falhas, "e-mail")

@@ -4,7 +4,7 @@ Uso: python verificar.py <resumo.html> <plano.json>
 
 Roda `checar` (checagens.py) e depois abre o arquivo por `file://` no Chromium (Playwright síncrono):
 busca, marcador, retomada, checklist, impressão, rede e console. Grava em `<pasta do html>/_verif/` as
-telas de 375, 820 e 1440 px e o `resumo.pdf` (A4); a contagem de páginas só informa.
+telas de 375, 820 e 1440 px, as telas de perto (`perto-*.png`) e o `resumo.pdf` (A4); a contagem de páginas só informa.
 Saída: linhas `FALHA: …`, `AVISO: …` e `OK: …`, e por fim `RESULTADO: …`. Código 1 se houver falha.
 """
 import json
@@ -23,6 +23,8 @@ from checagens import checar  # noqa: E402
 TELAS = ((375, 812), (820, 1180), (1440, 900))
 LARGURA_PADRAO, ALTURA_PADRAO = 1440, 900
 TIMEOUT_MS = 10_000
+MS_POR_PAGINA = 1_000  # a captura da página inteira demora com o tamanho do documento
+JANELA_DE_PERTO = (1280, 1400)  # telas de perto: um trecho em tamanho de leitura, para conferir o visual
 MAX_CITADOS = 5  # quantos endereços ou erros aparecem numa linha de FALHA
 FRACAO_RETOMADA = 0.6
 
@@ -271,9 +273,40 @@ TESTES_INTERATIVOS = (("busca", teste_busca), ("marcador", teste_marcador), ("re
 
 # --- telas, PDF e o que as páginas aprontaram ----------------------------------------------------------------
 
-def gravar_tela(sessao: Sessao, pasta: Path, largura: int, altura: int) -> None:
+def tempo_da_captura(paginas: int) -> int:
+    """Milissegundos para capturar a página inteira: o padrão mais um tanto por página A4 do documento."""
+    return TIMEOUT_MS + MS_POR_PAGINA * max(paginas, 0)
+
+
+def gravar_tela(sessao: Sessao, pasta: Path, largura: int, altura: int, paginas: int = 0) -> None:
     with sessao.pagina(largura, altura) as pagina:
-        pagina.screenshot(path=str(pasta / f"tela-{largura}.png"), full_page=True)
+        pagina.screenshot(path=str(pasta / f"tela-{largura}.png"), full_page=True, timeout=tempo_da_captura(paginas))
+
+
+def bloco_para_olhar(plano: dict) -> str | None:
+    """Id do bloco das telas de perto: o primeiro de peso 3; sem nenhum, o de mais itens."""
+    assuntos = [a for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]]
+    if not assuntos:
+        return None
+    return next((a["id"] for a in assuntos if a["peso"] == 3), max(assuntos, key=lambda a: a["itens"])["id"])
+
+
+_ROLAR_ATE = "id => { const el = document.getElementById(id); if (el) el.scrollIntoView(); return !!el }"
+
+
+def gravar_telas_de_perto(sessao: Sessao, plano: dict, pasta: Path) -> None:
+    """Grava `perto-*.png`: capa, um bloco, a véspera e o anexo (se houver) em tamanho de leitura, e o mesmo
+    bloco em 375 px. A tela da página inteira sai reduzida demais para conferir as marcas de leitura."""
+    bloco = bloco_para_olhar(plano)
+    alvos = (("capa", None), ("bloco", bloco), ("vespera", "parte-vespera"), ("anexo", "parte-divergencias"))
+    with sessao.pagina(*JANELA_DE_PERTO) as pagina:
+        for nome, id_ in alvos:
+            if nome == "capa" or (id_ and pagina.evaluate(_ROLAR_ATE, id_)):
+                pagina.screenshot(path=str(pasta / f"perto-{nome}.png"))
+    if bloco:
+        with sessao.pagina(*TELAS[0]) as pagina:
+            if pagina.evaluate(_ROLAR_ATE, bloco):
+                pagina.screenshot(path=str(pasta / f"perto-bloco-{TELAS[0][0]}.png"))
 
 
 def contar_paginas(pdf: bytes) -> int:
@@ -302,12 +335,13 @@ def rodar_no_navegador(sessao: Sessao, plano: dict, pasta: Path, relato: Relato)
     """Testes, telas e PDF; por último o que as páginas fizeram sem querer. Devolve as páginas A4 (0 se o PDF falhar)."""
     for nome, teste in TESTES_INTERATIVOS:
         relato.executar(nome, teste, sessao, plano)
-    for largura, altura in TELAS:
-        relato.executar(f"tela {largura}", gravar_tela, sessao, pasta, largura, altura, silencioso=True)
-    paginas = relato.executar("pdf", gravar_pdf, sessao, pasta, silencioso=True)
+    paginas = relato.executar("pdf", gravar_pdf, sessao, pasta, silencioso=True) or 0
+    for largura, altura in TELAS:  # depois do PDF: o tempo da captura cresce com o número de páginas
+        relato.executar(f"tela {largura}", gravar_tela, sessao, pasta, largura, altura, paginas, silencioso=True)
+    relato.executar("telas de perto", gravar_telas_de_perto, sessao, plano, pasta, silencioso=True)
     relato.executar("sem rede", conferir_rede, sessao)
     relato.executar("sem erro de console", conferir_console, sessao)
-    return paginas or 0
+    return paginas
 
 
 def verificar_no_navegador(html: Path, plano: dict, pasta: Path, relato: Relato) -> int:

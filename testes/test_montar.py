@@ -136,6 +136,7 @@ def test_aplicar_negacao_preserva_a_caixa_e_cobre_todas_as_palavras():
     '<p><span class="certo">(não pode)</span></p>',
     '<p><s class="trocado">não pode</s></p>',
     '<p><span class="neg">não</span></p>',
+    '<p><code>SELECT nome FROM t WHERE nem IS NULL</code></p>',
 ])
 def test_aplicar_negacao_respeita_as_exclusoes(html):
     assert aplicar_negacao(html) == html
