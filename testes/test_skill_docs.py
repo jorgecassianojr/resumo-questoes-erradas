@@ -201,6 +201,26 @@ def test_comando_7_2_guarda_na_memoria_so_os_defeitos_das_pastas_e_sem_repetir(d
     assert len(gravado["decisoes_do_aluno"]) == 1  # as decisões ficam como estavam
 
 
+def test_comando_7_2_nao_regrava_defeito_de_arquivo_ja_conhecido_com_outra_redacao(dir_skill, tmp_path):
+    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**7.2 Memória.**")
+    fixa = json.loads((dir_skill / "pastas-fixas.json").read_text(encoding="utf-8"))[0]["apelido"]
+    memoria = tmp_path / "memoria.json"
+    conhecido = {"onde": f"{fixa} · Direito/Nota.md", "diz": "dez anos", "vale": "cinco anos", "fonte": "Lei X, art. 1º",
+                 "visto_em": "2026-11-08"}
+    memoria.write_text(json.dumps({"defeitos_das_pastas": [conhecido], "decisoes_do_aluno": []}, ensure_ascii=False),
+                       encoding="utf-8")
+    (tmp_path / "divergencias.json").write_text(json.dumps([
+        {"assunto": "a1-1", "onde": f"{fixa} · Direito/Nota.md", "diz": "o prazo é de dez anos", "vale": "cinco anos",
+         "fonte": "Lei X, art. 1º"},
+        {"assunto": "a1-2", "onde": f"{fixa} · Direito/Outra.md", "diz": "x", "vale": "y", "fonte": "Lei X, art. 2º"}],
+        ensure_ascii=False), encoding="utf-8")
+    p = _rodar(codigo, tmp_path, dir_skill, memoria)
+    assert p.returncode == 0 and "1 defeito(s) novo(s)" in p.stdout, p.stderr + p.stdout
+    assert f"ARQUIVO JÁ NA MEMÓRIA: {fixa} · Direito/Nota.md | o prazo é de dez anos" in p.stdout
+    gravado = json.loads(memoria.read_text(encoding="utf-8"))["defeitos_das_pastas"]
+    assert [d["onde"] for d in gravado] == [f"{fixa} · Direito/Nota.md", f"{fixa} · Direito/Outra.md"]
+
+
 def test_pesquisa_e_diagnostico_apontam_as_divergencias(dir_skill):
     p = _prompts(dir_skill)  # o prompt da pesquisa tem linhas "## " do modelo de dossiê: corta pelo agente seguinte
     diagnostico = p[p.index("## Agente: Diagnóstico"):p.index("## Agente: Pesquisa")]

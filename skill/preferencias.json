@@ -2,8 +2,8 @@
   "agentes": {
     "diagnostico": {"modelo": "fable", "esforco": "medium"},
     "pesquisa": {"modelo": "opus", "esforco": "high"},
-    "redacao": {"modelo": "opus", "esforco": "xhigh"},
+    "redacao": {"modelo": "opus", "esforco": "high"},
     "revisao": {"modelo": "fable", "esforco": "medium"}
   },
-  "data": "2026-11-12"
+  "data": "2026-11-18"
 }

@@ -475,6 +475,671 @@
       "vale": "a posição cobrada é a de que o imposto incide na instituição e a extinção do fideicomisso não sofre ITCMD, consolide-se a propriedade no fiduciário ou no fideicomissário; a leitura da nota é defensável, mas não é a cobrada e precisa de ressalva",
       "fonte": "LC 227/2026, art. 150, IV, e art. 151, I, d",
       "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Princípio de granularidade em SOA.md",
+      "diz": "\"Granularidade não é um desses princípios\", sem avisar que a posição cobrada a trata como princípio da SOA",
+      "vale": "as duas classificações estão em uso; a nota precisa ressalvar que, na cobrada, granularidade é princípio (tamanho e escopo do serviço)",
+      "fonte": "documentação do fabricante sobre SOA, seção \"princípios básicos\"; conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Web services em questão de concurso.md",
+      "diz": "o erro do item está em “redes distintas”, e “a parte cliente-servidor não é o centro do problema” (o web service funciona de fato como consumidor-cliente e provedor-servidor)",
+      "vale": "na posição cobrada (explicação da questão), o erro é rotular o web service de aplicação especializada cliente-servidor; “redes distintas” também não é requisito, mas não é o centro da resposta",
+      "fonte": "explicação oficial da questão; W3C, Web Services Architecture, seção 1.4 (“over a network”)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Questão REST e RESTful.md",
+      "diz": "apresenta como classificação da RFC 9110 os seguros “GET, HEAD, OPTIONS” e os idempotentes “os seguros, mais PUT e DELETE”, sem o TRACE",
+      "vale": "os seguros são GET, HEAD, OPTIONS e TRACE; os idempotentes, esses mais PUT e DELETE",
+      "fonte": "RFC 9110, seções 9.2.1 e 9.2.2",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre REST e RESTful.md",
+      "diz": "no resumo, “Métodos seguros (GET, HEAD, OPTIONS)” e “Métodos idempotentes (GET, PUT, DELETE)”, contrariando a lista completa que a própria nota dá antes",
+      "vale": "seguros: GET, HEAD, OPTIONS e TRACE; idempotentes: os seguros, mais PUT e DELETE",
+      "fonte": "RFC 9110, seções 9.2.1 e 9.2.2",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Interoperabilidade de dados e protocolos.md",
+      "diz": "no primeiro bloco, “Interoperabilidade de dados (ou semântica)”, como se fossem sinônimos; adiante, a própria nota divide a de dados em sintática e semântica",
+      "vale": "a interoperabilidade de dados abrange a estrutural (sintática) e a semântica; igualá-la à semântica induz a erro em item que cobre a sintática",
+      "fonte": "conhecimento consolidado (classificação em quatro níveis: estrutural e semântica como níveis distintos)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Mensageria e ORB em nuvem.md",
+      "diz": "num trecho, que a mensageria \"não é um padrão de arquitetura de software\" e é \"técnica de troca de mensagens\"; noutro, que é \"um padrão de arquitetura utilizado em sistemas distribuídos\"",
+      "vale": "mensageria é estilo ou mecanismo de comunicação (middleware orientado a mensagens) usado pelas arquiteturas, não uma arquitetura voltada à nuvem; a nota precisa escolher uma leitura",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Mensageria e ORB em nuvem.md",
+      "diz": "nos destaques do topo, que \"o intermediário entre cliente e provedor de nuvem pode fornecer IaaS e PaaS\"; adiante, que quem provê IaaS, PaaS e SaaS é o provedor e o broker não é fornecedor",
+      "vale": "o broker de nuvem intermedeia, agrega e arbitra serviços; quem provê os modelos de serviço é o provedor",
+      "fonte": "NIST SP 500-292 (atores da arquitetura de referência); NIST SP 800-145 (modelos de serviço)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre streams no RabbitMQ.md",
+      "diz": "no trecho do topo, que os streams são persistentes \"por padrão\" e \"podem ser replicados\" usando \"o mecanismo de quorum queues\"",
+      "vale": "os streams são sempre persistentes e sempre replicados, com líder e réplicas próprios do stream (sistema de quórum de réplicas), e não pelo mecanismo das quorum queues; a parte expandida da própria nota já diz isso",
+      "fonte": "documentação oficial do RabbitMQ, Streams (\"What is a Stream\" e \"Leader Election and Failure Handling\")",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/RabbitMQ como message broker.md",
+      "diz": "ao comparar com o Kafka, que o RabbitMQ remove a mensagem depois do ack e que a releitura \"não é o padrão\", sem citar os streams",
+      "vale": "desde a versão 3.9 o RabbitMQ tem streams, com consumo não destrutivo e releitura a partir de qualquer ponto do log; a remoção após o ack vale para as filas clássica e quorum",
+      "fonte": "documentação oficial do RabbitMQ, Streams (\"What is a Stream\" e \"Use Cases for Using Streams\")",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Teorema CAP em NoSQL.md",
+      "diz": "no trecho copiado do topo, que tolerância a partição é o sistema \"pode continuar operando com consistência\", sem ressalva (só a análise do Bloco 3 corrige)",
+      "vale": "o mesmo da linha acima",
+      "fonte": "conhecimento consolidado (formulação do teorema CAP)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Teorema CAP em NoSQL 1.md",
+      "diz": "\"A disponibilidade sacrificada nos sistemas AP leva ao modelo BASE\"",
+      "vale": "o sistema AP sacrifica a consistência forte, e não a disponibilidade; por isso adota a consistência eventual e o modelo BASE",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Teorema CAP em NoSQL 1.md",
+      "diz": "põe o Redis Cluster entre os exemplos de sistema CP",
+      "vale": "a documentação do Redis Cluster diz que ele não garante consistência forte (pode perder escritas já confirmadas); o exemplo induz a erro",
+      "fonte": "documentação oficial do Redis, especificação do Redis Cluster (garantias de consistência)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre Scrum e sprint.md",
+      "diz": "no topo, a correção do item troca \"scrum master\" por \"PRODUCT OWNER\" e mantém \"ao fim de cada ciclo típico de sprint e após a aprovação formal das justificativas … pelos stakeholders\", e afirma que aprovar ou rejeitar os resultados é do Product Owner",
+      "vale": "pronto é o que atende à Definição de Pronto, a qualquer momento da Sprint, sem aprovação formal de stakeholders nem de justificativas de ninguém (como o próprio corpo da nota diz)",
+      "fonte": "Guia do Scrum (nov. 2020), seções Incremento e Definição de Pronto",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Sprint goal e sprint backlog em metodologias ágeis.md",
+      "diz": "a Sprint Planning abre a Sprint e a Sprint Review a encerra",
+      "vale": "a Sprint Review é o penúltimo evento; quem conclui a Sprint é a Sprint Retrospective (a própria nota diz \"penúltimo\" mais adiante)",
+      "fonte": "Guia do Scrum (nov. 2020), seções Sprint Review e Sprint Retrospective",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/BPM centrado na integração.md",
+      "diz": "reproduz, sem ressalva, a frase de que o item \"descreveu o BPM centrado em papéis\"",
+      "vale": "a categoria é \"centrado em documentos\"; não existe tipo \"centrado em papéis\" nessa classificação",
+      "fonte": "conhecimento consolidado (classificação dos fornecedores de BPMS)",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/BPM etapa de garantia de melhoria.md",
+      "diz": "a escolha dos processos prioritários está na etapa Base para o GP",
+      "vale": "\"definição dos processos prioritários e produtos envolvidos\" é resultado da etapa Definição do Processo; a Base cuida de conceitos, macroprocesso, objetivo, produtos e recursos de cada processo e equipes",
+      "fonte": "metodologia de Gerenciamento de Processos em quatro etapas, figura \"Etapas da metodologia e resultados esperados\"",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/BPM etapa de garantia de melhoria.md",
+      "diz": "na tabela \"Paralelo com o ciclo BPM CBOK\", a Análise do Processo corresponde a \"análise e desenho do estado futuro\" (e a Definição, a \"análise e desenho/modelagem do estado atual\")",
+      "vale": "no ciclo do BPM a análise trata do estado atual (AS IS) e o desenho, do estado futuro (TO BE); o paralelo mistura as duas fases e induz ao erro cobrado na Q4 (TEC 3008013)",
+      "fonte": "BPM CBOK 3.0 (áreas de análise e de desenho de processos); conhecimento consolidado",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Obsidian · TI/Questão BPMN símbolos e notação.md",
+      "diz": "na especificação BPMN 2.0 \"são quatro categorias básicas\" de elementos (objetos de fluxo, de conexão, raias e artefatos, com os objetos de dados dentro dos artefatos)",
+      "vale": "na BPMN 2.0 são cinco categorias básicas: objetos de fluxo, dados, objetos de conexão, raias e artefatos (quatro era a divisão da 1.x)",
+      "fonte": "especificação BPMN 2.0.2, seção 7.3",
+      "visto_em": "2026-11-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "traz o Anexo XIV (lista de medicamentos com alíquota zero) sem marca de revogação, e o novo art. 146 só com a nota \"Redação dada pela LC 227/2026\" no § 4º (defeito já registrado na memória; continua)",
+      "vale": "o Anexo XIV foi revogado pela LC 227/2026, que deu nova redação ao art. 146 inteiro (caput e §§ 1º a 4º)",
+      "fonte": "LC 227/2026, art. 181, V, p, e nova redação do art. 146 da LC 214/2025",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Alíquotas zero IBS e CBS.md",
+      "diz": "\"a alíquota zero começa no anexo XII e vai até o XV\" (defeito já registrado na memória; continua)",
+      "vale": "o Anexo XIV foi revogado; a Cesta Básica (Anexo I) também tem alíquota zero; e os Anexos IV, V e VI chegam a zero na compra pública ou de entidade com Cebas",
+      "fonte": "LC 227/2026, art. 181, V, p; LC 214/2025, arts. 125, 144, II, 145, II, e 146, § 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Alíquotas do IBS e CBS.md",
+      "diz": "o único caso em que a compra pública leva a redução de 60% a zero é o dos dispositivos médicos do Anexo IV (defeito já registrado na memória; continua)",
+      "vale": "também dispositivos de acessibilidade do Anexo V, medicamentos registrados na Anvisa e os produtos do Anexo VI, na compra pela administração direta, autarquias, fundações públicas ou entidades com Cebas",
+      "fonte": "LC 214/2025, art. 145, II; art. 146, § 1º, I e II, e § 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 149, II, b e c e o art. 150, § 1º aparecem com as expressões \"severa ou profunda\", \"de nível moderado ou grave\" e \"grau moderado ou grave\", sem nota do julgamento (defeito já registrado na memória; continua; toca a condição do automóvel citada na Q19 (TEC 3501971))",
+      "vale": "essas expressões foram declaradas nulas, com redução de texto, pelo STF em 3/8/2026; o art. 152, II foi declarado constitucional",
+      "fonte": "STF, ADIs 7779 e 7790 (Informativo 1224)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "no art. 125, \"criada nos termos do art. 8º. da Emenda Constitucional nº 132\" (ponto depois do ordinal)",
+      "vale": "o texto oficial é \"art. 8º da Emenda Constitucional nº 132\", sem o ponto (erro de conversão)",
+      "fonte": "LC 214/2025, art. 125",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 143, VII termina em \"(táxi);\", sem o \"e\"",
+      "vale": "o texto oficial termina em \"(táxi); e\" (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "LC 214/2025, art. 143, VII",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Obrigação tributária com alíquota zero.md",
+      "diz": "\"Imunidade: É a isenção de tributos prevista na Constituição Federal\"",
+      "vale": "imunidade é limitação constitucional da competência tributária, não isenção (que é dispensa legal); no IBS e na CBS as duas têm o mesmo efeito sobre créditos, mas são institutos distintos",
+      "fonte": "CF, art. 150, VI, e art. 156-A, § 7º; CTN, art. 175, I (conhecimento consolidado)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Créditos de combustíveis na reforma tributária.md",
+      "diz": "na Tabela 3, o regime diferenciado tem como exemplo “Redução de 60% (saúde, educação, transporte coletivo)”",
+      "vale": "na LC 214, o transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano é isento; o ferroviário e o hidroviário de mesmo caráter têm redução de 100%, e o intermunicipal, o interestadual e o aéreo regional, de 40% — nenhum tem redução de 60%",
+      "fonte": "LC 214/2025, arts. 128, 157, 285, 286 e 287; EC 132/2023, art. 9º, § 3º, I",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "no art. 232, § 2º, “conforme definidas no §§ 2º a 6º do art. 5º. desta Lei Complementar” (ponto depois do ordinal)",
+      "vale": "o texto oficial é “art. 5º desta Lei Complementar”, sem o ponto (erro de conversão)",
+      "fonte": "LC 214/2025, art. 232, § 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Serviços financeiros exportados IBSCBS.md",
+      "diz": "transcreve o art. 232, § 2º com o mesmo “art. 5º.” e chama a base constitucional de “EC 132/2023, art. 156-A, § 1º, III”, só para o IBS",
+      "vale": "o art. 232, § 2º diz “art. 5º desta”; a imunidade está no art. 156-A, § 1º, III, da CF (incluído pela EC 132/2023), estendida à CBS pelo art. 195, § 16",
+      "fonte": "LC 214/2025, art. 232, § 2º; CF, art. 156-A, § 1º, III, e art. 195, § 16",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 293, § 4º, I aparece riscado (4%) e substituído por “3 % (VETADO)” com a nota “Redação dada pela Lei Complementar nº 227/2026”, como se a alíquota federal do TEF tivesse mudado",
+      "vale": "o trecho de 3% foi vetado e o veto não foi derrubado; a redação vigente continua “4% (quatro por cento) para os tributos federais unificados”",
+      "fonte": "LC 214/2025, art. 293, § 4º, I; Veto nº 8/2026 (LC 227/2026), item 08.26.007",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Arrendamento mercantil e IBSCBS 1.md",
+      "diz": "na transcrição literal do art. 201, I, os itens das alíneas b e d aparecem numerados 3, 4, 5 e 6",
+      "vale": "cada alínea (a, b e d) tem os itens 1 (bem imóvel) e 2 (demais bens)",
+      "fonte": "LC 214/2025, art. 201, I, a, b e d",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "no art. 201, parágrafo único, I a III, as remissões vêm como `alínea \" c\"` e `alíneas \" c\" e \" d\"`, com espaço dentro das aspas",
+      "vale": "o texto oficial é `alínea \"c\"` e `alíneas \"c\" e \"d\"` (erro de conversão)",
+      "fonte": "LC 214/2025, art. 201, parágrafo único, I a III",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "o art. 219-A aparece com o cabeçalho “Art. 219-A” sem ponto e só com a nota “Redação acrescida pela Lei Complementar nº 227/2026” no parágrafo único, como se só ele fosse novo",
+      "vale": "“Art. 219-A.”; o artigo inteiro (caput, incisos I e II e parágrafo único) foi acrescido pela LC 227/2026",
+      "fonte": "LC 214/2025, art. 219-A, acrescido pela LC 227/2026",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Base de cálculo IBS e CBS em saúde.md",
+      "diz": "no resumo manuscrito do topo, a receita inclui \"contraprestações recebidas (inclusive coparticipação)\", soma \"receitas de serviços\" às contraprestações como parcelas distintas e lista só três deduções (indenizações, cancelamentos e estornos, intermediação)",
+      "vale": "a receita dos serviços é formada pelos prêmios e contraprestações, inclusive por corresponsabilidade assumida (não \"coparticipação\"), e pelas receitas financeiras liquidadas; as deduções são quatro, incluindo a taxa de administração paga às administradoras de benefícios e os demais valores pagos a outras entidades do regime",
+      "fonte": "LC 214/2025, art. 235, I, \"a\" e \"b\", e II, \"a\" a \"d\"",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Fato gerador do IBS na alienação de imóvel.md",
+      "diz": "na anotação manuscrita do topo, \"Construção Civil ⇢ Fornecimento do serviço (ex: final da obra)\"",
+      "vale": "a lei diz só \"no momento do fornecimento\"; o término do fornecimento é a regra dos demais serviços, mas nas operações de execução continuada ou fracionada o fato gerador ocorre na primeira entre a exigibilidade de cada parcela e o pagamento, de modo que o \"final da obra\" não é marco fixado em lei",
+      "fonte": "LC 214/2025, art. 254, V, e art. 10, caput, § 1º, III, e § 3º (redação da LC 227/2026)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto sobre bens prejudiciais à saúde e meio ambiente.md",
+      "diz": "apresenta como “transcrição literal” do art. 153, § 6º, um texto em que o IS “poderá integrar a sua própria base de cálculo e a base de cálculo” do IBS e da CBS, com incisos fora de ordem, e uma “transcrição” do art. 10 da LC 214 sobre alíquotas do IS que não existe (defeito já registrado na memória; continua)",
+      "vale": "o § 6º diz que o IS não incide sobre exportações, energia elétrica e telecomunicações (I), incide uma única vez (II), não integra sua própria base (III), integra a base de ICMS, ISS, IBS e CBS (IV), pode ter o mesmo fato gerador e base de outros tributos (V) e tem alíquotas fixadas em lei ordinária (VI)",
+      "fonte": "CF, art. 153, § 6º, I a VI; LC 214/2025, art. 10",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto sobre bens prejudiciais à saúde e meio ambiente.md",
+      "diz": "o IS “não se sujeita à anterioridade anual e nonagesimal” (inciso V da falsa transcrição, linha da tabela-mapa, mnemônico “SEM anterioridade” e armadilha 3)",
+      "vale": "o art. 150, § 1º, da CF não inclui o art. 153, VIII entre as exceções; o IS observa a anterioridade anual e a nonagesimal",
+      "fonte": "CF, art. 150, III, b e c, e § 1º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto sobre bens prejudiciais à saúde e meio ambiente.md",
+      "diz": "no comparativo IS × IPI × IBS/CBS, as alíquotas do IBS e da CBS são fixadas por “Lei complementar”",
+      "vale": "a alíquota da CBS pode ser fixada em lei ordinária, e cada ente fixa a alíquota do IBS por lei específica",
+      "fonte": "CF, art. 195, § 15, e art. 156-A, § 1º, V",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto Seletivo na extração conforme EC 1322023.md",
+      "diz": "no caso prático, “a alíquota do IS fixada em lei complementar para extração de minério”",
+      "vale": "as alíquotas do IS são fixadas em lei ordinária, inclusive na extração (a LC só fixa o teto)",
+      "fonte": "CF, art. 153, § 6º, VI e VII; LC 214/2025, art. 422, § 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto Seletivo na extração conforme EC 1322023.md",
+      "diz": "apresenta como “transcrição literal” um § 6º em que o IS “não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 155, II, e 156-A”, põe a regra da extração (1% do valor de mercado) no inciso IV e fala em alíquotas “reduzidas em 100%” na exportação (defeito já registrado na memória; a nota continua igual)",
+      "vale": "o IS integra a base do ICMS, do ISS, do IBS e da CBS (inciso IV), não incide sobre as exportações (inciso I) e, na extração, é cobrado independentemente da destinação, com alíquota máxima de 1% do valor de mercado (inciso VII)",
+      "fonte": "CF, art. 153, § 6º, I, IV e VII",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Imposto Seletivo na extração conforme EC 1322023.md",
+      "diz": "trata só do teto constitucional de 1% e, no exercício final, supõe alíquota de 0,8% “fixada em lei complementar” para a extração de minério, sem mencionar o limite da lei complementar",
+      "vale": "as alíquotas do IS são fixadas em lei ordinária, e a LC 214 limita a 0,25% as alíquotas nas operações com bens minerais extraídos (0,8% passaria do teto legal)",
+      "fonte": "CF, art. 153, § 6º, VI; LC 214/2025, art. 422, caput e § 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/03-IBS, CBS e IS - LC 214_2025.md",
+      "diz": "grafa “consultente” no art. 323-C, II e parágrafo único, I, e no art. 323-D, caput (o art. 323-A do mesmo arquivo usa “consulente”)",
+      "vale": "a lei diz “consulente” em todos esses dispositivos",
+      "fonte": "LC 214/2025, arts. 323-C e 323-D, incluídos pela LC 227/2026",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "no art. 7º, § 1º, “em razão do cargo, função ou emprego que exerçam”",
+      "vale": "o texto oficial diz “que exercem”",
+      "fonte": "LC 227/2026, art. 7º, § 1º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "no art. 8º, § 6º, “Frente Nacional de Prefeitos e Prefeitos (FNP)” (defeito já registrado na memória; continua)",
+      "vale": "“Frente Nacional de Prefeitas e Prefeitos (FNP)”",
+      "fonte": "LC 227/2026, art. 8º, § 6º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "o caput do art. 156-B está cortado (começa em “integrada, exclusivamente por meio do Comitê Gestor…”) (defeito já registrado na memória; continua)",
+      "vale": "o texto completo está na EC 132/2023 e no PDF da CF",
+      "fonte": "CF, art. 156-B",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "o art. 60 começa com “São asseguradas às partes”",
+      "vale": "o texto oficial diz “São assegurados às partes”",
+      "fonte": "LC 227/2026, art. 60",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Processo administrativo do IBS.md",
+      "diz": "transcreve entre aspas o art. 60 com “São asseguradas” (na análise da alternativa B e na reescrita “O correto seria”)",
+      "vale": "“São assegurados”",
+      "fonte": "LC 227/2026, art. 60",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "o art. 60 começa com \"São asseguradas às partes o devido processo legal…\"",
+      "vale": "o texto oficial diz \"São assegurados às partes…\"",
+      "fonte": "LC 227/2026, art. 60",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Recurso voluntário e devolução.md",
+      "diz": "na anotação do topo, que o recurso especial, para a legislação comum do IBS e da CBS, é \"dirigido à Câmara Superior do IBS\"",
+      "vale": "o recurso especial é apreciado pela Câmara Nacional de Integração do Contencioso Administrativo do IBS e da CBS; a Câmara Superior do IBS recebe o recurso de uniformização, sobre a legislação específica do IBS",
+      "fonte": "LC 214/2025, art. 323-G, caput e § 1º; LC 227/2026, art. 79, caput e § 6º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Contencioso administrativo do IBS.md",
+      "diz": "na tabela, o incidente de uniformização (por matérias repetitivas ou por inobservância de provimento vinculante) \"gera súmula vinculante\", sem distinguir as modalidades",
+      "vale": "só o julgamento do incidente de matérias repetitivas fixa tese e leva a súmula com caráter de provimento vinculante; o de inobservância só aponta o provimento já existente que deixou de ser aplicado",
+      "fonte": "LC 227/2026, art. 81, § 1º, e art. 86",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "nos arts. 118, I, §§ 6º e 7º, 119, I, §§ 5º e 6º, e 120, I, §§ 6º e 7º, \"art. 4º.\" (ponto depois do ordinal)",
+      "vale": "o texto oficial é \"art. 4º\", sem o ponto (erro de conversão)",
+      "fonte": "LC 227/2026, arts. 118, 119 e 120",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "nas remissões a alíneas dos arts. 113, 115, 117, 121, 122, 125, 126 e 127, a letra entre aspas com espaço antes (\" a\", \" b\")",
+      "vale": "o texto oficial traz \"a\" e \"b\", sem o espaço (erro de conversão)",
+      "fonte": "LC 227/2026, arts. 113, 115, 117 e 121 a 127",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Fato gerador do ITCMD.md",
+      "diz": "num trecho, o marco é o óbito do autor da herança; logo abaixo, que na substituição fideicomissária o fato gerador ocorre no óbito do fiduciário e que a transmissão ao fideicomissário é tributada (defeito já registrado na memória; continua)",
+      "vale": "a lei diz só “do óbito”; a posição cobrada é a da incidência na instituição, com a extinção do fideicomisso fora do imposto; a nota se contradiz e precisa escolher e ressalvar a leitura",
+      "fonte": "LC 227/2026, art. 150, IV, e art. 151, I, d",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Mecanismos tributários ambientais na EC 1322023.md",
+      "diz": "apresenta como “transcrição literal” o art. 155, § 6º, II “em função do tipo, utilização e impacto ambiental” e, no gatilho, no mapa e no mnemônico “IPVA VERDE”, fala em três critérios",
+      "vale": "são quatro critérios: tipo, valor, utilização e impacto ambiental; a nota omite o “valor”, também incluído pela EC 132/2023",
+      "fonte": "CF, art. 155, § 6º, II (EC 132/2023)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "no art. 159-A, caput, “nos termos do art. 3º., III” (ponto depois do ordinal)",
+      "vale": "“nos termos do art. 3º, III”, sem o ponto (erro de conversão)",
+      "fonte": "CF, art. 159-A, caput",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Repartição de receitas tributárias municipais.md",
+      "diz": "transcreve o art. 158, III, com a redação anterior à EC 132/2023 (só “veículos automotores licenciados em seus territórios”) e fixa a regra “no IPVA, o critério é ONDE o carro está”",
+      "vale": "o critério é o licenciamento para veículos terrestres e, para veículos aquáticos e aéreos, o domicílio do proprietário; o lugar onde o bem fica não decide",
+      "fonte": "CF, art. 158, III (EC 132/2023)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Repartição de receitas tributárias municipais.md",
+      "diz": "a Súmula 447 do STF confirmaria que a União não pode reter o IR sobre rendimentos pagos por Estados, DF e Municípios, e o repasse do IR-fonte seria consequência da imunidade recíproca",
+      "vale": "a Súmula 447 do STF trata de disposição testamentária, não de IR; o IR-fonte do art. 158, I, é repartição direta (o imposto incide sobre quem recebe o rendimento, não há imunidade em jogo), e alcança também pagamentos a fornecedores e prestadores (Tema 1130)",
+      "fonte": "CF, art. 158, I; STF, Súmula 447; STF, Tema 1130 (RE 1.293.453)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Repartição de receitas tributárias municipais.md",
+      "diz": "os critérios da cota do ICMS estão no “art. 158, § único”",
+      "vale": "desde a EC 132/2023 é o art. 158, § 1º; o § 2º traz os critérios da cota municipal do IBS",
+      "fonte": "CF, art. 158, §§ 1º e 2º (EC 132/2023)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Repartição de receitas tributárias.md",
+      "diz": "a CIDE-combustíveis “é a única contribuição repartida pela CF”",
+      "vale": "as cotas estaduais e municipais do salário-educação também são distribuídas a Estados e Municípios pela Constituição; o seguro é dizer que a CIDE-combustíveis é a única contribuição na seção da repartição das receitas tributárias",
+      "fonte": "CF, art. 159, III e § 4º, e art. 212, § 6º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Repartição de receitas tributárias.md",
+      "diz": "o valor adicionado “continua sendo critério apenas da cota de ICMS (art. 158, § 1º)”",
+      "vale": "os critérios do art. 158, § 1º, valor adicionado incluído, também regem a parcela do IPI-exportação que os Estados repassam aos Municípios",
+      "fonte": "CF, art. 159, § 3º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Mecanismos tributários ambientais na EC 1322023.md",
+      "diz": "a priorização de projetos ambientais no FNDR está no “art. 159-B” (com “e de redução das emissões”), e os critérios da cota municipal do IBS estão no art. 156-B, sem critério ambiental fixado pela EC 132/2023; usa como modelo o “art. 158, parágrafo único, II – até um quarto”",
+      "vale": "a priorização está no art. 159-A, § 2º (“e redução das emissões”); a cota municipal do IBS está no art. 158, IV, b, com 5% por indicadores de preservação ambiental definidos em lei estadual (§ 2º, III); o “até um quarto” é redação anterior à EC 108/2020 (hoje, até 35%, no § 1º, II)",
+      "fonte": "CF, art. 159-A, § 2º; art. 158, IV, b, §§ 1º e 2º",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/IPVA em embarcações, aeronaves e máquinas agrícolas.md",
+      "diz": "apresenta o art. 155, § 6º, III como “não incidirá sobre: a) embarcações…; b) aeronaves…; c) tratores…” e conclui que embarcação de pessoa física “incide IPVA, sem exceção”",
+      "vale": "o inciso diz “incidirá […] excetuados”, com aeronaves na alínea a, embarcações na b, plataformas na c, tratores e máquinas agrícolas na d e veículos terrestres antigos na e (EC 137/2025); a embarcação de pessoa física que pratique pesca industrial, artesanal, científica ou de subsistência também fica fora",
+      "fonte": "CF, art. 155, § 6º, III, a a e",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Funções de agregação e GROUP BY em SQL.md",
+      "diz": "o ORDER BY é “a única [cláusula] que enxerga o alias definido no SELECT”",
+      "vale": "o WHERE não enxerga o apelido, mas há SGBDs em que o GROUP BY (e, em alguns, o HAVING) aceita o nome da coluna de saída; a regra segura é só a do WHERE",
+      "fonte": "documentação do PostgreSQL, comando SELECT (GROUP BY pode citar a coluna de saída pelo nome ou pelo número de ordem)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Seleção de dados na mineração de dados.md",
+      "diz": "“A seleção dos conjuntos de dados é a primeira etapa do processo de KDD”, sem ressalva (Bloco 1 e Tabela 1)",
+      "vale": "a seleção é a 1ª etapa só na sequência em 5 etapas; na sequência em 7 etapas, que a explicação da questão adota, ela é a 3ª, depois da limpeza e da integração",
+      "fonte": "conhecimento consolidado (sequências do processo de descoberta de conhecimento em 5 e em 7 etapas)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Association rule learning em mineração de dados.md",
+      "diz": "a Tabela 2 classifica a detecção de anomalias como tarefa \"descritiva\", sem ressalva",
+      "vale": "essa é uma das duas classificações em uso; em outra, cobrada em prova, a detecção de anomalias é técnica à parte e modelagem descritiva é só agrupamento",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Apriori e regras de associação.md",
+      "diz": "com 10⁴ itens frequentes, a junção gera \"cerca de 10⁷\" pares candidatos, e logo depois C(10⁴, 2) ≈ 5 × 10⁷",
+      "vale": "são cerca de 5 × 10⁷ pares, ou seja, mais de 10⁷",
+      "fonte": "conhecimento consolidado (combinação de 10⁴ itens, 2 a 2)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Regressão linear em questão de TI.md",
+      "diz": "na parte inicial, que o modelo com função polinomial \"se chama Regressão Polinomial, e não Regressão Linear\" e que a regressão linear não é método estocástico; na parte expandida, o contrário (defeito já registrado na memória; continua)",
+      "vale": "o modelo de regressão linear é estatístico, por ter termo de erro aleatório; a regressão polinomial é linear nos parâmetros",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Aprendizado por reforço vs. não supervisionado.md",
+      "diz": "no trecho inicial, que o reforço é um modelo \"semelhante ao aprendizado supervisionado\" (defeito já registrado na memória; continua)",
+      "vale": "o reforço é paradigma próprio, distinto do supervisionado e do não supervisionado; apresentá-lo como semelhante ao supervisionado induz a erro",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Regularização L2 em machine learning.md",
+      "diz": "na intuição da L2, que a penalidade quadrática \"cresce exponencialmente\" (coeficiente de 2 para 4, penalidade de 4 para 16)",
+      "vale": "a penalidade da L2 cresce com o quadrado do coeficiente (crescimento quadrático, não exponencial)",
+      "fonte": "conhecimento consolidado (penalidade λ · Σ wᵢ²)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Redução de Dimensionalidade.md",
+      "diz": "t-SNE e UMAP \"não preservam distâncias globais nem oferecem transformação estável para novos dados\"",
+      "vale": "vale para o t-SNE; o UMAP tem transformação para dados novos (método transform), embora siga sendo usado sobretudo para visualização",
+      "fonte": "documentação oficial do umap-learn (método transform); conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Data mining e os 4 Vs.md",
+      "diz": "“Big Data é uma arquitetura utilizada para armazenar grandes quantidades de dados estruturados e não estruturados” (defeito já registrado na memória; continua)",
+      "vale": "Big Data são os conjuntos de dados com volume, velocidade, variedade e variabilidade tais que exigem arquitetura escalável; a arquitetura é a resposta, não o conceito",
+      "fonte": "NIST SP 1500-1r2, seção 3.1",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Modos de execução do Hadoop.md",
+      "diz": "no “Bizu” do topo, “HDSF = banco de dados do Hadoop”",
+      "vale": "o HDFS é o sistema de arquivos distribuído do Hadoop; o banco de dados NoSQL do ecossistema é o HBase",
+      "fonte": "documentação oficial do Apache Hadoop (HDFS Architecture) e Apache HBase Reference Guide",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Hive e Sqoop no Hadoop.md",
+      "diz": "o Sqoop “não faz data warehousing” e é só ferramenta de movimentação, sem ressalva",
+      "vale": "correto na classificação usual, mas a posição cobrada põe o Sqoop na camada funcional de data warehouse e consultas; a nota precisa ressalvar isso para não induzir ao erro em item igual ao da Q23 (TEC 1628670)",
+      "fonte": "resposta oficial da questão Q23 (TEC 1628670); documentação oficial do Apache Sqoop",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Arquitetura de microsserviços.md",
+      "diz": "na tabela Monolito × SOA × Microsserviços, \"Falha: Isolada no serviço\", e na anotação do topo que um vazamento de memória \"não derruba a arquitetura de microsserviços\", sem ressalva",
+      "vale": "a falha fica isolada só quando os serviços chamadores tratam a falha corretamente (circuit breaker, mensagens assíncronas)",
+      "fonte": "documentação do fabricante, estilo de arquitetura de microsserviços, benefício \"Fault isolation\"",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Questão REST e RESTful.md",
+      "diz": "apresenta como classificação da RFC 9110 os seguros \"GET, HEAD, OPTIONS\" e os idempotentes \"os seguros, mais PUT e DELETE\", sem o TRACE",
+      "vale": "os seguros são GET, HEAD, OPTIONS e TRACE; os idempotentes, esses mais PUT e DELETE",
+      "fonte": "RFC 9110, seções 9.2.1 e 9.2.2",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre REST e RESTful.md",
+      "diz": "no resumo, \"Métodos seguros (GET, HEAD, OPTIONS)\" e \"Métodos idempotentes (GET, PUT, DELETE)\", contrariando a lista completa que a própria nota dá antes",
+      "vale": "seguros: GET, HEAD, OPTIONS e TRACE; idempotentes: os seguros, mais PUT e DELETE",
+      "fonte": "RFC 9110, seções 9.2.1 e 9.2.2",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/REST e RESTful questão de TI.md",
+      "diz": "na anotação do topo, \"Capacidade de armazenamento em cache. Todas as respostas da API podem ser armazenadas em cache\"",
+      "vale": "a restrição de cache exige que cada resposta seja rotulada, implícita ou explicitamente, como cacheável ou não cacheável; nem toda resposta pode ser guardada (a tabela da própria nota já diz isso)",
+      "fonte": "definição original do REST, cap. 5, seção 5.1.4",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/REST stateless comunicação.md",
+      "diz": "no mnemônico do topo, REST = \"Representação de recursos, Estado transferido via requisição, Sistema em camadas, Transferência via HTTP\", como se a sigla fosse isso e o HTTP fizesse parte da definição",
+      "vale": "REST é sigla de Representational State Transfer; o estilo não depende de protocolo (o HTTP é só o uso usual), e sistema em camadas é uma entre seis restrições",
+      "fonte": "definição original do REST, cap. 5; conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/RabbitMQ como message broker.md",
+      "diz": "reproduz, sem ressalva, o texto do comentário com \"Advanced Message Queue Protocol\", \"Azure MQ\" e a chamada HTTP como necessariamente síncrona",
+      "vale": "\"Advanced Message Queuing Protocol\"; o broker do Azure é o Service Bus; o HTTP admite uso assíncrono (202 Accepted)",
+      "fonte": "documentação oficial do RabbitMQ, \"AMQP 0-9-1 Model Explained\"; RFC 9110, seção 15.3.3",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/RabbitMQ como message broker.md",
+      "diz": "ao comparar com o Kafka, que o RabbitMQ remove a mensagem depois do ack e que a releitura \"não é o padrão\", sem citar os streams (defeito já registrado na memória; continua)",
+      "vale": "desde a versão 3.9 o RabbitMQ tem streams, com consumo não destrutivo e releitura a partir de qualquer ponto do log; a remoção após o ack vale para as filas clássica e quorum",
+      "fonte": "documentação oficial do RabbitMQ, Streams (\"What is a Stream\" e \"Use Cases for Using Streams\")",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Mensageria e ORB em nuvem.md",
+      "diz": "num trecho, que a mensageria \"não é um padrão de arquitetura de software\" e é \"técnica de troca de mensagens\"; noutro, que é \"um padrão de arquitetura utilizado em sistemas distribuídos\" (defeito já registrado na memória; continua)",
+      "vale": "mensageria é estilo ou mecanismo de comunicação (middleware orientado a mensagens) usado pelas arquiteturas, não uma arquitetura voltada à nuvem; a nota precisa escolher uma leitura",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Mensageria assíncrona e acoplamento.md",
+      "diz": "no comentário do topo, \"Questão trata de WebService\", ligando o item ao envio de eventos da NF-e",
+      "vale": "o item trata de mensageria assíncrona (canal intermediário, middleware orientado a mensagens); web service é outro tema, em regra de requisição e resposta",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Questão de JavaScript comparação ==.md",
+      "diz": "no comentário do topo, \"== -> comparar somente o valor\"",
+      "vale": "o == converte os tipos antes de comparar (igualdade com coerção), como o próprio corpo da nota explica",
+      "fonte": "ECMA-262, 7.2.13 (IsLooselyEqual)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Teorema CAP em NoSQL.md",
+      "diz": "no trecho copiado do topo, que tolerância a partição é o sistema \"pode continuar operando com consistência\" com a rede partida, sem ressalva (só a análise do Bloco 3 corrige)",
+      "vale": "tolerância a partição é só o sistema continuar operando com a rede partida; manter a consistência não faz parte da definição, e durante a partição é preciso escolher entre consistência e disponibilidade",
+      "fonte": "conhecimento consolidado (formulação do teorema CAP)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Teste de integração e GIT.md",
+      "diz": "o syllabus do ISTQB classifica os tipos de teste em funcional, não funcional, caixa-branca e relacionados a mudanças (Tabela 2 e Fundamentação)",
+      "vale": "essa é a divisão do syllabus anterior (v3.1); no CTFL v4.0, os quatro tipos são funcional, não funcional, caixa-preta e caixa-branca, e confirmação e regressão ficam em seção própria",
+      "fonte": "ISTQB, Syllabus CTFL v4.0, seções 2.2.2 e 2.2.3",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Interoperabilidade de dados e protocolos.md",
+      "diz": "no primeiro bloco, \"Interoperabilidade de dados (ou semântica)\", como se fossem sinônimos; adiante, a própria nota divide a de dados em sintática e semântica",
+      "vale": "a interoperabilidade de dados abrange a estrutural (sintática) e a semântica; igualá-la à semântica induz a erro em item que cobre a sintática",
+      "fonte": "conhecimento consolidado (classificação em níveis: estrutural e semântica como níveis distintos)",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Backlog do produto e planejamento de sprint.md",
+      "diz": "o Product Backlog é “constantemente atualizada e priorizada pelo Product Owner”, com “itens ordenados por valor/prioridade” e “requisitos priorizados”",
+      "vale": "o Guia do Scrum chama o Product Backlog de lista ordenada (termo adotado em 2011 no lugar de “priorizada”), e não impõe classes de prioridade; a nota mistura os dois termos sem avisar, o que confunde em item como o da Q18 (TEC 2271472)",
+      "fonte": "Guia do Scrum (nov. 2020), seções Product Backlog e Product Owner",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Ferramentas Kanban em projetos de software.md",
+      "diz": "lead time é o tempo “do pedido à entrega”",
+      "vale": "na posição cobrada e no guia do Método Kanban, o lead time vai do ponto de compromisso à entrega; contar do pedido é o lead time do cliente, definição de outras fontes",
+      "fonte": "Guia Kanban da Kanban University, seção Core Kanban Metrics",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Questão BPMN símbolos e notação.md",
+      "diz": "na especificação BPMN 2.0 “são quatro categorias básicas” de elementos, com os objetos de dados dentro dos artefatos",
+      "vale": "na BPMN 2.0 são cinco categorias básicas: objetos de fluxo, dados, objetos de conexão, raias e artefatos (quatro era a divisão da 1.x)",
+      "fonte": "BPMN 2.0.2, cláusula 7.3",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Questão BPMN círculo e losango.md",
+      "diz": "a especificação BPMN 2.0 divide os elementos em quatro grupos, com “Artefatos e dados” juntos (anotação, grupo, objeto de dados e repositório de dados)",
+      "vale": "na BPMN 2.0 os dados são categoria própria (objeto de dados, entrada, saída e depósito de dados), e os artefatos padronizados são só grupo e anotação de texto; são cinco categorias",
+      "fonte": "BPMN 2.0.2, cláusula 7.3",
+      "visto_em": "2026-11-13"
+    },
+    {
+      "onde": "Obsidian · TI/Correlação em big data.md",
+      "diz": "\"Data Mining → Regras de associação → suporte/confiança = 0 OU 1\", como se fossem valores binários (a própria nota diz depois \"0 a 1\")",
+      "vale": "suporte e confiança são proporções que variam continuamente de 0 a 1",
+      "fonte": "conhecimento consolidado (definição de suporte e confiança em regras de associação)",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Deep learning e algoritmos probabilísticos.md",
+      "diz": "a rede neural não \"simula o cérebro humano\" e essa parte do item também é imprecisa",
+      "vale": "a formulação \"simula o cérebro humano\" é aceita como correta (inspiração simplificada no neurônio biológico), como na explicação da Q7 (TEC 2775875) e em outro item com resposta Certo",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Transformers e atenção multi-cabeça.md",
+      "diz": "no trecho copiado do topo, \"dezenas\" de cabeças e convolução lendo palavra por palavra (a própria nota diz adiante 8 cabeças e CNN paralela)",
+      "vale": "8 cabeças no modelo original; a convolução processa as posições em paralelo",
+      "fonte": "artigo que propôs o Transformer (arXiv 1706.03762), seções 2 e 3.2.2",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/LLMs na triagem do MP.md",
+      "diz": "na alternativa E, \"usar o modelo sem treinamento adicional, só com instruções no prompt ou com RAG, é possível\"; o erro está só na justificativa",
+      "vale": "na posição cobrada a alternativa cai inteira: o chatbot institucional exige adaptação (RAG, prompt restrito ou fine-tuning) e curadoria constante; a nota é defensável quanto a \"treinamento\" (RAG e prompt não mudam os pesos) e entra como ressalva",
+      "fonte": "explicação oficial da questão; Anthropic, glossário, \"RAG\" e \"Fine-tuning\"",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Temperatura em LLM.md",
+      "diz": "no trecho do topo, a temperatura \"varia de 0 a 1\" e, em zero, o LLM \"produzirá a mesma saída repetidamente\" (a própria nota usa T = 2 adiante)",
+      "vale": "o intervalo depende do provedor (na API da OpenAI, de 0 a 2); mesmo em 0 a saída não é totalmente determinística",
+      "fonte": "OpenAI, referência da API, parâmetro \"temperature\"; Anthropic, glossário, \"Temperature\"",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre threads em LLM.md",
+      "diz": "apresenta como \"modelo atual da OpenAI\" Assistant → Prompt, Thread → Conversation, com datas tiradas de blogs",
+      "vale": "o mapeamento está certo, mas os prompts reutilizáveis (/v1/prompts) também estão descontinuados, com encerramento em 30/11/2026 (a configuração passa ao código da aplicação); as datas da API de assistentes (aviso em 26/8/2025, encerramento em 26/8/2026) estão na documentação oficial",
+      "fonte": "OpenAI, página Deprecations (linhas \"Assistants API\" e \"/v1/prompts and reusable prompt objects\")",
+      "visto_em": "2026-11-18"
     }
   ],
   "decisoes_do_aluno": [

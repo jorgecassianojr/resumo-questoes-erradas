@@ -108,7 +108,7 @@ Na entrega, informe o modelo · esforço de cada agente: o `model` e o `effort` 
 
 ## Fluxo
 
-Chame `{DIR_SKILL}` o diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`) e `{DIR_TRABALHO}` o diretório de trabalho criado na Etapa 0. Escreva os dois por extenso em cada comando: o estado do shell não persiste entre chamadas. Os comandos de uma linha (`python "…"`) funcionam igual no Bash e no PowerShell; os blocos `bash` usam heredoc e rodam na ferramenta Bash (Git Bash). Caminhos sempre entre aspas e sem barra invertida no fim.
+Chame `{DIR_SKILL}` o diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`) e `{DIR_TRABALHO}` o diretório de trabalho criado na Etapa 0. Escreva os dois por extenso em cada comando: o estado do shell não persiste entre chamadas. Os comandos de uma linha (`python "…"`) funcionam igual no Bash e no PowerShell; os blocos `bash` usam heredoc e rodam na ferramenta Bash (Git Bash), um bloco por chamada, sem juntar outro comando. Heredoc que falhar (`unexpected EOF while looking for matching`), ou script seu de várias linhas (o que grava o plano, por exemplo): grave o código Python num arquivo `.py` do `{DIR_TRABALHO}`, com a ferramenta Write, e rode `python "<arquivo>" <argumentos>`. Caminhos sempre entre aspas e sem barra invertida no fim.
 
 Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, com o `model` e o `effort` escolhidos para aquele agente (seção "Modelo e esforço"; `model` omitido quando a escolha for "da conversa"). O prompt de cada agente é **gerado por script** (regra do usuário), nunca redigitado: o `scripts/gerar_prompt.py` copia o bloco literal da seção correspondente de `referencia/prompts-agentes.md`, troca só os campos entre chaves (tabela "Campos dos prompts", no fim), grava o resultado em `{DIR_TRABALHO}\prompts\` e imprime a ordem de uma linha que você passa, como está, no `prompt` do `Agent`:
 
@@ -438,7 +438,7 @@ EOF
 
 `JÁ EXISTE`: pergunte se pode sobrescrever; com o sim, rode de novo com `--sobrescrever` depois do caminho do export.
 
-**7.2 Memória.** O comando acrescenta a `{DIR_SKILL}\memoria.json` as divergências desta execução que são defeito de arquivo das pastas (nota do vault ou arquivo da pasta de leis: o `onde` começa pelo apelido de uma pasta fixa), sem repetir as que já estão lá. As de comentário, de resposta oficial e de regra que mudou não entram: são da questão, não da pasta.
+**7.2 Memória.** O comando acrescenta a `{DIR_SKILL}\memoria.json` as divergências desta execução que são defeito de arquivo das pastas (nota do vault ou arquivo da pasta de leis: o `onde` começa pelo apelido de uma pasta fixa), sem repetir as que já estão lá. As de comentário, de resposta oficial e de regra que mudou não entram: são da questão, não da pasta. Linha `ARQUIVO JÁ NA MEMÓRIA` (o arquivo já tinha defeito registrado antes desta execução, e este veio com outro texto): não é gravada. Compare com a entrada que já existe: sendo o mesmo defeito com outra redação, não faça nada; sendo um defeito novo do mesmo arquivo, acrescente-o a `defeitos_das_pastas` com a ferramenta Edit.
 
 ```bash
 python - "{DIR_TRABALHO}" "{DIR_SKILL}" "{DIR_SKILL}\memoria.json" <<'EOF'
@@ -450,9 +450,13 @@ apelidos = tuple(p["apelido"] + " · " for p in ler(skill / "pastas-fixas.json")
 memoria = ler(arquivo)
 chave = lambda d: (d["onde"].lower(), " ".join(d["diz"].lower().split()))
 conhecidos = {chave(d) for d in memoria["defeitos_das_pastas"]}
+arquivos = {d["onde"].lower() for d in memoria["defeitos_das_pastas"]}  # arquivos que já tinham defeito antes desta execução
 novos = []
 for d in ler(trab / "divergencias.json"):
     if d["onde"].startswith(apelidos) and chave(d) not in conhecidos:
+        if d["onde"].lower() in arquivos:  # mesmo arquivo, outro texto: pode ser o defeito conhecido com outra redação
+            print(f'ARQUIVO JÁ NA MEMÓRIA: {d["onde"]} | {d["diz"]}')
+            continue
         conhecidos.add(chave(d))
         novos.append({"onde": d["onde"], "diz": d["diz"], "vale": d["vale"], "fonte": d["fonte"], "visto_em": time.strftime("%Y-%m-%d")})
 memoria["defeitos_das_pastas"] += novos

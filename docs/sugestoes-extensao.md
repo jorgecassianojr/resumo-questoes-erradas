@@ -121,3 +121,10 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 
 - O export chegou completo e sem aviso. O único limite foi o já conhecido (item 1 da prioridade alta): nas 6 questões de múltipla escolha vieram só a alternativa correta e a marcada; as outras três só puderam ser aproveitadas porque o comentário as transcrevia.
 - Em várias questões C/E de resposta "Certo" (ao menos 14, pelos relatos do diagnóstico) o comentário só transcreve o artigo, sem dizer o que torna o item plausível como falso; o trecho riscado do bloco é a confusão mais provável, escolhida pelo diagnóstico. Para as revisões: anotar em uma linha, ao errar um "Certo", o que pareceu errado.
+
+## Uso de 2026-11-18 (erradas de TI - Inteligência Artificial, 23 questões, schema 2 em 2 partes)
+
+- O export chegou completo e sem aviso. O limite de sempre (item 1 da prioridade alta) pesou mais aqui: nas 8 questões de múltipla escolha vieram só a alternativa correta e a marcada. Em 4 o comentário transcrevia as outras; em 2 elas só apareceram porque estavam numa nota do vault; em 2 ficaram desconhecidas.
+- 4 questões sem comentário do professor: o diagnóstico saiu do conhecimento seguro e a pesquisa reforçou. A extensão não tem o que fazer; fica o registro de que o bloco dessas questões depende mais do vault.
+- 3 imagens vieram só por link (o caderno foi exportado sem a pasta `imagens/` para elas); os links estavam no ar e o diagnóstico baixou as 2 de que precisava.
+- Em 4 questões C/E de resposta "Certo", nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado do bloco é suposição. A anotação de uma linha ao errar (item 1 da seção 5) resolveria.
