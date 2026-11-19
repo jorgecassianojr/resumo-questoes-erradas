@@ -1140,6 +1140,104 @@
       "vale": "o mapeamento está certo, mas os prompts reutilizáveis (/v1/prompts) também estão descontinuados, com encerramento em 30/11/2026 (a configuração passa ao código da aplicação); as datas da API de assistentes (aviso em 26/8/2025, encerramento em 26/8/2026) estão na documentação oficial",
       "fonte": "OpenAI, página Deprecations (linhas \"Assistants API\" e \"/v1/prompts and reusable prompt objects\")",
       "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Conceitos fundamentais de redes neurais artificiais.md",
+      "diz": "o bloco canônico da CNN é Conv → BatchNorm → ReLU → Pooling, para \"decorar\"",
+      "vale": "o bloco típico é convolução → ativação (ReLU) → pooling; a normalização em lote é acréscimo comum nas redes modernas, mas opcional (as CNNs clássicas não a têm); item que a dê como obrigatória está errado",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Processamento de linguagem natural para análise fiscal automatizada.md",
+      "diz": "na tabela 1, que o Word2Vec considera a ordem das palavras \"Parcialmente (janela local)\"",
+      "vale": "o Word2Vec usa a janela de contexto para aprender, mas a ordem das palavras não entra (no CBOW, a ordem do contexto não influi na projeção); o vetor final não guarda ordem, como diz a nota \"Bag of words em PLN\"",
+      "fonte": "artigo original do Word2Vec (arXiv 1301.3781), seção 3.1",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre RAG e LLMs.md",
+      "diz": "no trecho copiado do topo, o LLM gera a resposta \"condicionada exclusivamente aos documentos recuperados\" e o RAG \"resolve\" a alucinação (a própria nota diz adiante que o RAG acrescenta a memória não paramétrica, sem substituir a paramétrica)",
+      "vale": "o RAG combina as duas memórias e reduz, sem eliminar, a alucinação",
+      "fonte": "artigo que propôs o RAG (arXiv 2005.11401), resumo",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · TI/Classificação semântica de itens fiscais com PLN.md",
+      "diz": "a lematização é \"supervisionada por regras linguísticas\" e \"não dispensa rótulos\"",
+      "vale": "a lematização é normalização morfológica por dicionário e análise gramatical; não é técnica de classificação nem depende de rótulos de treinamento; o erro da alternativa era chamá-la de agrupamento não supervisionado",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no meio do art. 38-B, V, entre as alíneas b e c, há uma nota de remissão à CF (“↳ REMISSÃO · CF/1988, ART. 155, § 4º”) que não é texto da lei e termina cortada (“II - n”)",
+      "vale": "o art. 38-B, V tem só as alíneas a, b e c; a remissão é anotação de material de curso, e a CF, art. 155, § 4º deve ser lida no texto oficial",
+      "fonte": "Lei Estadual 5.900/1996 (AL), art. 38-B, V; CF, art. 155, § 4º",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 2º, II, e da Lei 8.085/2018, “observandose procedimentos simplificados”",
+      "vale": "“observando-se”, com hífen (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei Estadual 8.085/2018 (AL), art. 2º, II, e",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 168 tem \"Parágrafo único\" e termina na sobrepartilha, sem os §§ 2º e 3º",
+      "vale": "o parágrafo único foi renumerado para § 1º e foram acrescidos o § 2º (alíquota excepcional de 1% para fatos geradores até 30/9/2026, paga em parcela única até 30/12/2026) e o § 3º (sem restituição nem compensação)",
+      "fonte": "Lei 5.077/1989, art. 168, com a Lei 10.091/2026 (AL), art. 1º, II",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 168, parágrafo único, I, \"adicionando- se\" (com espaço)",
+      "vale": "\"adicionando-se\" (erro de conversão)",
+      "fonte": "Lei 5.077/1989, art. 168, § 1º, I",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 177, III, d termina em \"Conselho Tributário Estadual.” (AC).\"",
+      "vale": "o texto termina em \"Conselho Tributário Estadual.\"; as aspas e o \"(AC)\" são resto da lei que acrescentou o dispositivo (erro de conversão)",
+      "fonte": "Lei 5.077/1989, art. 177, III, d",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 166 termina no inciso VII",
+      "vale": "a Lei 10.091/2026 acrescentou o inciso VIII (isenção da transmissão causa mortis com espólio total igual ou inferior a 4.000 UPFAL)",
+      "fonte": "Lei 5.077/1989, art. 166, VIII (Lei 10.091/2026, art. 1º, I)",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 17, § 1º, II da Lei 6.555, \"de 24 de outubro de . 2008, nos termos de disciplina da SEFAZ\", sem o ponto final (erro de conversão)",
+      "vale": "\"de 24 de outubro de 2008, nos termos de disciplina da SEFAZ.\", sem efeito no conteúdo",
+      "fonte": "Lei 6.555/2004, art. 17, § 1º, II",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - PAT e Arretado.md",
+      "diz": "os arquivos por tema são material de curso, com notas dentro do texto da lei e erros (aqui, \"ter débito\" no lugar de \"tiver débito\" no art. 63, § 1º, da Lei 6.771)",
+      "vale": "o texto limpo das leis de Alagoas está em \"Vade Mecum LTE-AL - Tudo.md\"",
+      "fonte": "Lei 6.771/2006 (AL), art. 63, § 1º",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 70 da Lei 6.771 termina em \"homologação. .\"",
+      "vale": "termina em \"homologação.\" (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.771/2006 (AL), art. 70",
+      "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência do ITCMD conforme EC 1322023.md",
+      "diz": "“Bens imóveis sempre seguem a situação do bem”",
+      "vale": "isso vale para imóvel situado no Brasil; para imóvel no exterior, a competência segue o domicílio do de cujus ou do doador (ou, se estes estiverem no exterior, o do sucessor ou donatário)",
+      "fonte": "LC 227/2026, art. 158, II; CF, art. 155, § 1º, I e III",
+      "visto_em": "2026-11-18"
     }
   ],
   "decisoes_do_aluno": [

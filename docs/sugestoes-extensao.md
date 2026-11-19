@@ -128,3 +128,9 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 - 4 questões sem comentário do professor: o diagnóstico saiu do conhecimento seguro e a pesquisa reforçou. A extensão não tem o que fazer; fica o registro de que o bloco dessas questões depende mais do vault.
 - 3 imagens vieram só por link (o caderno foi exportado sem a pasta `imagens/` para elas); os links estavam no ar e o diagnóstico baixou as 2 de que precisava.
 - Em 4 questões C/E de resposta "Certo", nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado do bloco é suposição. A anotação de uma linha ao errar (item 1 da seção 5) resolveria.
+
+## Uso de 2026-11-18 (erradas de LTE-AL, 2ª revisão, 45 questões, schema 2 em 5 partes)
+
+- O export chegou completo, sem aviso, com a ficha (histórico) em todas as questões; o diagnóstico usou o histórico para marcar as reincidentes (2 erros, nenhum acerto) e as que saíram do erro.
+- Todas C/E e todas com comentário: nenhum limite do export pesou. O único de sempre: em 6 questões de resposta "Certo", o comentário só transcreve a lei e nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado é a confusão vizinha mais provável (item 1 da seção 5).
+- Dois comentários curtos (só o dispositivo) foram completados pela pasta de leis. Nada a pedir à extensão.
