@@ -134,3 +134,12 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 - O export chegou completo, sem aviso, com a ficha (histórico) em todas as questões; o diagnóstico usou o histórico para marcar as reincidentes (2 erros, nenhum acerto) e as que saíram do erro.
 - Todas C/E e todas com comentário: nenhum limite do export pesou. O único de sempre: em 6 questões de resposta "Certo", o comentário só transcreve a lei e nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado é a confusão vizinha mais provável (item 1 da seção 5).
 - Dois comentários curtos (só o dispositivo) foram completados pela pasta de leis. Nada a pedir à extensão.
+
+## Uso de 2026-11-19 (erradas de Auditoria Fiscal, 2ª revisão, 95 questões, schema 2 em 9 partes)
+
+- O export chegou completo (9 de 9 partes, 95 de 95 questões), com a ficha e 16 imagens salvas em `imagens/`; as 3 imagens só por link estavam no ar e o diagnóstico baixou as que precisava.
+- 2 questões sem comentário (ECD e ECF): diagnosticadas pelos manuais da pasta de leis. Nada a pedir à extensão.
+- Nas 21 questões de múltipla escolha só vieram a alternativa marcada e a correta; as demais foram reconstruídas pelo comentário (decisão do usuário de 2026-11-11: continua assim).
+- Um comentário veio cortado no fim (só o exemplo de XML), com o aviso da extensão; nada que decidisse a questão. Outro foi marcado como possivelmente incompleto, mas estava inteiro (falso alarme do aviso).
+- Em cerca de 10 questões de resposta "Certo", nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado é a confusão mais provável (item 1 da seção 5).
+- O campo de assunto do site está errado em 8 questões ("MOC MDF-e" para questões de NF-e). É dado do TEC, não da extensão; o plano corrige pelo conteúdo.

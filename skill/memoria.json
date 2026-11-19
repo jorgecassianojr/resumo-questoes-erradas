@@ -1238,6 +1238,286 @@
       "vale": "isso vale para imóvel situado no Brasil; para imóvel no exterior, a competência segue o domicílio do de cujus ou do doador (ou, se estes estiverem no exterior, o do sucessor ou donatário)",
       "fonte": "LC 227/2026, art. 158, II; CF, art. 155, § 1º, I e III",
       "visto_em": "2026-11-18"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/SPED portal objectives.md",
+      "diz": "no resumo do topo, lista “Eliminar a concorrência desleal” entre as premissas do Sped e omite “Disponibilizar aplicações modernas…”",
+      "vale": "na página oficial atual, a eliminação da concorrência desleal é benefício (Melhoria do Ambiente de Negócios) e as premissas são nove, incluindo a disponibilização de aplicações modernas de transmissão",
+      "fonte": "Portal do Sped, “Sobre o Sped”, seções “Premissas Fundamentais” e “Benefícios do Sped”",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Manual_ECF_Leiaute_12_23_07_2026_AC_2025_SIT_ESP_2026.md",
+      "diz": "no item 1.3, a frase das não obrigadas à ECD grafa o campo do registro 0010 como “TIP ESC PRE”",
+      "vale": "o campo é “TIP_ESC_PRE”, como na frase anterior do mesmo item (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Manual de Orientação da ECF, leiaute 12, item 1.3",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria/Auditoria de estoques testes substantivos.md",
+      "diz": "o acompanhamento das contagens e a confirmação de estoques com terceiros \"são justamente os procedimentos que a NBC TA 501 exige\"",
+      "vale": "o acompanhamento é exigido se o estoque for relevante, salvo se impraticável; para estoque com terceiros, a norma admite a confirmação, a inspeção ou outro procedimento apropriado, um ou os dois",
+      "fonte": "NBC TA 501, itens 4, a, e 8",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria/Questão de auditoria sobre imobilizado.md",
+      "diz": "para confirmar a existência do imobilizado (teste de superavaliação), o auditor \"parte das notas de aquisição e da inspeção física para o registro\"",
+      "vale": "na existência, a seleção parte dos itens incluídos no saldo registrado e busca a evidência (registro → documento ou bem); partir do documento ou do bem para o registro é o teste de integridade (subavaliação)",
+      "fonte": "NBC TA 330 (R1), item A47",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria/Questão de auditoria sobre imobilizado.md",
+      "diz": "na tabela de contrapartidas, passivo subavaliado só tem como contrapartida ativo ou despesa subavaliados, e receita subavaliada só ativo subavaliado ou passivo superavaliado",
+      "vale": "um crédito a menor também pode ter como contrapartida outro crédito a maior (passivo subavaliado ↔ receita ou outro passivo superavaliados) ou um débito a menor (receita subavaliada ↔ despesa subavaliada); a lista incompleta induz ao erro em itens como adiantamento de cliente lançado como receita",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria/Evidência de auditoria na avaliação de riscos.md",
+      "diz": "a NBC TA 500 diz no item A5 que a indagação, sozinha, geralmente não fornece evidência suficiente",
+      "vale": "a regra está no item A6 (antigo A2); o A5 trata da natureza cumulativa e das fontes da evidência de auditoria",
+      "fonte": "NBC TA 500 (R1), itens A5 e A6",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_2_09.md",
+      "diz": "o § 10 da cláusula terceira termina em “conforme previsto no Convênio S/”",
+      "vale": "o texto oficial termina em “conforme previsto no Convênio S/Nº, de 15 de dezembro de 1970.” (arquivo cortado na conversão)",
+      "fonte": "Ajuste SINIEF 2/2009, cláusula terceira, § 10 (acrescido pelo Ajuste SINIEF 25/16)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_2_09.md",
+      "diz": "traz o texto vigente sem nenhuma nota de redação (o inciso VIII do § 3º da cláusula primeira aparece sem a data de efeitos) e uma palavra solta “de” entre os incisos VI e VII",
+      "vale": "o inciso VIII foi acrescido pelo Ajuste SINIEF 14/25, com efeitos a partir de 1º/9/2025; a palavra “de” não existe no texto oficial",
+      "fonte": "Ajuste SINIEF 2/2009, cláusula primeira, § 3º, VI a VIII",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/EFD-ICMSIPI registros e blocos.md",
+      "diz": "a hierarquia do ECF é \"C400 → C405 → C420 → C490\" (repetido no resumo da nota), sugerindo o C490 abaixo do C420",
+      "vale": "o C490 está no nível 4, irmão do C420, os dois filhos do C405 (nível 3); abaixo do C420 fica o C425 (nível 5)",
+      "fonte": "Guia Prático da EFD ICMS/IPI 3.2.2, tabela 2.6.1.2 (Bloco C)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_07_05.md",
+      "diz": "traz a cláusula nona, §§ 5º-A e 15, na redação anterior ao Ajuste SINIEF 14/26, o § 5º-D na redação do Ajuste SINIEF 12/25 que nunca teve efeitos (\"DANFE Simplificado - Varejo\") e o § 16-B na redação com efeitos só até 02.08.26",
+      "vale": "desde 03.08.26, o § 5º-A e o § 15 ressalvam as hipóteses do § 5º-D, o § 5º-D cria o \"DANFE Simplificado - Tipo 2\" (NF-e emitida em operação prevista para NFC-e) e o § 16-B permite apresentá-lo em meio eletrônico",
+      "fonte": "Ajuste SINIEF 07/2005, cláusula nona, §§ 5º-A, 5º-D, 15 e 16-B (redações dos Ajustes SINIEF 14/26, 12/25 com 13/26 e 13/25 com 10/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_07_05.md",
+      "diz": "na cláusula oitava, § 3º, \"a transmissão prevista no caput intermédio de WebService\" (falta o \"por\")",
+      "vale": "\"a transmissão prevista no caput por intermédio de WebService\" (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Ajuste SINIEF 07/2005, cláusula oitava, § 3º",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Ajuste SINIEF 072005 questão.md",
+      "diz": "há um \"DANFE Simplificado - Varejo\" no § 5º-D, para varejo presencial ou entrega em domicílio com adquirente identificado por CNPJ, e o item I \"reproduz literalmente\" o § 5º-A",
+      "vale": "essa redação do § 5º-D nunca teve efeitos; o vigente cria o \"DANFE Simplificado - Tipo 2\"; e o § 5º-A tem nova redação desde 03.08.26, com ressalva do § 5º-D",
+      "fonte": "Ajuste SINIEF 07/2005, cláusula nona, §§ 5º-A e 5º-D (Ajustes SINIEF 14/26 e 12/25 com 13/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/DANFE question on NF-e.md",
+      "diz": "na tabela das versões do DANFE, \"DANFE Simplificado - Varejo\" para varejo presencial ou entrega em domicílio com adquirente identificado por CNPJ",
+      "vale": "essa versão nunca teve efeitos; a vigente do § 5º-D é o \"DANFE Simplificado - Tipo 2\" (NF-e emitida em operação prevista para NFC-e)",
+      "fonte": "Ajuste SINIEF 07/2005, cláusula nona, § 5º-D (Ajuste SINIEF 12/25, alterado pelo Ajuste SINIEF 13/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/NF-e rejection for irregular issuer.md",
+      "diz": "emitente ou destinatário em situação irregular gera denegação de uso, com a NF-e gravada no banco de dados com esse status, apresentado como regra vigente (só a seção de correlações avisa que o ajuste trata a hipótese como rejeição)",
+      "vale": "desde 1º/8/2024 a denegação foi revogada no ajuste e a irregularidade fiscal do emitente e a do destinatário (esta, a critério de cada UF) são motivos de rejeição do arquivo",
+      "fonte": "Ajuste SINIEF 07/2005, cláusula sétima, I, “g” e “h”, e II (revogado pelo Ajuste SINIEF 43/23)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_07_05.md",
+      "diz": "a cláusula décima primeira, IV traz a redação que nunca teve efeitos (varejo presencial e entrega em domicílio com destinatário identificado por CNPJ), e faltam os §§ 18 e 19 da mesma cláusula e o § 6º da cláusula décima quarta",
+      "vale": "o inciso IV remete às operações do § 5º-D da cl. 9ª (desde 3/8/2026); § 18: DANFE Simplificado - Tipo 2 em contingência com segunda via (desde 3/8/2026); § 19: EPEC não se aplica à Paraíba e ao Paraná (desde 1º/10/2026); cl. 14ª, § 6º: Pedido de Inutilização não se aplica ao Acre, à Bahia e a São Paulo (desde 1º/11/2026)",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 11ª, IV, §§ 18 e 19, e cl. 14ª, § 6º (Ajustes SINIEF 12/25, 13/26, 14/26, 25/26 e 40/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Ajuste SINIEF 072005 contingência NF-e.md",
+      "diz": "o inciso IV da cláusula décima primeira é a \"geração prévia (varejo com CNPJ)\", e a vedação do DANFE eletrônico em contingência \"no varejo com CNPJ\" vem do § 16-B",
+      "vale": "desde 3/8/2026, o inciso IV e o § 16-B tratam das operações do § 5º-D da cl. 9ª (NF-e emitida nas operações previstas para a NFC-e, com DANFE Simplificado - Tipo 2)",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 11ª, IV, e cl. 9ª, §§ 5º-D e 16-B (Ajustes SINIEF 12/25, 13/25, 10/26 e 13/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Perguntas_Frequentes_NFe.md",
+      "diz": "no item 3.24, o prazo máximo de cancelamento da NF-e é de 168 horas (com redução a 24 horas anunciada para 1º/1/2012), e o único impedimento é a saída da mercadoria",
+      "vale": "até 24 horas da Autorização de Uso, desde que não tenha havido circulação da mercadoria, prestação de serviço ou vinculação à Duplicata Escritural",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 12ª, caput (redação do Ajuste SINIEF 44/20)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Manual de Orientação ao Contribuinte - MOC - versão 7.0 - NF-e e NFC-e.md",
+      "diz": "o evento Registro de Saída \"não é mais utilizado\", substituído pelos eventos que evidenciam a circulação da mercadoria",
+      "vale": "o ajuste mantém em vigor a cl. 13ª-A e o evento na lista da cl. 15ª-A, § 1º, VIII; é a posição cobrada (Registro de Saída e, na falta, data de emissão); o MOC registra só o desuso operacional",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 13ª-A e cl. 15ª-A, § 1º, VIII; MOC 7.0, Visão Geral, item 3.1.1",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Questão SINIEF 072005 NF-e.md",
+      "diz": "a data da Autorização de Uso conta o prazo de 180 dias da manifestação do destinatário (na resolução da alternativa B, na tabela das datas e no resumo)",
+      "vale": "desde 1º/6/2026, Confirmação, Desconhecimento e Operação não Realizada podem ser registrados em até 90 dias da autorização, e sem registro nesse prazo considera-se ocorrida a operação",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 15ª-C, caput e § 6º (Ajuste SINIEF 14/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_07_05.md",
+      "diz": "na cláusula décima quinta-C, os eventos conclusivos podem ser registrados em até 180 dias da autorização (caput), e a operação se presume ocorrida após 180 dias sem registro (§ 6º)",
+      "vale": "90 dias nos dois casos, desde 1º/6/2026",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 15ª-C, caput e § 6º (Ajuste SINIEF 14/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Manifestação do destinatário NF-e.md",
+      "diz": "fora do Anexo II, o prazo geral para os eventos conclusivos é de 180 dias (no \"Detalhando\", no resumo e na correlação)",
+      "vale": "90 dias desde 1º/6/2026; a presunção de operação ocorrida também passou a 90 dias",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 15ª-C, caput e § 6º (Ajuste SINIEF 14/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Manual de Orientação ao Contribuinte - MOC - versão 7.0 - NF-e e NFC-e.md",
+      "diz": "no item 3.2.1.5, o destinatário \"poderá enviar uma única mensagem\" de Confirmação, Desconhecimento ou Operação não Realizada, valendo a última",
+      "vale": "cada evento conclusivo pode ser registrado até duas vezes, valendo o mais recente, com retificação em até 30 dias da primeira manifestação",
+      "fonte": "Ajuste SINIEF 7/2005, cl. 15ª-C, §§ 2º e 3º (Ajuste SINIEF 43/23)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Manual de Orientação ao Contribuinte - MOC - versão 7.0 - NF-e e NFC-e.md",
+      "diz": "o item 5.1.6 e a Tabela 5-4 trazem a denegação de uso como resultado vigente",
+      "vale": "o texto é o do manual (sem atualização), mas a regra mudou: irregularidade fiscal = rejeição desde 1º/8/2024",
+      "fonte": "Ajuste SINIEF 7/2005, cláusula sétima, I, “g” e “h”, e II revogado (Ajuste SINIEF 43/23)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_19_16.md",
+      "diz": "traz como vigente o § 4º da cláusula primeira (destinatário identificado por CNPJ exige NF-e, modelo 55)",
+      "vale": "o § 4º foi acrescido pelo Ajuste SINIEF 11/25, revogado pelo Ajuste SINIEF 12/26 antes de produzir efeitos; não está em vigor",
+      "fonte": "Ajuste SINIEF 19/16, nota da cláusula primeira, § 4º; Ajuste SINIEF 12/26, cláusula primeira",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Manual de Orientação ao Contribuinte - MOC - versão 7.0 - NF-e e NFC-e.md",
+      "diz": "no item 2.2.3, a NFC-e substitui só o modelo 2, o cupom de ECF e o CF-e-SAT",
+      "vale": "desde 1º/2/2023 a NFC-e substitui também a Nota Fiscal, modelo 4 (o manual ficou atrás do ajuste)",
+      "fonte": "Ajuste SINIEF 19/16, cláusula primeira, IV (Ajuste SINIEF 54/22)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/NF-e CT-e MDF-e características comuns.md",
+      "diz": "a NFC-e substitui a nota modelo 2, o cupom de ECF e o CF-e-SAT (lista fechada, com exemplo de cobrança baseado nela)",
+      "vale": "substitui também a Nota Fiscal, modelo 4",
+      "fonte": "Ajuste SINIEF 19/16, cláusula primeira, IV (Ajuste SINIEF 54/22)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_19_16.md",
+      "diz": "traz a redação do Ajuste SINIEF 11/25 como vigente: identificação do destinatário \"pelo CPF\" (cl. 4ª, VII, caput), \"o adquirente informe o CPF\" (cl. 10ª, § 3º, I, b, 1) e \"CPF do destinatário\" no EPEC (cl. 14ª, § 1º, II, b)",
+      "vale": "o Ajuste SINIEF 11/25 foi revogado sem produzir efeitos; vigoram \"CNPJ ou CPF\" nos três pontos",
+      "fonte": "Ajuste SINIEF 19/16, cl. 4ª, VII, caput; cl. 10ª, § 3º, I, b, 1; cl. 14ª, § 1º, II, b; Ajuste SINIEF 12/26, cláusula primeira",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_19_16.md",
+      "diz": "cl. 4ª, VII, c: \"nas entregas em domicílio\"",
+      "vale": "\"nas operações não presenciais\", desde 3/8/2026",
+      "fonte": "Ajuste SINIEF 19/16, cl. 4ª, VII, c (Ajuste SINIEF 9/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_9_07.md",
+      "diz": "o caput da cláusula primeira termina em \"documentos.”;\" e o inciso VII aparece como título; na cláusula quarta falta o § 2º; o § 5º da cláusula quinta termina cortado em \"Anexo III do\"",
+      "vale": "o oficial traz \"documentos:\" (os sobrados ”; também constam da página oficial), o § 2º da cláusula quarta (credenciamento de ofício do obrigado ao CT-e) e o § 5º completo (\"…de que trata o Anexo III do Convênio s/nº, de 15 de dezembro de 1970.\")",
+      "fonte": "Ajuste SINIEF 09/07, cláusula primeira, caput; cláusula quarta, § 2º; cláusula quinta, § 5º",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Assinatura digital do CT-e.md",
+      "diz": "a regra do certificado com CNPJ de qualquer dos estabelecimentos está na \"cláusula quarta, § 2º\" do Ajuste SINIEF 09/07 (também na tabela de evolução, \"cl. 4ª, § 2º\") e \"não consultei a redação original de 2007\"",
+      "vale": "está na cláusula quinta, § 2º (a cláusula quarta trata do credenciamento); a redação original, até 30/4/2009, exigia o CNPJ do estabelecimento emitente ou da matriz",
+      "fonte": "Ajuste SINIEF 09/07, cláusula quinta, § 2º, e nota da redação original",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/MOC_CTe_VisaoGeral_v4.00.md",
+      "diz": "a versão de agosto de 2022 ainda descreve o FS-DA e o EPEC como modalidades de emissão do CT-e",
+      "vale": "o FS-DA saiu do Ajuste com efeitos desde 1º/1/2024 e o EPEC com efeitos desde 5/10/2026, substituídos pela contingência off-line; falta na pasta a nota técnica que adapta o manual",
+      "fonte": "Ajuste SINIEF 9/07, cl. 13ª (redação dos Ajustes SINIEF 12/23 e 26/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CT-e EPEC contingency rules.md",
+      "diz": "para o CT-e OS com a internet fora do ar, a saída é o FS-DA, e a extinção do EPEC e do FS-DA é só uma previsão de nota técnica",
+      "vale": "o FS-DA foi revogado no Ajuste com efeitos desde 1º/1/2024 e o EPEC com efeitos desde 5/10/2026; a contingência vigente no Ajuste é a SVC ou a off-line",
+      "fonte": "Ajuste SINIEF 9/07, cl. 13ª, I, III e V",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CT-e cancelamento prazo.md",
+      "diz": "reproduz, de legislação estadual, que o cancelamento cabe até 168 horas “da emissão do CT-e”",
+      "vale": "o prazo de 168 horas conta da concessão da Autorização de Uso",
+      "fonte": "Ajuste SINIEF 9/07, cl. 14ª, caput; MOC CT-e 4.00, item 6.2.1, regra O06",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/Ajuste SINIEF 092007 e CT-e.md",
+      "diz": "o § 8º da cláusula décima quarta admite o pedido extemporâneo “em casos excepcionais”",
+      "vale": "o § 8º diz só que, a critério de cada unidade federada, poderá ser recepcionado o pedido de cancelamento de forma extemporânea; “casos excepcionais” vem de legislação estadual",
+      "fonte": "Ajuste SINIEF 9/07, cl. 14ª, § 8º",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/AJUSTE SINIEF_21_10.md",
+      "diz": "traz o § 2º da cláusula terceira na redação do Ajuste SINIEF 27/25 (“Deverá ser emitido um MDF-e distinto… documentos referentes às cargas destinadas à respectiva unidade federada”)",
+      "vale": "desde 1º/6/2026, “Deve ser emitido um MDF-e distinto… documentos referentes às cargas a serem descarregadas em cada uma delas” (mudança de redação, sem mudar o sentido)",
+      "fonte": "Ajuste SINIEF 21/10, cl. 3ª, § 2º (redação do Ajuste SINIEF 5/26)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Leis Seca · Auditoria/Perguntas_Frequentes_NFe.md",
+      "diz": "pergunta 8.1, o CSOSN é usado na NF-e \"exclusivamente quando o Código de Regime Tributário - CRT for igual a \"1\"\"",
+      "vale": "o CSOSN é usado quando o CRT for 1 ou 4 (o MEI também usa CSOSN)",
+      "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa (Ajuste SINIEF 39/23)",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CSOSN códigos 101 e 102.md",
+      "diz": "o CSOSN \"é usado somente quando o CRT = 1\" e \"só é informado quando o CRT = 1\"",
+      "vale": "CRT 1 ou 4",
+      "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CSOSN 202 na revenda.md",
+      "diz": "\"O CSOSN só é usado com CRT 1\"",
+      "vale": "CRT 1 ou 4",
+      "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CSOSN 201 e ICMS substituição tributária.md",
+      "diz": "\"O CSOSN só aparece na NF-e quando CRT = 1\"",
+      "vale": "CRT 1 ou 4",
+      "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa",
+      "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · Auditoria NFE/CFOP, CST, CSOSN e cBenef.md",
+      "diz": "o material não diz se o MEI (CRT 4) usa CST ou CSOSN, ponto deixado para conferir",
+      "vale": "o MEI (CRT 4) usa o CSOSN",
+      "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa",
+      "visto_em": "2026-11-19"
     }
   ],
   "decisoes_do_aluno": [
