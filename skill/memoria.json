@@ -1518,6 +1518,20 @@
       "vale": "o MEI (CRT 4) usa o CSOSN",
       "fonte": "Convênio s/nº/1970, Anexo III-A, Nota Explicativa",
       "visto_em": "2026-11-19"
+    },
+    {
+      "onde": "Obsidian · TI/Arquitetura de computação em nuvem com gerenciamento total do provedor.md",
+      "diz": "na Tabela 1, a linha \"Armazenamento (disco)\" aparece como gerida pelo provedor no IaaS",
+      "vale": "o hardware de armazenamento é do provedor, mas no IaaS o consumidor controla o armazenamento provisionado, ao lado do sistema operacional e das aplicações (a própria nota diz, no Bloco 3, que o espaço em disco é provisionado pelo cliente)",
+      "fonte": "NIST SP 800-145, seção 2, Service Models, IaaS",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · TI/Protocolo OAuth e autenticação.md",
+      "diz": "o fluxo password (senha do dono do recurso) é \"desaconselhado\", no mesmo patamar do implicit (fundamentação e tabela de fluxos)",
+      "vale": "a melhor prática atual proíbe o fluxo password (MUST NOT) e só desaconselha o implicit (SHOULD NOT)",
+      "fonte": "RFC 9700, seções 2.4 e 2.1.2",
+      "visto_em": "2026-11-20"
     }
   ],
   "decisoes_do_aluno": [

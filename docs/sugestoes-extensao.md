@@ -143,3 +143,11 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 - Um comentário veio cortado no fim (só o exemplo de XML), com o aviso da extensão; nada que decidisse a questão. Outro foi marcado como possivelmente incompleto, mas estava inteiro (falso alarme do aviso).
 - Em cerca de 10 questões de resposta "Certo", nada diz qual trecho fez o aluno marcar "Errado"; o trecho riscado é a confusão mais provável (item 1 da seção 5).
 - O campo de assunto do site está errado em 8 questões ("MOC MDF-e" para questões de NF-e). É dado do TEC, não da extensão; o plano corrige pelo conteúdo.
+
+## Uso de 2026-11-20 (erradas de TI - Infraestrutura e Segurança da Informação, 2ª revisão, 13 questões, schema 2 inteiro)
+
+- O export chegou completo (13 de 13), sem aviso, com a ficha em todas (nenhuma reincidente: 1 erro cada).
+- 4 questões sem comentário (E5, E7, E8, E10), quase um terço do caderno: o diagnóstico saiu da fonte oficial (NIST SP 800-145, RFC 6749, documentação dos provedores) e a pesquisa reforçou. A extensão não tem o que fazer.
+- Nas 2 ME só vieram a correta e a marcada (decisão do usuário de 2026-11-11: continua assim); o comentário da E2 diz que as demais são jogos de palavras.
+- 1 imagem só por link (E13), dispensável: a explicação fecha sem ela.
+- Nas 3 C/E de resposta "Certo" (E6, E7, E10), nada diz qual trecho fez o aluno marcar "Errado"; em duas delas (E7, E10) também não há comentário, e o trecho riscado é a suposição mais provável (item 1 da seção 5). Nada novo a pedir à extensão.
