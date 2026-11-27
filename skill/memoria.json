@@ -1532,6 +1532,1217 @@
       "vale": "a melhor prática atual proíbe o fluxo password (MUST NOT) e só desaconselha o implicit (SHOULD NOT)",
       "fonte": "RFC 9700, seções 2.4 e 2.1.2",
       "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · TI/Escalabilidade e elasticidade em computação em nuvem.md",
+      "diz": "item que afirme recursos \"ilimitados\" ao consumidor é errado, porque a absolutização é erro (armadilha correlata nº 2 e última linha da tabela de diagnóstico), sem ressalva",
+      "vale": "o que se julga é a percepção do consumidor; escalabilidade \"praticamente infinita\" ou capacidade que parece ilimitada está certo (resposta oficial da Q2 (TEC 2589546)), e só cai a afirmação de recursos ilimitados de fato",
+      "fonte": "NIST SP 800-145, características essenciais (elasticidade rápida)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · TI/Visibilidade de dados em nuvem pública.md",
+      "diz": "na tabela \"Modelos de implantação\", a nuvem comunitária fica \"compartilhada entre os membros\" (coluna \"Onde fica\")",
+      "vale": "a comunitária pode ficar dentro ou fora das instalações e ser de uma ou mais organizações da comunidade, de um terceiro ou de combinação deles; \"compartilhada entre os membros\" diz quem usa, e não onde fica",
+      "fonte": "NIST SP 800-145, modelos de implantação (nuvem comunitária)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · TI/Princípios de controle de acesso 1.md",
+      "diz": "o objetivo do privilégio mínimo é reduzir o dano de erro, abuso ou conta invadida (texto, resumo e tabela \"Princípios de controle de acesso\"), sem citar a superfície de ataque",
+      "vale": "o privilégio mínimo também reduz a superfície de ataque (menos permissões, menos caminhos de abuso); a redução da superfície de ataque inclui aplicar o privilégio mínimo",
+      "fonte": "NIST SP 800-53 Rev. 5, SA-15(5), discussão",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · TI/Arquitetura de computação em nuvem com gerenciamento total do provedor.md",
+      "diz": "\"FaaS (serverless)\", como se fossem sinônimos",
+      "vale": "FaaS é o modelo serverless mais comum, mas serverless também abrange back-end como serviço (BaaS), bancos de dados, contêineres e edge serverless",
+      "fonte": "documentação do fabricante sobre serverless, seção \"Tipos de computação serverless\"",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · ICMS/ICMS em combustíveis incidência única e fato gerador.md",
+      "diz": "põe o GLP entre os derivados de petróleo, com imposto sempre no Estado do consumo, sem ressalvar o GLP derivado do gás natural (GLGN); e dá o rol do art. 2º da LC 192 com “diesel + suas correntes”, mas sem as correntes da gasolina",
+      "vale": "o GLGN deriva do gás natural e segue a regra dos não derivados de petróleo (repartição entre contribuintes; Estado de origem para não contribuinte); desde a LC 227/2026 o rol tem “gasolina e suas correntes” e “diesel e suas correntes”",
+      "fonte": "CF, art. 155, § 4º, I a III; LC 192/2022, art. 2º, I e II, e art. 3º, II a IV",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Fiscalização tributária.md",
+      "diz": "o art. 196 do CTN obriga a lavrar os termos que documentam o início do procedimento e manda a legislação fixar prazo máximo para concluí-lo; cita o \"art. 194, parágrafo único\"",
+      "vale": "desde a LC 236/2026, o art. 196 manda lavrar os termos que documentam o procedimento, e o § 2º exige documento prévio de início da fiscalização com o prazo de duração do procedimento; o antigo parágrafo único do art. 194 é hoje o § 1º",
+      "fonte": "CTN, art. 196, caput e § 2º, IV, e art. 194, § 1º (LC 236/2026)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Sucessão, ITCMD e renúncia hereditária.md",
+      "diz": "\"O domicílio do herdeiro jamais define a competência tributária\" e, nas dicas, \"Domicílio do herdeiro nunca define competência\"",
+      "vale": "com o falecido domiciliado ou residente no exterior, a competência é do Estado do domicílio do sucessor ou legatário",
+      "fonte": "EC 132/2023, art. 16, III; LC 227/2026, art. 159, I, b; Lei 5.077/1989 (AL), art. 170, parágrafo único, II",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - IPVA ITCMD.md",
+      "diz": "o art. 180 da Lei 5.077 aparece numerado \"Art. 18o.\" (letra \"o\" no lugar do zero)",
+      "vale": "é o art. 180; o texto limpo da lei está em \"Vade Mecum LTE-AL - Tudo.md\"",
+      "fonte": "Lei 5.077/1989, art. 180",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Direito Tributário/Responsabilidade tributária da sucessora por multas.md",
+      "diz": "na tabela \"Multa moratória × multa punitiva\", a natureza da multa moratória é \"indenizatória/ressarcitória do atraso\"",
+      "vale": "para o STJ a multa moratória é sanção, e por isso a denúncia espontânea a afasta; o art. 138 do CTN agora o diz expressamente; quem compensa o atraso são os juros de mora",
+      "fonte": "CTN, art. 138 (redação da LC 236/2026); STJ, REsp 1.149.022/SP (Tema 385 dos repetitivos)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Diferenciação de alíquotas do IPVA na Reforma Tributária.md",
+      "diz": "antes da EC 132/2023, o § 6º do art. 155 permitia diferenciar só por tipo e utilização \"nos termos da redação original\", e \"tipo\" seria critério \"desde a redação original do §6º\"",
+      "vale": "a redação original da CF não tinha o § 6º; ele veio da EC 42/2003 (alíquotas mínimas pelo Senado e diferenciação por tipo e utilização), e a EC 132/2023 acrescentou valor e impacto ambiental",
+      "fonte": "CF, art. 155, § 6º, I e II (EC 42/2003 e EC 132/2023)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Incidência do IPVA após emendas constitucionais 2.md",
+      "diz": "trata a regra dos veículos terrestres com 20 anos ou mais como \"imunidade/isenção constitucional\" e \"não incidência/isenção\"",
+      "vale": "a CF tira esses veículos da incidência (regra constitucional, não isenção); isenção é benefício da lei estadual, como a do veículo terrestre com 15 anos ou mais em Alagoas",
+      "fonte": "CF, art. 155, § 6º, III, e (EC 137/2025); Lei 6.555/2004 (AL), art. 6º, V",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - IPVA ITCMD.md",
+      "diz": "no art. 24, caput, da Lei 6.555, \"em até o6 (seis) parcelas\" (letra \"o\" no lugar do zero), além de notas de curso dentro do texto da lei (ex.: parênteses explicativos no art. 6º, § 13, e no art. 18, IV)",
+      "vale": "\"em até 06 (seis) parcelas mensais e sucessivas\"; o texto limpo está em \"Vade Mecum LTE-AL - Tudo.md\"",
+      "fonte": "Lei 6.555/2004 (AL), art. 24, caput",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "erros de conversão na Lei 5.900: “não- tributadas” (art. 35), “não- incidência” (art. 36, II) e “redução; .” (art. 37, II)",
+      "vale": "“não-tributadas”, “não-incidência” e “redução;” (sem efeito no conteúdo)",
+      "fonte": "Lei 5.900/1996 (AL), art. 35, art. 36, II, e art. 37, II",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 28, § 4º, da Lei 6.771 termina em \"dispensada instrução probatória à parte incontestora\"",
+      "vale": "\"dispensada instrução probatória à parte incontroversa\" (erro de conversão)",
+      "fonte": "Lei 6.771/2006 (AL), art. 28, § 4º (redação da Lei 8.076/2018)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "entre as alíneas a e b do art. 28, § 1º, II, da Lei 6.771 há uma nota de remissão (\"↳ REMISSÃO · CF/1988, ART. 103-A\") com o texto do art. 103-A da CF, que não é texto da lei",
+      "vale": "o § 1º, II, tem só as alíneas a e b; a remissão é anotação de material de curso",
+      "fonte": "Lei 6.771/2006 (AL), art. 28, § 1º, II (redação da Lei 9.127/2023)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 42, § 2º da Lei 6.771, “Vice- Presidente do CTE” (com espaço)",
+      "vale": "“Vice-Presidente do CTE” (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.771/2006 (AL), art. 42, § 2º",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 38-A, § 5º da Lei 6.771, “sem prejuízo . de suas atribuições” e o parágrafo termina em “no CTE”, sem ponto",
+      "vale": "“sem prejuízo de suas atribuições na Procuradoria Geral do Estado, receberão, cada um, 4 (quatro) jetons, por mês de atuação no CTE.” (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.771/2006 (AL), art. 38-A, § 5º (Lei 8.076/2018, art. 2º, IX)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 38, § 7º da Lei 6.771, “observando- se” (com espaço)",
+      "vale": "“observando-se” (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.771/2006 (AL), art. 38, § 7º (redação da Lei 9.127/2023)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "“consultente” no art. 58, §§ 3º a 5º, e no caput do art. 61 da Lei 6.771",
+      "vale": "“consulente”, a forma que a própria lei usa no art. 57, V, e no art. 58, III (provável erro de digitação; a fonte oficial não pôde ser lida para confirmar)",
+      "fonte": "Lei 6.771/2006 (AL), art. 57, V, e art. 58, III",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "entre o caput e o § 1º do art. 97-C da Lei 6.771 há uma nota de remissão (“↳ REMISSÃO · CTN, ART. 106, II”) que não é texto da lei e cita só a alínea a do inciso II",
+      "vale": "o art. 97-C tem caput e §§ 1º a 5º; a remissão é anotação de material de curso, e o CTN, art. 106, II, tem três alíneas (a, b e c), sendo a c a da penalidade menos severa",
+      "fonte": "Lei 6.771/2006 (AL), art. 97-C; CTN, art. 106, II",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 172, IV da Lei 5.077 termina em \"trânsito em julgado. (NR)\"",
+      "vale": "termina em \"trânsito em julgado.\"; o \"(NR)\" é resto da lei que deu a redação (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 5.077/1989, art. 172, IV",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "no art. 3º da Lei 6.555, o conceito de veículo novo aparece como \"Parágrafo único. §1º\"",
+      "vale": "o antigo parágrafo único foi renumerado para § 1º (a mesma lei acrescentou os §§ 2º e 3º); o rótulo \"Parágrafo único\" é resto da redação anterior (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.555/2004, art. 3º, § 1º (Lei 7.745/2015, art. 2º, I)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Vade Mecum LTE-AL - Tudo.md",
+      "diz": "o art. 18, caput, da Lei 6.771 termina em \"sempre que constatada infração . à legislação tributária\"",
+      "vale": "\"sempre que constatada infração à legislação tributária.\" (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "Lei 6.771/2006 (AL), art. 18, caput (redação da Lei 8.076/2018)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/01-Código Tributário Nacional - Lei 5.172_1966.md",
+      "diz": "no art. 107, § 3º, “efeitos exclusivamente em relação ao consultente”",
+      "vale": "“consulente” (erro de digitação do arquivo, sem efeito no conteúdo)",
+      "fonte": "LC 236/2026, art. 1º (CTN, art. 107, § 3º)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/01-Código Tributário Nacional - Lei 5.172_1966.md",
+      "diz": "no art. 151, § 1º, “obrigações assessorias … consequentes”",
+      "vale": "o texto oficial traz “obrigações assessórias … conseqüentes” (grafia da lei; sem efeito no conteúdo)",
+      "fonte": "CTN, art. 151, parágrafo único, hoje § 1º (LC 236/2026)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "no art. 178 (nova redação do art. 2º da LC 192), “O art. 2º. da Lei Complementar nº 192” e dois parágrafos numerados como “§ 2º”, o primeiro sendo a definição das correntes",
+      "vale": "a definição das correntes é o § 1º do art. 2º da LC 192, e “art. 2º” vai sem o ponto (erros de conversão)",
+      "fonte": "LC 192/2022, art. 2º, § 1º (incluído pela LC 227/2026)",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Leis Seca · Direito Tributário/04-IBS, CBS e IS - LC 227_2026.md",
+      "diz": "no art. 149, III, b, e § 1º, as alíneas entre aspas com espaço antes (\" b\", \" c\", \" f\")",
+      "vale": "o texto oficial traz \"b\", \"c\" e \"f\", sem o espaço (o mesmo erro de conversão já registrado para os arts. 113 a 127)",
+      "fonte": "LC 227/2026, art. 149, III, b, e § 1º",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência tributária do ITCMD em herança internacional.md",
+      "diz": "na tabela final, \"Doação — doador no exterior: LC federal (regra inalterada) | Depende de LC\", e, nas armadilhas, que para bens móveis e bens no exterior \"quem importa é o de cujus, não o herdeiro\"",
+      "vale": "com doador no exterior, o imposto cabe ao Estado do domicílio do donatário (e, se ambos estiverem no exterior, ao Estado onde estiver o bem), pela regra provisória da EC 132/2023 e hoje pela LC 227/2026; com falecido domiciliado no exterior, decide o domicílio do sucessor",
+      "fonte": "EC 132/2023, art. 16, II e III; LC 227/2026, arts. 158, II, b, e 159, I, b, II, b, e III; Lei 5.077/1989 (AL), art. 170, parágrafo único",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência do ITCMD conforme EC 1322023.md",
+      "diz": "entre as \"3 armadilhas clássicas do ITCMD\", \"Herdeiro/donatário no lugar de de cujus/doador → inversão de sujeito\", sem ressalva",
+      "vale": "o domicílio do donatário decide quando o doador está no exterior, e o do sucessor quando o falecido estava no exterior; a afirmação absoluta leva a errar itens sobre esses casos",
+      "fonte": "CF, art. 155, § 1º, III; EC 132/2023, art. 16, II e III; LC 227/2026, art. 159, I, b, e II, b; Lei 5.077/1989 (AL), art. 170, parágrafo único",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Reforma Tributária/Competência do ITCMD conforme EC 1322023.md",
+      "diz": "apresenta como \"transcrição literal\" um dispositivo que começa por \"O imposto previsto no inciso I, \"b\", do caput deste artigo\" e manda revisar os \"§§ 1º, 1º-A e 1º-B\" do art. 155",
+      "vale": "o ITCMD é o art. 155, I, sem alínea, e o art. 155 não tem §§ 1º-A nem 1º-B; o texto vigente é o § 1º, VI (\"será progressivo em razão do valor do quinhão, do legado ou da doação\")",
+      "fonte": "CF, art. 155, I e § 1º, VI",
+      "visto_em": "2026-11-20"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo de oportunidade questão de economia.md",
+      "diz": "no Bloco 1, alternativa A, que o custo de oportunidade \"é justamente o custo que muda conforme a decisão de produzir mais ou menos\", e, na Tabela 1, que ele varia com a produção (\"Sim, e em regra de forma crescente\")",
+      "vale": "custo de oportunidade não pertence ao eixo fixo × variável (a própria nota, no Bloco 3, diz que ele classifica \"sem olhar se varia com a produção\"); um custo fixo não afundado também tem custo de oportunidade; o \"crescente\" é a lei dos custos de oportunidade crescentes da curva de possibilidades de produção, não uma propriedade do custo da firma",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Bens de Giffen e elasticidade.md",
+      "diz": "no resumo manuscrito do topo, \"material reciclável subindo de preço\" como exemplo de bem de Giffen, tanto para a elasticidade-preço quanto para a elasticidade-renda",
+      "vale": "quem oferta mais reciclável porque o preço subiu segue a lei da oferta, e o exemplo nem trata de renda; o exemplo típico de Giffen é um alimento básico, bem inferior com grande peso no orçamento de famílias pobres, como o próprio corpo da nota diz",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Bens de Giffen e elasticidade.md",
+      "diz": "no resumo manuscrito do topo, o Giffen é a \"única EPD positiva\"",
+      "vale": "o bem de Veblen também tem demanda positivamente inclinada (elasticidade-preço positiva na faixa de ostentação), como a tabela da própria nota mostra; o Giffen é a exceção à lei da demanda explicada pelo efeito renda",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Elasticidade-preço e suas aplicações econômicas.md",
+      "diz": "no curto prazo a oferta \"é inelástica\" (tabela: \"Inelástica (Es < 1)\"), como regra",
+      "vale": "no curto prazo a oferta é menos elástica que no longo prazo, mas o coeficiente depende do mercado e não é necessariamente menor que 1; perfeitamente inelástica só no período de mercado (o resumo da própria nota diz \"tende a ser\")",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Esterilização cambial e base monetária.md",
+      "diz": "num trecho do Bloco 1, a venda de dólares \"aumenta a base monetária, pois há mais moeda local em circulação\", e a compra de títulos retira moeda do mercado \"ao pagar pelos títulos\" (o resto da nota diz o contrário, e certo)",
+      "vale": "vender dólares contrai a base (o Banco Central recebe reais); comprar títulos a expande (o Banco Central paga reais)",
+      "fonte": "conhecimento consolidado (fatores condicionantes da base monetária)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Swap cambial do Banco Central.md",
+      "diz": "a ponta de juros dos contratos do Banco Central é a taxa DI, \"não a Selic propriamente dita\", e o contrato tem \"uma ponta\" na \"taxa DI de um dia\"",
+      "vale": "a descrição oficial do Banco Central diz que ele recebe a variação da Selic; a B3 tem um contrato com ponta em Selic (taxa média das operações compromissadas de um dia), criado com o Banco Central para os leilões, e outro com ponta em DI; a nota induz a julgar errado item que fale em Selic",
+      "fonte": "Banco Central, página \"Swap cambial\"; B3, especificações dos contratos de swap cambial com ajuste periódico",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Swap cambial do Banco Central.md",
+      "diz": "na anotação do topo, \"o BACEN vende esses swaps\" e o investidor \"compra\" o swap para se proteger da alta do dólar (logo depois de copiar que quem vende o contrato fica protegido e que o comprador é o BC)",
+      "vale": "na nomenclatura oficial, o Banco Central é o comprador do swap tradicional e quem vende o contrato fica protegido da alta do dólar; a compra do contrato pelo Banco Central funciona como injeção de dólares no mercado futuro; \"vendido em dólar\" é a posição econômica, não o nome da ponta no contrato",
+      "fonte": "Banco Central, página \"Swap cambial\"; Banco Central, documentação das atuações no mercado de câmbio (modalidade tradicional = posição compradora)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/DBGG e operações compromissadas.md",
+      "diz": "as compromissadas entram na DBGG “justamente por serem instrumentos de política monetária” (“o fato de ser política monetária é justamente o motivo da inclusão”)",
+      "vale": "entram apesar de serem política monetária, porque são feitas com títulos públicos e têm estreita relação com a dívida do Tesouro Nacional",
+      "fonte": "Banco Central, metodologia da Dívida Bruta do Governo Geral (estatísticas fiscais)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/DBGG e operações compromissadas.md",
+      "diz": "na tabela da DBGG, “Finalidade: medir o endividamento total do setor público”",
+      "vale": "a DBGG mede o endividamento bruto do governo geral (três esferas), sem Banco Central e sem estatais; setor público é o perímetro da DLSP",
+      "fonte": "Banco Central, metodologias da DBGG e da DLSP",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Dívida bruta do governo geral 1.md",
+      "diz": "na anotação do topo, “GOVERNO GERAL = Adm. Direta (U/E/DF/M) + Sistema de Prev. Social” e “Governo Central = União”",
+      "vale": "o governo geral abrange a administração direta e a indireta das três esferas e a previdência; governo central é o governo federal (Tesouro e Previdência) mais o Banco Central",
+      "fonte": "Banco Central, metodologia da DBGG (deduções dos títulos em poder da administração direta e indireta) e agrupamento “Governo Federal e Banco Central” das NFSP",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Dívida líquida e bancos públicos.md",
+      "diz": "a DBGG abrange os débitos “junto ao setor privado, ao setor público financeiro, ao BACEN e ao resto do mundo”",
+      "vale": "a metodologia do Banco Central não lista o Banco Central como credor: os títulos do Tesouro na carteira dele ficam fora, e só as compromissadas entram",
+      "fonte": "Banco Central, metodologia da Dívida Bruta do Governo Geral",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Dívida líquida e bancos públicos.md",
+      "diz": "na anotação, “Setor público → tudo que dá preju entra; tudo que dá lucro sai”",
+      "vale": "o critério é institucional: bancos públicos saem por serem intermediários financeiros; Petrobras e Eletrobras, pela governança de companhia aberta e pela autonomia para captar; o Banco Central entra porque transfere o resultado ao Tesouro",
+      "fonte": "Banco Central, metodologia da Dívida Líquida do Setor Público",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Resultado primário finanças públicas.md",
+      "diz": "na anotação do topo, “RP = Despesas Não Financeiras (Primárias) − Receitas Não Financeiras (Primárias)” e o superávit primário “é usado para amortizar a dívida pública”",
+      "vale": "resultado primário = receitas primárias − despesas primárias (despesas − receitas é o déficit primário); o superávit primário paga primeiro os juros, e só o que sobra deles reduz a dívida",
+      "fonte": "Banco Central, metodologia das NFSP (primário = nominal − juros nominais)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Déficit nominal e NFSP.md",
+      "diz": "na anotação do topo, “Déficit Nominal (DN) = DO + Inflação”",
+      "vale": "déficit nominal = déficit operacional + atualização monetária da dívida (o efeito da inflação sobre o estoque, e não a taxa de inflação)",
+      "fonte": "Banco Central, metodologia das NFSP (juros nominais = juros reais + atualização monetária)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Necessidade de financiamento do setor público 1.md",
+      "diz": "na anotação do topo, chama de “Resultado Primário (Déficit Primário)” o saldo −250 (receitas correntes − consumo − subsídios − transferências) e escreve a NFSP como −350",
+      "vale": "−250 é a poupança do governo (saldo em conta corrente); o primário inclui também o investimento e, com os juros embutidos nas outras receitas, não pode ser isolado; a NFSP é 350, positiva",
+      "fonte": "conhecimento consolidado (contas nacionais: NFSP = investimento público − poupança do governo; na NFSP, déficit tem sinal positivo)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Composição do SFN entidades supervisoras.md",
+      "diz": "a tabela “Estrutura do SFN por segmento” põe as instituições de pagamento entre os operadores do SFN sob o BCB, sem ressalva",
+      "vale": "as instituições de pagamento não compõem o SFN, ainda que reguladas e fiscalizadas pelo BC",
+      "fonte": "Banco Central, quadro de composição do SFN (nota **); Lei 12.865/2013, art. 6º, caput",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão SFN CMN, BC e CVM.md",
+      "diz": "na anotação do topo, “Esses 3 órgãos formam algum colegiado? SIM”",
+      "vale": "nenhum órgão reúne os três; cada um decide no próprio colegiado (o CMN; a Diretoria Colegiada do BC; a diretoria da CVM), e é nesse sentido que o BC fala em “decisão colegiada”",
+      "fonte": "Lei 9.069/1995, art. 8º; LC 179/2021, art. 3º; Lei 6.385/1976, art. 6º",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão SFN composição do sistema financeiro.md",
+      "diz": "que o art. 17 da Lei 4.595 define instituição financeira pela atividade com \"recursos financeiros de terceiros\" e, no resumo, que \"o que define instituição financeira é intermediar recursos de terceiros\"",
+      "vale": "o art. 17 fala em coleta, intermediação ou aplicação (basta uma) de recursos próprios ou de terceiros, além da custódia de valor de terceiros; a nota induz ao erro em item que cobre \"recursos próprios\" ou \"aplicação\"",
+      "fonte": "Lei 4.595/1964, art. 17, caput",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "no art. 39, § 2º, \"refinaranciar a dívida mobiliária federal\" (e, no art. 35, § 1º, II, \"refinarciar dívidas\")",
+      "vale": "\"refinanciar\" nos dois dispositivos (erro de conversão, sem efeito no conteúdo)",
+      "fonte": "LC 101/2000, art. 39, § 2º, e art. 35, § 1º, II",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Lei 13.5062017 e processo sancionador BACEN.md",
+      "diz": "\"a celebração do acordo não afasta o dever do BCB de comunicar os indícios de crime ao MP (art. 31, § 2º)\"",
+      "vale": "o art. 31, § 2º diz que o sigilo da proposta (art. 30, § 1º) não prejudica o dever de comunicar aos órgãos públicos competentes, tão logo recebida a proposta; a comunicação não depende da celebração",
+      "fonte": "Lei 13.506/2017, art. 31, § 2º",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Debêntures (questão de concurso).md",
+      "diz": "o art. 52 da Lei 6.404/1976 está na \"redação da Lei 12.431/2011\"",
+      "vale": "a redação vigente do art. 52 é a dada pela Lei 10.303/2001 (o texto citado na nota está certo; só a lei que o redigiu está trocada)",
+      "fonte": "Lei 6.404/1976, art. 52 (nota de redação)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Swap conceito e característica.md",
+      "diz": "\"NÃO há ajustes diários nos contratos de SWAP\" (e a tabela marca \"Ajuste diário: Não\" para o swap e o põe sempre no balcão)",
+      "vale": "o swap pode ter ou não ajustes periódicos, conforme o modelo do contrato, e pode ser negociado em balcão ou em bolsa; existe swap listado em bolsa com ajustes diários",
+      "fonte": "especificação do contrato Swap Cambial com Ajuste Periódico (SCC) da bolsa brasileira (contrato listado, ajustes diários)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Retornos de escala Cobb-Douglas.md",
+      "diz": "no manuscrito do topo, \"Quando se deriva, tem que subtrair -1 dos expoentes\"",
+      "vale": "ao derivar em relação a um insumo, só o expoente desse insumo cai 1 (subtrai-se 1, e não −1), e o que cai 1 é o grau de homogeneidade da função (produtos marginais de grau α + β − 1), como o corpo da própria nota diz",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo marginal de longo prazo.md",
+      "diz": "\"Na Cobb-Douglas K^α·L^β, a TMST vale (α/β)·(K/L)\"",
+      "vale": "em K^α·L^β, PMgL/PMgK = (β/α)·(K/L); (α/β)·(K/L) só vale quando α é o expoente do trabalho; a troca é a armadilha das questões de proporção ótima",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo médio Cobb-Douglas.md",
+      "diz": "no trecho colado do topo, \"Vou considerar que o trabalho será fixo\" e, logo depois, fixa o capital em 2; escreve \"CT = 2r + r.L\" (no lugar de 2r + 2r·L) e \"o enunciado afirma que CT = 2Y\"",
+      "vale": "com o capital fixo em 2, CT = 2 + 2L = 2 + Y² e CTMe = 2/Y + Y; o item fala em custo total médio, e não em CT = 2Y; a resolução expandida da própria nota está certa",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo de produção — questão 664301.md",
+      "diz": "no trecho colado do topo, repete o comentário: economias de escala quando \"dobram os insumos e a produção mais que dobra\"",
+      "vale": "o mesmo da linha acima; a resolução expandida da própria nota já separa os dois conceitos",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Curva de custo médio de longo prazo.md",
+      "diz": "no trecho colado do topo, \"A curva de custo médio de curto prazo só será necessariamente tangente a curva de custo médio de longo prazo quando os rendimentos de escala forem constantes\"",
+      "vale": "toda curva de custo médio de curto prazo é tangente à de longo prazo (envoltória); o que só acontece com rendimentos constantes (ou no mínimo da curva de longo prazo) é a tangência no ponto de mínimo da curva de curto prazo",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo médio de longo prazo.md",
+      "diz": "na resolução, as economias de escala vêm de rendimentos crescentes (\"dobrar todos os insumos mais que dobra o produto\") \"graças à especialização do trabalho, à indivisibilidade de equipamentos e a compras em volume\"",
+      "vale": "compras em volume barateiam os insumos e geram economias de escala sem rendimentos crescentes de escala (como a própria nota diz mais adiante); especialização e indivisibilidades é que são fontes de rendimentos crescentes",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custos de duas fábricas.md",
+      "diz": "igualar o custo médio da fábrica 1 a 4 daria Y₁ = 8/3 e um custo total de \"≈ 11,3\" (repetido como \"≈ 11,33\" na tabela de alocações)",
+      "vale": "com Y₁ = 8/3 e Y₂ = 1/3, o custo é 32/3 + 4/3 = 12",
+      "fonte": "conhecimento consolidado (cálculo com C₁ = 3Y₁²/2 e C₂ = 4Y₂)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Concorrência perfeita oferta de longo prazo.md",
+      "diz": "no trecho do topo, \"RENDIMENTOS CRESCENTES DE ESCALA = curva de oferta negativamente inclinada\" na concorrência perfeita",
+      "vale": "a oferta de longo prazo negativamente inclinada vem do setor de custo decrescente (insumos que barateiam com a expansão do setor: economias externas); rendimentos crescentes de escala na firma levam ao monopólio natural, fora da concorrência perfeita (a parte expandida da própria nota já diz isso)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Concorrência perfeita longo prazo.md",
+      "diz": "na resolução, que no longo prazo os rendimentos marginais decrescentes (CMg = w/PMg) dão o formato em U ao custo médio e fixam a escala de cada firma",
+      "vale": "no longo prazo o U do custo médio vem das economias e deseconomias de escala; rendimentos marginais decrescentes (um fator fixo) explicam o CMg crescente de curto prazo, como a tabela \"Não confunda\" da própria nota diz",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão sobre PIB e bem-estar.md",
+      "diz": "no resumo do topo, o PIB subestima o bem-estar porque \"não capta economia informal\"",
+      "vale": "a produção informal (e até a ilegal vendida no mercado) está dentro da fronteira de produção das contas nacionais e é estimada; o que fica de fora por definição são os serviços domésticos não remunerados da própria família, o voluntariado e o lazer",
+      "fonte": "SNA 2008, fronteira de produção e cap. 25 (aspectos informais da economia)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/PIB questão de concurso sobre conceitos.md",
+      "diz": "no trecho colado do topo (\"Explicando\"), a alternativa que iguala os bens finais à soma das remunerações \"é verdadeira no contexto do PIB pelo método da renda\", e as remunerações dos fatores incluiriam os impostos menos subsídios sobre a produção e as importações",
+      "vale": "impostos sobre a produção não são remuneração de fator, e a afirmação é falsa porque o PIB a preços de mercado soma às remunerações a depreciação e os impostos indiretos líquidos de subsídios, como diz o corpo da própria nota",
+      "fonte": "conhecimento consolidado (ótica da renda das contas nacionais)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/PNB e pagamentos a fatores externos.md",
+      "diz": "no trecho do topo, copiado do comentário, \"PNB=PIB+RLEE\", com a RLEE como a diferença entre o que os nacionais ganham no exterior e o que os estrangeiros ganham no país",
+      "vale": "PNB = PIB − RLEE, com RLEE = renda enviada − renda recebida, como diz o corpo da própria nota",
+      "fonte": "conhecimento consolidado (identidades das contas nacionais)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/PNB e pagamentos a fatores externos.md",
+      "diz": "no \"P.S.\", a banca consideraria a RLEE como a soma da renda primária e da renda secundária",
+      "vale": "só a renda primária separa o PIB do PNB; a renda secundária leva da renda nacional à renda nacional disponível (a explicação da Q37 (TEC 2856011) tira as doações da conta)",
+      "fonte": "BPM6 (renda primária × renda secundária); SNA 2008 (renda nacional bruta × renda nacional disponível bruta)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos renda líquida.md",
+      "diz": "no trecho colado, a banca considera RLEE o saldo da \"balança de rendas\", igual a renda primária + renda secundária",
+      "vale": "o mesmo da linha acima: a RLEE é só a renda primária",
+      "fonte": "BPM6 (renda primária × renda secundária); SNA 2008 (renda nacional bruta × renda nacional disponível bruta)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/PIB vs PNB em questão.md",
+      "diz": "no trecho colado do topo, conta a doação recebida (1) como renda recebida e chega a uma RLEE de 4",
+      "vale": "doação é renda secundária, não renda de fator; RLEE = 5 − 0 = 5, como diz o corpo da própria nota",
+      "fonte": "BPM6 (renda primária × renda secundária)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos poupança externa.md",
+      "diz": "no trecho colado do topo, a RLEE abrange \"rendas primárias e serviços\" e soma os fretes (10) às remessas de lucros (50)",
+      "vale": "frete é serviço; a RLEE é só a renda primária (aqui, 50); o saldo em transações correntes (40) não muda",
+      "fonte": "BPM6 (serviços de transporte × renda primária)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Contas nacionais PNL e balança comercial.md",
+      "diz": "no trecho colado do topo, \"BC + BS + RLEE = TC\", RLEE = −250 e \"PNBpm = PIBpm + RLEE\"",
+      "vale": "com a RLEE como renda enviada − recebida, transações correntes = bens e serviços − RLEE + renda secundária; aqui RLEE = 250 e PNB = PIB − RLEE (o resultado final não muda)",
+      "fonte": "conhecimento consolidado (identidades das contas nacionais)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Deflator implícito do PIB.md",
+      "diz": "o PIB de 2022 é 125 (\"30+100+30 = 125\") e o PIB real foi de 125 (2022) para 140 (2023) e 120 (2024)",
+      "vale": "30 + 100 + 30 = 160; o PIB real caiu de 160 para 140 e para 120 (o deflator de 2024 continua 1,5)",
+      "fonte": "conhecimento consolidado (conta da própria tabela da questão)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Déficit comercial e poupança externa.md",
+      "diz": "\"Quando há déficit no BP, o país TRANSFERE poupança PARA o resto do mundo\" e, com superávit, \"RECEBE poupança DO resto do mundo\"; e \"Transferência Corrente = - Poupança externa\"",
+      "vale": "quem decide é o saldo em transações correntes (não o do balanço inteiro), com o sentido oposto: déficit em TC = o país recebe (usa) poupança externa; superávit = o país transfere poupança ao exterior",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos em conta-corrente.md",
+      "diz": "\"+BP = - Sext (ou -BP = +Sext)\" e \"se há uma deterioração do BP (fuga de capital), é porque houve um aumento da Poupança Externa\"",
+      "vale": "poupança externa = − saldo em transações correntes; fuga de capital mexe na conta financeira e nas reservas, não na poupança externa",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos poupança externa.md",
+      "diz": "na tabela copiada da explicação, o investimento estrangeiro direto vale 50",
+      "vale": "a questão traz 200; não muda a resposta",
+      "fonte": "dados do enunciado da questão",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Poupança do setor privado (BP).md",
+      "diz": "com conta corrente positiva \"alguém perdeu\" e o resto do mundo \"absorveu esse prejuízo\"",
+      "vale": "superávit em transações correntes significa que o país empresta poupança ao exterior (poupança externa negativa); não há perda nem prejuízo",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Estrutura do Balanço de Pagamentos brasileiro.md",
+      "diz": "a conta de capital recebe \"bens de migrantes\" e a \"aquisição/cessão de ativos não financeiros não produzidos (patentes, licenças)\"; e \"cessão de patentes\" vai para a conta de capital",
+      "vale": "no BPM6, a negociação de patentes desenvolvidas em pesquisa vai para serviços (pesquisa e desenvolvimento), e o patrimônio de migrantes não impacta mais a conta capital; marcas seguem na conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3; conceito da conta capital (BPM6)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Estrutura do Balanço de Pagamentos brasileiro 1.md",
+      "diz": "\"marcas/patentes são ativos intangíveis → Conta Capital\" (também na árvore, na tabela final e no mnemônico)",
+      "vale": "no BPM6, a negociação de patentes desenvolvidas em pesquisa vai para serviços (pesquisa e desenvolvimento); só as marcas seguem na conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Estrutura do Balanço de Pagamentos brasileiro 2.md",
+      "diz": "o mesmo texto da nota \"1\": \"marcas/patentes são ativos intangíveis → Conta Capital\"",
+      "vale": "patentes desenvolvidas em pesquisa → serviços (pesquisa e desenvolvimento); marcas → conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Contas do Balanço de Pagamentos brasileiro.md",
+      "diz": "a conta capital no BP brasileiro é \"uma conta pequena (transferências de capital, patentes)\"",
+      "vale": "no BPM6, patentes desenvolvidas em pesquisa vão para serviços; a conta capital tem transferências de capital e ativos não financeiros não produzidos, como marcas",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3; conceito da conta capital (BPM6)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos poupança externa.md",
+      "diz": "na tabela \"Onde cada transação é lançada (BPM6)\", \"Transferências de capital, patentes e marcas | Conta capital\"",
+      "vale": "no BPM6, patentes desenvolvidas em pesquisa vão para serviços (pesquisa e desenvolvimento); marcas e transferências de capital ficam na conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos questão de concurso.md",
+      "diz": "a conta capital tem ativos não financeiros não produzidos como \"marcas, patentes, passe de atleta\"",
+      "vale": "patentes desenvolvidas em pesquisa saíram da conta capital no BPM6 e vão para serviços; marcas e passes de atletas seguem nela",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos saldos.md",
+      "diz": "a \"venda definitiva da marca ou patente\" é ativo não produzido registrado na conta capital (também nas tabelas finais)",
+      "vale": "venda definitiva de marca → conta capital; venda de patente desenvolvida em pesquisa → serviços (pesquisa e desenvolvimento), no BPM6",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Evolução do balanço de pagamentos.md",
+      "diz": "na árvore da estrutura (BPM6), a conta capital tem \"Ativos não financeiros não produzidos (patentes, marcas)\"",
+      "vale": "patentes desenvolvidas em pesquisa vão para serviços no BPM6; marcas ficam na conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Saldo de transações correntes.md",
+      "diz": "a conta de capital trata de ativos não produzidos como \"marcas, patentes como ativo, direitos de exploração\"",
+      "vale": "patentes desenvolvidas em pesquisa vão para serviços no BPM6; marcas e direitos de exploração ficam na conta capital",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Lucros reinvestidos no balanço de pagamentos.md",
+      "diz": "na tabela copiada da explicação, investimento direto é o fluxo \"geralmente, acima de 10% do capital social\"",
+      "vale": "10% ou mais do poder de voto (BPM6); o capital social era o critério do BPM5",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 3 (BPM6), seção 2 e nota 2",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Lucros reinvestidos no balanço de pagamentos.md",
+      "diz": "\"a inclusão dos lucros reinvestidos nas estatísticas do Bacen veio com essa metodologia\" (BPM6, 2015)",
+      "vale": "o Banco Central já compilava os lucros reinvestidos, interrompeu em 1999 por limitação das fontes e retomou a compilação com o BPM6, em 2015",
+      "fonte": "Banco Central do Brasil, Nota Metodológica nº 2 (BPM6), seção 4; Nota Metodológica nº 3, seção 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos questão de concurso.md",
+      "diz": "no trecho colado do fórum, \"Saldo BP = (-) Ativos de Reserva = saldo TC + conta capital + conta financeira\" e \"valor negativo para Ativos de Reservas = aumento\", sem avisar que é a convenção do BPM5 e sem erros e omissões",
+      "vale": "no BPM6, aumento de ativos de reserva tem sinal positivo, e a conta financeira entra com sinal trocado na identidade (transações correntes + conta capital − conta financeira + erros e omissões = 0); o sinal negativo para aumento de reservas era do BPM5 (\"haveres da autoridade monetária\")",
+      "fonte": "Banco Central do Brasil, Nota metodológica do BPM6, item 3.3 e Quadro 2",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos questão de concurso.md",
+      "diz": "no trecho colado do comentário, as remessas de juros ficam em \"Transferências de renda (A4)\"",
+      "vale": "juros são renda primária, em transações correntes (o texto próprio da nota já diz isso)",
+      "fonte": "Banco Central do Brasil, Nota metodológica do BPM6, Anexo I",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos superavitário.md",
+      "diz": "a identidade do BPM6 é \"TC + Conta Capital = Conta Financeira (+ Erros e Omissões)\", sem deixar claro de que lado ficam os erros e omissões",
+      "vale": "saldo da conta financeira − saldo de transações correntes − saldo da conta capital = erros e omissões, isto é, conta financeira = transações correntes + conta capital + erros e omissões; lido como \"TC + CK = CF + E&O\", o sinal dos erros e omissões sai trocado",
+      "fonte": "Banco Central do Brasil, Nota metodológica do BPM6, Quadro 2",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos reservas 1.md",
+      "diz": "a base monetária \"é o somatório de todos os meios de pagamento em circulação\"",
+      "vale": "base monetária é o passivo monetário do banco central: papel-moeda emitido + reservas bancárias; meios de pagamento (M1) são papel-moeda em poder do público + depósitos à vista",
+      "fonte": "conhecimento consolidado (conceitos de base monetária e de M1 do Banco Central do Brasil)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos reservas 1.md",
+      "diz": "na esterilização, o banco central vende títulos \"utilizando os recursos obtidos para recomprar a moeda estrangeira que foi comprada anteriormente\"",
+      "vale": "a esterilização vende títulos para recolher a moeda nacional criada na compra de divisas; as reservas continuam no ativo e muda só a contrapartida, de base para dívida em títulos (o Bloco 2 da própria nota diz isso)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Balanço de pagamentos reservas 1.md",
+      "diz": "a contrapartida do aumento das reservas na base é \"geralmente sim, mas não necessariamente\", por causa da esterilização",
+      "vale": "posição cobrada: a contrapartida imediata da compra de divisas é o aumento da base; a esterilização é operação posterior. Ressalva (vai como \"Ponto de atenção\"): reserva obtida por empréstimo externo ao próprio banco central tem contrapartida nesse passivo, e não na base",
+      "fonte": "conhecimento consolidado (balancete do banco central)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Modelo keynesiano demanda efetiva.md",
+      "diz": "no trecho colado do fórum, \"só há um ponto no qual a OA é igual a DA e apenas neste ponto é que temos o pleno emprego\", e a propensão a consumir é \"demanda\" enquanto o investimento dos empresários é \"oferta\"",
+      "vale": "o cruzamento da oferta com a demanda agregada dá a demanda efetiva, que pode ficar abaixo do pleno emprego (o pleno emprego é um caso especial desse cruzamento); o investimento (D2) é componente da demanda agregada, ao lado do consumo (D1)",
+      "fonte": "texto original da Teoria Geral, cap. 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Modelo keynesiano demanda efetiva.md",
+      "diz": "no trecho colado do fórum, a \"desutilidade marginal do trabalho\" é o que ocorre quando as empresas não contratam a salários elevados, e \"o que apresentaria desutilidade seria o próprio nível de emprego\"",
+      "vale": "desutilidade marginal do emprego é o sacrifício do trabalhador, o salário real mínimo para ele trocar lazer por trabalho (lado da oferta de trabalho); no equilíbrio com desemprego involuntário, o salário real fica acima dela",
+      "fonte": "texto original da Teoria Geral, cap. 2 e cap. 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Modelo keynesiano e salário mínimo.md",
+      "diz": "o efeito do aumento do salário mínimo sobre a renda de equilíbrio é indeterminado (canal da demanda × canal do custo)",
+      "vale": "posição cobrada: pela oferta agregada, o salário mínimo maior é custo maior, com alta de preços ou demissões, e a renda de equilíbrio não sobe; o canal da demanda é leitura de correntes específicas (vai como \"Ponto de atenção\")",
+      "fonte": "conhecimento consolidado (modelo keynesiano com oferta agregada)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Modelo ISLM política monetária.md",
+      "diz": "na abertura, a queda do salário real \"é justamente\" o que leva as empresas a contratar mais",
+      "vale": "na posição cobrada, o emprego é fixado pela demanda efetiva e o salário real se ajusta à produtividade marginal decrescente; a obra diz que o volume de emprego determina o salário real, e não o contrário (a leitura da nota é a da síntese neoclássica com salário nominal rígido; vai como \"Ponto de atenção\")",
+      "fonte": "texto original da Teoria Geral, cap. 3",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Propensão marginal a consumir.md",
+      "diz": "no trecho colado do fórum, o que faz o consumo crescer em proporção maior que a renda \"é o multiplicador keynesiano 1/(1-c)\", e a PMgC \"não pode ser maior do que 1\" porque PMgC + PMgS = 1",
+      "vale": "o multiplicador liga a variação do gasto autônomo à variação da renda; consumo crescendo proporcionalmente mais que a renda equivale a PMgC maior que a propensão média (elasticidade-renda do consumo maior que 1); e PMgC + PMgS = 1 não impede PMgC > 1 (a PMgS seria negativa): o limite é hipótese do modelo, como o texto próprio da nota explica",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/IS-LM e aumento de juros.md",
+      "diz": "no trecho copiado do topo, a política fiscal expansionista eleva os juros porque o governo, mais endividado e com \"risco do país\" maior, precisa oferecer juros maiores, e a contracionista os reduz por diminuir o risco",
+      "vale": "no modelo IS-LM, o canal é a demanda por moeda (gasto ↑ → renda ↑ → demanda por moeda ↑ com oferta fixa → juros ↑), como a parte expandida da própria nota diz; risco do país não entra no modelo",
+      "fonte": "conhecimento consolidado (modelo IS-LM)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária e taxa de juros.md",
+      "diz": "o erro do item está na primeira parte (a taxa de juros de equilíbrio sai dos meios de pagamento, e não da base), e a definição da base estaria tecnicamente correta",
+      "vale": "na posição cobrada, a primeira parte está certa e o erro está na definição: base = papel-moeda em poder do público + encaixes totais (ou papel-moeda em circulação + reservas no BC)",
+      "fonte": "explicação da questão (posição cobrada); conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária e taxa de juros.md",
+      "diz": "\"Reservas = Reservas Voluntárias + Compulsórias = Depósitos à Vista\"",
+      "vale": "as reservas bancárias são a parte mantida pelos bancos no BC (compulsório em espécie sobre os depósitos à vista + reservas livres), uma fração dos depósitos, e não iguais a eles",
+      "fonte": "Nota Técnica do Banco Central do Brasil nº 48, item 5, nota 9",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária em questão de concurso.md",
+      "diz": "base = papel-moeda em poder do público + reservas bancárias, com \"reservas\" que incluem o caixa dos bancos",
+      "vale": "na definição oficial, reservas bancárias são só a conta dos bancos no BC (compulsório em espécie sobre depósitos à vista + reservas livres); a base é o papel-moeda emitido (que inclui o caixa dos bancos) + as reservas bancárias; \"PMPP + reservas\" nesse sentido deixa o caixa dos bancos de fora",
+      "fonte": "Nota Técnica do Banco Central do Brasil nº 48, item 5, nota 9, e Tabela 34, nota 2/",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária em questão de concurso.md",
+      "diz": "a base ampliada é a restrita + os depósitos compulsórios em espécie + os títulos públicos federais em poder do mercado",
+      "vale": "a base ampliada soma à restrita os recolhimentos compulsórios em espécie sobre depósitos a prazo e poupança, as exigibilidades pelo não direcionamento de recursos ao crédito rural e imobiliário e os títulos públicos federais fora do BC, em operações definitivas e compromissadas",
+      "fonte": "Nota Técnica do Banco Central do Brasil nº 48, item 5, nota 10",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Agregados monetários M2 e reforma de 2001.md",
+      "diz": "a composição de 2001 de M1 a M4 vale \"desde então\"",
+      "vale": "a metodologia foi revista em 2018 (M1 e M2 com cooperativas; M2 sem depósitos especiais remunerados na descrição; M3 com cotas de fundos depositários e compromissadas com títulos públicos e privados; M4 com títulos públicos federais em operações definitivas)",
+      "fonte": "Nota Técnica do Banco Central do Brasil nº 48, item 6",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária em questão de concurso.md",
+      "diz": "\"Os meios de pagamento seguem outra lógica, a de quanto cada ativo é líquido\"",
+      "vale": "desde 2001, os agregados se definem pelo sistema emissor, e não pelo grau de liquidez",
+      "fonte": "Notas Metodológicas de 2001, item II",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Oferta de moeda e débito.md",
+      "diz": "os emissores de moeda escritural do M1 são os bancos comerciais, os múltiplos com carteira comercial e as caixas econômicas",
+      "vale": "desde a revisão de 2018, as cooperativas de crédito também integram o sistema emissor do M1 (e seus depósitos a prazo, o M2)",
+      "fonte": "Nota Técnica do Banco Central do Brasil nº 48, itens 2, 3 e 6",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Compulsório em política monetária.md",
+      "diz": "na anotação do topo, o percentual do compulsório é \"definido pelo CMN\" e \"operacionalizado pelo Banco Central\" (o corpo da nota diz que o BACEN fixa a alíquota)",
+      "vale": "o Banco Central determina o recolhimento e fixa as alíquotas; o inciso que dava essa determinação ao CMN foi revogado em 2021",
+      "fonte": "Lei 4.595/1964, art. 10, III; LC 179/2021, art. 13, II, b",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão sobre multiplicador monetário.md",
+      "diz": "o regime de metas para a inflação está no Decreto 3.088/1999, \"com o modelo de meta contínua em vigor desde 2025\"",
+      "vale": "o Decreto 3.088/1999 foi revogado em 1º/1/2025; a meta contínua e a fixação da meta pelo CMN estão no Decreto 12.079/2024",
+      "fonte": "Decreto 12.079/2024, arts. 1º, 2º, § 1º, e 8º, II",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Base monetária em questão de concurso.md",
+      "diz": "o Banco Central controla a base de forma direta \"com emissão, operações de mercado aberto, redesconto e compulsório\"",
+      "vale": "o compulsório age sobre a razão de reservas e o multiplicador, e não sobre o tamanho da base; mercado aberto, redesconto e operações com divisas é que mudam a base",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "o art. 164 (caput e §§ 1º a 3º) grafa \"Banco Central\", com maiúsculas",
+      "vale": "o texto oficial diz \"banco central\", em minúsculas",
+      "fonte": "CF, art. 164",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Teoria neoclássica e marginalismo.md",
+      "diz": "no trecho colado do topo, as principais características econômicas do marxismo são \"a proibição da propriedade privada\" e a extinção da burguesia e das classes",
+      "vale": "como teoria econômica, o marxismo é a crítica da economia política clássica (valor-trabalho, mais-valia, luta de classes); o programa político é abolir a propriedade privada dos meios de produção, e não toda propriedade privada (a parte expandida da própria nota descreve certo)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão SFN estruturação do sistema.md",
+      "diz": "“as sanções da SUSEP não vão para o CRSFN”, e a tabela “Conselhos de recursos” põe a Susep na coluna “Não julga” do CRSFN",
+      "vale": "em regra, as sanções da Susep têm recurso no conselho do sistema de seguros; nas sanções da lei de lavagem de dinheiro aplicadas pelas autoridades competentes, inclusive a Susep, o recurso vai ao CRSFN",
+      "fonte": "Decreto 9.889/2019, art. 2º, III",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão BACEN funções do banco central.md",
+      "diz": "transcreve entre aspas o art. 10, VIII, como “reservas oficiais de ouro e moeda estrangeira […] fazer com estes últimos”",
+      "vale": "a redação publicada é “reservas oficiais de ouro de moeda estrangeira e de Direitos Especiais de Saque e fazer com estas últimas”",
+      "fonte": "Lei 4.595/1964, art. 10, VIII (redação do Decreto-Lei 581/1969)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão BACEN funções do banco central.md",
+      "diz": "a política de preços mínimos é executada pela Conab, e a tabela “Quem faz o quê” põe “Executar a PGPM | CONAB”, sem a regra legal",
+      "vale": "pela lei, executar a política de preços mínimos dos produtos agropastoris compete ao Banco do Brasil, como agente financeiro do Tesouro; a Conab opera os instrumentos da política; item que atribua a execução ao Banco do Brasil está certo",
+      "fonte": "Lei 4.595/1964, art. 19, I, e",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Questão SFN estruturação do sistema.md",
+      "diz": "“O presidente do BCB assume no 1º dia útil do 3º ano do mandato do Presidente da República”",
+      "vale": "o mandato começa no dia 1º de janeiro do terceiro ano do mandato do presidente da República",
+      "fonte": "LC 179/2021, art. 4º, § 1º",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/BACEN questão sobre o Banco Central.md",
+      "diz": "o Senado “aprova o nome para a nomeação (art. 3º)”",
+      "vale": "a aprovação do nome pelo Senado está no caput do art. 4º; o art. 3º trata da composição da Diretoria Colegiada (9 membros)",
+      "fonte": "LC 179/2021, arts. 3º e 4º, caput",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/BACEN questão sobre o Banco Central.md",
+      "diz": "a apuração por competência “já existia na redação original do art. 8º, parágrafo único, da Lei 4.595/1964”",
+      "vale": "o parágrafo único do art. 8º tem a redação dada pelo Decreto-Lei 2.376/1987 (resultados por competência a partir de 1º de janeiro de 1988); não é a redação original",
+      "fonte": "Lei 4.595/1964, art. 8º, parágrafo único",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Crédito tributário e provisão bancária.md",
+      "diz": "a perda da provisão (PCLD) só fica dedutível para IRPJ e CSLL quando cumpre os critérios da Lei 9.430/1996 (arts. 9º a 12), e a provisão é feita “segundo as regras” da PCLD",
+      "vale": "desde 1º de janeiro de 2025, as instituições financeiras deduzem as perdas no recebimento de créditos pela Lei 14.467/2022 (perdas incorridas em operações inadimplidas), e a provisão contábil é a de perdas esperadas associadas ao risco de crédito; a lógica da diferença temporária continua",
+      "fonte": "Lei 14.467/2022, arts. 1º e 2º; Resolução CMN 4.966/2021, art. 1º, II, e art. 80, I",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Ações ordinárias vs preferenciais.md",
+      "diz": "(topo da nota) a PN pode votar “caso a empresa não distribua lucros por 3 anos consecutivos”",
+      "vale": "o prazo é o do estatuto, não superior a 3 exercícios consecutivos, e o gatilho é deixar de pagar os dividendos fixos ou mínimos devidos à PN; o voto dura até o pagamento (ou até pagos os cumulativos em atraso)",
+      "fonte": "Lei 6.404/1976, art. 111, § 1º",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Ações ordinárias vs preferenciais.md",
+      "diz": "a tabela copiada da explicação dá os dividendos das ON como pagos “conforme decisão do conselho” e os das PN como “garantidos até o limite fixo”",
+      "vale": "a assembleia-geral ordinária delibera os dividendos; a PN tem prioridade, não garantia",
+      "fonte": "Lei 6.404/1976, art. 132, II, art. 17, I e § 3º",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Swap cambial e taxa DI.md",
+      "diz": "no swap cambial tradicional o Banco Central fica “ativo em DI” e “recebe a variação da taxa DI”, sem mencionar o ajuste periódico do contrato",
+      "vale": "nos leilões atuais o Banco Central usa o swap cambial com ajuste periódico baseado em operações compromissadas de um dia (ponta em Selic, ajuste diário); há também contrato com ponta em DI; item com Selic ou com DI descreve o mesmo instrumento",
+      "fonte": "Banco Central, documentação das atuações no mercado de câmbio (contratos de Swap Cambial com Ajuste Periódico); B3, especificação do swap cambial com ajuste periódico baseado em operações compromissadas de um dia",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Elasticidade-preço da demanda.md",
+      "diz": "\"A elasticidade-arco usa o ponto de PARtida\" (mnemônico) e chama a conta com o ponto inicial de \"fórmula do arco com base no valor inicial\", embora a tabela da própria nota calcule o arco pelas médias (≈ 0,714)",
+      "vale": "a elasticidade no arco (ponto médio) usa as médias de P e de Q; a conta com o ponto de partida é a variação percentual simples, que numa reta coincide com a elasticidade no ponto de partida",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Elasticidade-preço da demanda 1.md",
+      "diz": "o mesmo mnemônico \"A elasticidade-arco usa o ponto de PARtida\" (cópia da nota acima)",
+      "vale": "a elasticidade no arco usa as médias de P e de Q; o ponto de partida é a base da variação percentual simples",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo total e produtividade marginal.md",
+      "diz": "aplica a esta função a correspondência \"mínimo do CMg = máximo do PMg\" em Q = 2 (fundamentação, resumo e Tabela 2), embora o CMg valha −2 nesse ponto (a própria nota diz que ele é negativo entre 1,18 e 2,82)",
+      "vale": "com custo marginal negativo, a relação PMg = w ÷ CMg não se aplica, e Q = 2 não é o máximo da produtividade marginal desta função; a correspondência vale para funções de custo com custo marginal positivo",
+      "fonte": "conhecimento consolidado (CMg = 3Q² − 12Q + 10)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Concorrência perfeita CMg e RMe.md",
+      "diz": "depois de afirmar que RMg = CMg vale em todas as estruturas, a condição de segunda ordem exige CMg \"crescente\" no ótimo e diz que, com CMg decrescente, o ponto é de lucro mínimo",
+      "vale": "a condição é o CMg cortar a RMg de baixo para cima (inclinação do CMg maior que a da RMg); CMg crescente só é exigido quando a RMg é horizontal (concorrência perfeita); o monopolista pode maximizar o lucro com CMg decrescente, como no monopólio natural",
+      "fonte": "conhecimento consolidado (condição de segunda ordem da maximização do lucro)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Minimização de custos com Cobb-Douglas.md",
+      "diz": "\"na Cobb-Douglas, a fração do custo total gasta com cada fator é igual ao expoente dele\" (repetido no resumo)",
+      "vale": "isso só vale quando α + β = 1, como na questão da nota; em geral, a fração é o expoente dividido por α + β (a razão rK/(wL) = α/β, que a nota também traz, vale sempre)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Rendimentos de escala.md",
+      "diz": "\"retornos crescentes de escala ↔ custo médio de longo prazo decrescente (economias de escala)\", como equivalência",
+      "vale": "com os preços dos insumos dados, rendimentos crescentes levam a custo médio de longo prazo decrescente; a recíproca nem sempre vale, porque há economias de escala sem rendimentos crescentes (descontos por volume, troca da combinação de insumos)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Monopólio natural e eficiência.md",
+      "diz": "com o preço no nível competitivo, \"a firma tem prejuízo igual ao custo fixo não recuperado\" (repetido no resumo: \"o prejuízo é igual ao custo fixo não coberto\"), como regra geral",
+      "vale": "o prejuízo é igual ao custo fixo só quando o custo marginal é constante (C = F + c·q, como no exemplo da nota); com custo marginal decrescente, como no gráfico da questão, o custo variável supera CMg × Q e o prejuízo é maior que o custo fixo",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Agregados macroeconômicos e identidades.md",
+      "diz": "no trecho colado do Bloco 1, a poupança privada é 73 (Sp = Y − T − C) e há \"quatro formas\" de obter o PIB",
+      "vale": "a poupança privada é 85, como o próprio Bloco 2 calcula (renda disponível privada 585 − consumo 500); o PIB se mede por três óticas",
+      "fonte": "conhecimento consolidado (identidade poupança = investimento); IBGE, Sistema de Contas Nacionais, notas técnicas",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Agregados macroeconômicos e identidades.md",
+      "diz": "as rendas do exterior \"pagam fatores de produção pelo critério de nacionalidade\", e o PIB é territorial e a RNB \"por nacionalidade\" (Bloco 2, resumo e Tabela 3)",
+      "vale": "o critério da renda nacional é a residência, e não a nacionalidade",
+      "fonte": "conhecimento consolidado (SCN 2008, critério de residência)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Lançamento a crédito no BP.md",
+      "diz": "no Bloco 4, a identidade é \"TC + conta capital = conta financeira (+ erros e omissões)\"",
+      "vale": "saldo da conta financeira − saldo de transações correntes − saldo da conta capital = erros e omissões, isto é, conta financeira = transações correntes + conta capital + erros e omissões; lido como \"TC + CK = CF + E&O\", o sinal dos erros e omissões sai trocado",
+      "fonte": "Banco Central do Brasil, nota metodológica do BPM6, Quadro 2",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Taxa de câmbio real efetiva.md",
+      "diz": "no topo, \"Um aumento na taxa de câmbio real demonstra que o preço externo é superior ao interno\"",
+      "vale": "o aumento mostra que o preço externo convertido subiu em relação ao interno (desvalorização real); preço externo convertido acima do interno é o nível maior que 1, e não a alta do índice",
+      "fonte": "conhecimento consolidado (ε = e × P* ÷ P)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Multiplicador monetário e depósitos à vista.md",
+      "diz": "a resposta principal da nota põe os depósitos depois da operação em 1.980 (papel-moeda e depósitos na mesma proporção)",
+      "vale": "a posição cobrada (explicação da questão) mantém o papel-moeda em 200 e chega a 2.000; as duas são hipóteses defensáveis, e nenhuma dá 3.000",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Déficit nominal e inflação.md",
+      "diz": "o resultado nominal é o operacional mais a \"correção monetária e cambial\", e o operacional exclui a correção monetária e cambial da dívida",
+      "vale": "o efeito do câmbio sobre o estoque da dívida já sai do resultado nominal (ajuste metodológico); o nominal abrange a atualização monetária, os juros reais e o primário, e o operacional deduz só a atualização monetária da dívida interna",
+      "fonte": "Manual de Estatísticas Fiscais do Banco Central (2018), cap. 3 (conceitos nominal e operacional)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Resultado nominal e NFSP 1.md",
+      "diz": "o nominal inclui todos os juros nominais \"com a correção monetária e cambial\", e o operacional retira a correção monetária e cambial (a própria nota, adiante, tira o câmbio da dívida fiscal líquida)",
+      "vale": "o efeito do câmbio sobre o estoque já sai do nominal (ajuste metodológico); o operacional deduz só a atualização monetária da dívida interna",
+      "fonte": "Manual de Estatísticas Fiscais do Banco Central (2018), cap. 3 e seção Cálculo dos Ajustes Patrimoniais e Metodológicos",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Resultado nominal e NFSP.md",
+      "diz": "os juros do nominal incluem a parte que repõe \"a variação cambial\", e o operacional é o nominal menos a \"atualização monetária e cambial\" (a própria nota, adiante, tira o câmbio da dívida fiscal líquida)",
+      "vale": "o efeito do câmbio sobre a dívida sai do nominal como ajuste metodológico; o operacional deduz só a atualização monetária da dívida interna",
+      "fonte": "Manual de Estatísticas Fiscais do Banco Central (2018), cap. 3 e seção das necessidades de financiamento sem desvalorização cambial",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Inflação e necessidades de financiamento público.md",
+      "diz": "o operacional é o nominal menos a atualização monetária \"(e cambial)\" da dívida",
+      "vale": "o operacional é o nominal menos a atualização monetária dos saldos da dívida interna; o câmbio já está fora do nominal (ajuste metodológico)",
+      "fonte": "Manual de Estatísticas Fiscais do Banco Central (2018), cap. 3 (conceito operacional)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Bens de Giffen e elasticidade.md",
+      "diz": "no resumo manuscrito do topo, explica a elasticidade-preço por \"quanto maior o preço, menor a demanda\" (bens normais e inferiores) e \"quanto maior o preço, maior a demanda\" (Giffen)",
+      "vale": "a variação do preço do próprio bem muda a quantidade demandada (movimento ao longo da curva), e não a demanda (a curva); trocar os termos é o erro que itens sobre deslocamento × movimento cobram",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Custo marginal de longo prazo.md",
+      "diz": "\"no ótimo cada unidade monetária gasta em trabalho rende só 0,5√2 ≈ 0,71 unidade de produto\"",
+      "vale": "0,5√2 ≈ 0,71 é o produto marginal de uma unidade de trabalho; cada unidade monetária gasta em trabalho rende PMgL/w = 0,71/2 ≈ 0,35 = 1/(2√2), o inverso do custo marginal",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Déficit comercial e poupança externa.md",
+      "diz": "no trecho do topo, o Brasil, deficitário em transações correntes, passa a \"utilizar a poupança externa, por exemplo, reservas internacionais\"",
+      "vale": "poupança externa é o próprio déficit em transações correntes (recursos absorvidos do resto do mundo); as reservas são ativo do país, e gastá-las é uma das formas de financiar o déficit, ao lado da entrada de capital na conta financeira, e não um exemplo de poupança externa",
+      "fonte": "conhecimento consolidado (identidade investimento = poupança interna + poupança externa; estrutura do balanço de pagamentos)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · Economia/Oferta de moeda e débito.md",
+      "diz": "o \"público\" inclui famílias, empresas e governo fora do sistema emissor, e o débito que leva o depósito a outro agente do público é neutro, sem ressalva",
+      "vale": "a União guarda o caixa no banco central; o débito que paga tributo federal leva o depósito à vista para a conta única do Tesouro, fora dos meios de pagamento: M1 cai (e a base também, pela queda das reservas)",
+      "fonte": "CF, art. 164, § 3º; conhecimento consolidado (fatores condicionantes da base monetária)",
+      "visto_em": "2026-11-26"
+    },
+    {
+      "onde": "Obsidian · CASP/Patrimônio público ativo e tempo.md",
+      "diz": "no topo, repete como “NBC TSP Estrutura Conceitual, itens 4.3 e 4.4” as definições de ativo e de recurso econômico do setor privado",
+      "vale": "são do CPC 00 (R2); no setor público valem os itens 5.6 e 5.7 da NBC TSP Estrutura Conceitual (a parte expandida da própria nota já traz a definição certa)",
+      "fonte": "NBC TSP Estrutura Conceitual, itens 5.6 e 5.7; CPC 00 (R2), itens 4.3 e 4.4",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis segundo NBC TSP.md",
+      "diz": "a expressão “após a inclusão de outros recursos e a dedução de outras obrigações” não tem correspondência no texto normativo, e a SPL seria só o interesse residual nos ativos após deduzidos os passivos (por isso a alternativa C estaria errada)",
+      "vale": "a expressão está literalmente na definição de SPL; a alternativa C falha por outro motivo, porque a SPL não é um dos seis elementos",
+      "fonte": "NBC TSP Estrutura Conceitual, itens 5.27 e 5.28; MCASP 11ª ed., Parte II, 2 e 2.3",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis segundo NBC TSP.md",
+      "diz": "a NBC TSP define o passivo com “espera-se que resulte” na saída de recursos, e trocar por “pode resultar” seria o erro",
+      "vale": "a definição diz “cuja extinção deva resultar na saída de recursos da entidade”",
+      "fonte": "NBC TSP Estrutura Conceitual, item 5.14; MCASP 11ª ed., Parte II, 2.2.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis segundo NBC TSP.md",
+      "diz": "a NBC TSP Estrutura Conceitual elenca sete elementos, incluindo a situação patrimonial líquida",
+      "vale": "são seis elementos (ativo, passivo, receita, despesa, contribuição dos proprietários e distribuição aos proprietários); SPL, outros recursos e outras obrigações ficam fora",
+      "fonte": "NBC TSP Estrutura Conceitual, item 5.27; MCASP 11ª ed., Parte II, 2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis na NBC TSP.md",
+      "diz": "a NBC TSP Estrutura Conceitual estabelece sete elementos, com a situação patrimonial líquida entre eles (mnemônico “RADS-CPD”)",
+      "vale": "são seis elementos; a SPL não é elemento",
+      "fonte": "NBC TSP Estrutura Conceitual, item 5.27; MCASP 11ª ed., Parte II, 2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis na NBC TSP.md",
+      "diz": "apresenta como da NBC TSP Estrutura Conceitual ativo como recursos “dos quais se espera que resultem influxos de benefícios econômicos ou potencial de serviços” e passivo como obrigações “cujos pagamentos se esperam que resultem em exfluxos”, e reescreve a alternativa com essa definição",
+      "vale": "são definições anteriores à estrutura vigente; ativo é recurso controlado no presente como resultado de evento passado, e passivo, obrigação presente, derivada de evento passado, cuja extinção deva resultar na saída de recursos",
+      "fonte": "NBC TSP Estrutura Conceitual, itens 5.6 e 5.14; MCASP 11ª ed., Parte II, 2.1.1 e 2.2.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Royalties do petróleo no setor público.md",
+      "diz": "o “geralmente” do item corresponde ao “normalmente” da norma, e a regra dos termos do contrato estaria no material de aplicação",
+      "vale": "a norma e o manual dizem “geralmente”, no corpo do texto",
+      "fonte": "NBC TSP 02, item 37; MCASP 11ª ed., Parte II, 15.3.3",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Reclassificação de ativos financeiros.md",
+      "diz": "na tabela “Situação × Norma de Referência”, dá a NBC TSP 03 como norma da mudança de política contábil",
+      "vale": "a norma da mudança de política contábil é a NBC TSP 23 (a NBC TSP 03 trata de provisões, passivos contingentes e ativos contingentes); a própria nota cita a NBC TSP 23 mais adiante",
+      "fonte": "NBC TSP 23, itens 24 a 32",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Depreciação de ativos em desuso conforme NBC TSP 07.md",
+      "diz": "a revisão de vida útil é mudança de estimativa contábil com efeitos prospectivos “(NBC TSP 03)”, também na Tabela 2",
+      "vale": "o efeito prospectivo da mudança de estimativa está na NBC TSP 23; a NBC TSP 03 trata de provisões",
+      "fonte": "NBC TSP 23, item 41",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/NBC TSP 11 ativos e passivos.md",
+      "diz": "que o item 70 da norma fala em informação \"confiável e mais relevante\" e que trocar \"confiável\" por \"fidedignas\" não muda o sentido",
+      "vale": "o item 70 diz \"mais fidedigna e relevante\"; a afirmação cobrada copiava a norma, sem troca",
+      "fonte": "NBC TSP 11, item 70",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço orçamentário MCASP.md",
+      "diz": "os saldos de exercícios anteriores aparecem \"na coluna Previsão Atualizada\"",
+      "vale": "o superávit financeiro utilizado aparece nas colunas Previsão Atualizada e Receitas Realizadas (valor usado para abrir créditos e valor usado para empenhar), fora do cálculo do resultado orçamentário",
+      "fonte": "MCASP 11ª ed., Parte V, item 2.5.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Superávit financeiro e balanço orçamentário.md",
+      "diz": "\"O desequilíbrio aparece sempre que houver crédito adicional aberto com superávit\"",
+      "vale": "o balanço \"poderá demonstrar\" o desequilíbrio; o resultado depende das demais alterações orçamentárias, como a própria nota admite na frase seguinte",
+      "fonte": "MCASP 11ª ed., Parte V, item 2.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço orçamentário MCASP 1.md",
+      "diz": "no exemplo prático do topo, \"6.2.2.0.00.00 (Execução da Despesa): Despesas pagas\"",
+      "vale": "a execução da despesa abrange empenho, liquidação e pagamento; no Balanço Orçamentário, a despesa executada é a empenhada",
+      "fonte": "MCASP 11ª ed., Parte V, item 2.5.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Impactos na execução orçamentária e patrimonial.md",
+      "diz": "\"Liquidação → impacta o resultado patrimonial (reconhece a VPD)\", em regra geral, com o mnemônico \"Liquidação = Patrimonial\"",
+      "vale": "a variação diminutiva segue a competência; na despesa orçamentária não efetiva (aquisição de equipamento, material para estoque) a liquidação é fato permutativo, sem variação diminutiva",
+      "fonte": "MCASP 11ª ed., Parte I, item 4.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço financeiro no setor público.md",
+      "diz": "a primeira parte da afirmação (\"confronta as entradas com as saídas de recursos que impactam o caixa e equivalentes de caixa\") descreve melhor a DFC, e a reescrita sugerida a risca como errada",
+      "vale": "o manual define o objetivo principal do Balanço Financeiro exatamente como evidenciar as movimentações de entradas e saídas que impactam o caixa e equivalentes de caixa; o erro do item está só no superávit ou déficit financeiro",
+      "fonte": "MCASP 11ª ed., Parte V, item 3.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço financeiro no MCASP.md",
+      "diz": "resultado financeiro = (receita orçamentária + transferências recebidas + recebimentos extra) − (despesa orçamentária + transferências concedidas + pagamentos extra), e a tabela da estrutura só tem esses grupos",
+      "vale": "o Modo 2 da redação vigente inclui também as outras movimentações financeiras recebidas e concedidas (aplicações e resgates de investimentos sujeitos a variação significativa de valor, bloqueios judiciais)",
+      "fonte": "MCASP 11ª ed., Parte V, itens 3.1 e 3.5",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · AFO/Superávit financeiro e créditos orçamentários.md",
+      "diz": "no art. 43, § 2º, \"somando-se ainda os saldos dos créditos adicionais transferidos e as operações de crédito a eles vinculadas\" (repetido na Tabela 2)",
+      "vale": "a lei diz \"conjugando-se, ainda\", sem dizer que as duas parcelas se somam; outra nota do vault diz o oposto (\"descontados\")",
+      "fonte": "Lei 4.320/1964, art. 43, § 2º",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Passivo financeiro no balanço.md",
+      "diz": "propõe como reescrita correta \"o passivo permanente é composto pelas dívidas fundadas e outras que dependam de autorização orçamentária para amortização ou resgate\" e, no resumo, \"autorização orçamentária ou legislativa\"",
+      "vale": "a lei usa \"autorização legislativa\" no ativo e no passivo permanentes e \"autorização orçamentária\" no ativo e no passivo financeiros; a troca de palavra pode decidir item literal",
+      "fonte": "Lei 4.320/1964, art. 105, §§ 1º a 4º",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Ativo permanente no MCASP.md",
+      "diz": "o superávit financeiro é a diferença entre ativo financeiro e passivo financeiro \"descontados os créditos adicionais reabertos e as operações de crédito vinculadas\"",
+      "vale": "a lei diz \"conjugando-se, ainda, os saldos dos créditos adicionais transferidos e as operações de crédito a eles vinculadas\", sem dizer que as duas parcelas se descontam; outra nota do vault diz o oposto (\"somando-se\")",
+      "fonte": "Lei 4.320/1964, art. 43, § 2º",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Variações patrimoniais quantitativas em contabilidade pública.md",
+      "diz": "\"variação qualitativa\" é terminologia depreciada e, no MCASP vigente, o termo correto é \"fato permutativo\"; na Tabela 3, dá \"Variação qualitativa ativa/passiva\" como termo antigo do fato modificativo",
+      "vale": "o MCASP 11ª ainda usa \"variações qualitativas e quantitativas\" (natureza de informação patrimonial) e \"variações patrimoniais quantitativas\" (DVP); o fato modificativo corresponde à variação quantitativa, e o permutativo à qualitativa",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.1, e Parte V, item 5.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Variações patrimoniais contábeis.md",
+      "diz": "na Tabela 2, o Balanço Financeiro \"indica\" o \"saldo em espécie para o exercício seguinte\"",
+      "vale": "o Balanço Financeiro evidencia as entradas e saídas financeiras do exercício e permite apurar o resultado financeiro do exercício; o saldo em espécie é parte dele, e o superávit/déficit financeiro está no Balanço Patrimonial",
+      "fonte": "Lei 4.320/1964, art. 103; MCASP 11ª ed., Parte V, item 3.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/DMPL no MCASP e na AFO.md",
+      "diz": "no resumo do topo, a DMPL \"integra o AMF\" e \"integra a LDO\"",
+      "vale": "a DMPL complementa o Anexo de Metas Fiscais, e é o anexo que integra o projeto de LDO",
+      "fonte": "MCASP 11ª ed., Parte V, item 7.1; LRF, art. 4º, §§ 1º e 2º, III",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/DMPL no MCASP e na AFO.md",
+      "diz": "a Tabela 1 junta \"MCASP / NBC TSP\" numa coluna e dá a obrigatoriedade da DMPL só para a estatal dependente S.A., como se a norma também a restringisse",
+      "vale": "a restrição é só do manual; a NBC TSP 11 inclui a DMPL no conjunto completo e manda apresentá-la, sem ressalva",
+      "fonte": "NBC TSP 11, itens 21, c, e 118; MCASP 11ª ed., Parte V, item 7.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Métodos de avaliação de investimentos em entidades públicas.md",
+      "diz": "na NBC TSP 16 (R1), \"custo passa a remeter à NBC TSP 31\"; e dá como regra atual que a entidade \"deve aplicar a mesma prática contábil para cada categoria de investimento\"",
+      "vale": "na R1, o custo continua \"ao custo\" e é a opção do valor justo por meio do resultado que passa a ser \"de acordo com a NBC TSP 31\"; a frase da mesma prática por categoria só aparece na R1, que vale a partir de 1º/1/2027",
+      "fonte": "NBC TSP 16, item 12; NBC TSP 16 (R1), item 12 e vigência",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Custos no setor público 1.md",
+      "diz": "no esquema do topo, \"MÉTODOS DE CUSTEIO: direto, indireto, variável, fixo, absorção, pleno\" e \"UNIDADES DE MEDIDA: custo padrão, custo ideal, custo estimado, custo corrente\"",
+      "vale": "indireto e fixo são classificações de custo, não métodos; os métodos são direto, variável, absorção parcial e absorção integral (pleno); a lista de unidades de medida era da norma revogada e trazia custo histórico, não \"custo ideal\"",
+      "fonte": "NBC TSP 34, itens 5 e 53; NBC T 16.11, item 9 (revogada)",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/NBC TSP 34 - Custo no Setor Público.md",
+      "diz": "para entidades em estágios iniciais, a norma orienta métodos mais simples, \"como o custeio por absorção básico\"",
+      "vale": "a norma recomenda o método de custeio direto em estágios iniciais; absorção parcial ou integral só quando atribuir os custos indiretos for relevante",
+      "fonte": "NBC TSP 34, item 37",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/NBC TSP 34 - Custo no Setor Público.md",
+      "diz": "a Tabela 2 põe o custeio ABC entre os métodos de custeio e liga \"direto/variável\" ao estágio inicial, absorção ao intermediário e ABC e pleno ao avançado",
+      "vale": "os métodos da norma são direto, variável, absorção parcial e absorção integral (pleno); o ABC é técnica que operacionaliza a absorção parcial ou integral, e a recomendação para o estágio inicial é só o custeio direto",
+      "fonte": "NBC TSP 34, itens 5, 37 e 38",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Custeio e comparabilidade de informações na NBC TSP 34.md",
+      "diz": "custeio pleno e custeio por absorção integral são métodos distintos (o pleno incluiria despesas gerais), e \"custeio pleno\" para comparar objetos finais estaria errado",
+      "vale": "a norma trata absorção integral e pleno como o mesmo método (\"por absorção integral (pleno)\") e o recomenda para comparar objetos de custo final",
+      "fonte": "NBC TSP 34, itens 5, 37 e 42, a",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Custeio e comparabilidade de informações na NBC TSP 34.md",
+      "diz": "a recomendação da absorção integral decorre da alta proporção de custos indiretos do programa, e a capacitação de servidores é objeto de custo final",
+      "vale": "o critério da norma é o tipo de objeto: objeto final → absorção integral (pleno); objeto intermediário → escolha discricionária; serviço consumido internamente (como a capacitação dos próprios servidores) é objeto intermediário",
+      "fonte": "NBC TSP 34, itens 42 e 51, a",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Custeio e comparabilidade de informações na NBC TSP 34.md",
+      "diz": "na Tabela 1, o custeio direto não leva custos fixos ao objeto",
+      "vale": "no custeio direto vão ao objeto apenas os custos diretos, sejam fixos ou variáveis; quem exclui os fixos é o custeio variável",
+      "fonte": "NBC TSP 34, itens 5 e 37",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "os elementos do custo do imobilizado são só o preço de aquisição e os custos diretamente atribuíveis (Parte II, 11.3)",
+      "vale": "a norma inclui também a estimativa inicial dos custos de desmontagem e remoção do item e de restauração do local; a lista do manual está incompleta",
+      "fonte": "NBC TSP 07, item 30, c; NBC TSP 37, item 14, c",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "lista as fontes do Fundeb (Parte III, 1.2, alíneas a a h) sem o imposto residual da União, sem o adicional de ICMS do art. 82, § 1º, do ADCT e sem a parcela estadual do IBS",
+      "vale": "a cesta legal tem esses três itens além dos listados no manual",
+      "fonte": "Lei 14.113/2020, art. 3º, IV, X e § 1º; CF, art. 212-A, II",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "(Parte V, item 4.2.1) descreve a exceção como \"aplicável apenas quando proporcionar informação que seja mais relevante\" e manda os entes usarem a segregação, com a liquidez só subsidiária",
+      "vale": "a norma contábil admite a liquidez quando mais fidedigna e relevante, aplicada a todos os ativos e passivos; a restrição do manual é regra de consolidação para os entes e não muda a resposta do item, que cobra a norma",
+      "fonte": "NBC TSP 11, item 70; MCASP 11ª ed., Parte V, item 4.2.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "na Parte II, item 2.2.4, transcreve o art. 105, § 3º como \"as dívidas fundadas e outros pagamentos que independam de autorização orçamentária\"",
+      "vale": "o texto oficial da lei é \"as dívidas fundadas e outras pagamento independa de autorização orçamentária\" (truncado na própria publicação); a Parte V, item 4.5.2, reescreve como \"outros compromissos exigíveis cujo pagamento independa\"; o critério é o mesmo",
+      "fonte": "Lei 4.320/1964, art. 105, § 3º; MCASP 11ª ed., Parte V, item 4.5.2",
+      "visto_em": "2026-11-27"
     }
   ],
   "decisoes_do_aluno": [
@@ -1552,6 +2763,18 @@
       "ponto": "IPVA, alienante que não comunica a venda: a Lei 6.555 diz \"subsidiária\" (art. 38, § 4º) e \"solidária\" (art. 10, XIII, com a Lei 9.780/2025)",
       "decisao": "ensinar as duas redações, sem riscar nenhuma",
       "data": "2026-11-10"
+    },
+    {
+      "disciplina": "Legislação Tributária de Alagoas",
+      "ponto": "multas estaduais acima do teto do art. 113-A, § 1º, do CTN (LC 236/2026: 75%, 100% com fraude, sonegação ou conluio, 150% na reincidência), como as do ITCD (Lei 5.077, art. 177, I, 300%, e art. 178, 3 vezes o imposto sonegado)",
+      "decisao": "o item segue a letra da lei estadual, com \"Ponto de atenção\" sobre o teto do CTN",
+      "data": "2026-11-20"
+    },
+    {
+      "disciplina": "Legislação Tributária de Alagoas",
+      "ponto": "ITCD: conflitos entre a Lei 5.077 e as normas gerais do ITCMD da LC 227/2026 (fato gerador na sucessão provisória × data em que se autorizaria a definitiva; último dia do mês seguinte ao falecimento × data do óbito; posse × contrato ou escritura na doação; isenção × imunidade; usufruto)",
+      "decisao": "o item segue a letra da Lei 5.077, com \"Ponto de atenção\" sobre a LC 227",
+      "data": "2026-11-20"
     }
   ]
 }

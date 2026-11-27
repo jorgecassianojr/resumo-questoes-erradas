@@ -151,3 +151,26 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 - Nas 2 ME só vieram a correta e a marcada (decisão do usuário de 2026-11-11: continua assim); o comentário da E2 diz que as demais são jogos de palavras.
 - 1 imagem só por link (E13), dispensável: a explicação fecha sem ela.
 - Nas 3 C/E de resposta "Certo" (E6, E7, E10), nada diz qual trecho fez o aluno marcar "Errado"; em duas delas (E7, E10) também não há comentário, e o trecho riscado é a suposição mais provável (item 1 da seção 5). Nada novo a pedir à extensão.
+
+## Uso de 2026-11-20 (dúvidas de TI - Infraestrutura e Segurança da Informação, 2ª revisão, 6 questões, schema 2 inteiro)
+
+- O export chegou completo (6 de 6), sem aviso, com a ficha em todas (todas com acerto com dúvida, nenhuma com erro no histórico).
+- 2 questões sem comentário (D2, D6): o diagnóstico saiu da fonte oficial (NIST SP 800-145 e SP 800-53 Rev. 5) e a pesquisa reforçou. A extensão não tem o que fazer.
+- Na única ME (D1) só vieram a correta e a marcada (decisão do usuário de 2026-11-11: continua assim); as outras três vieram do comentário, que as discute uma a uma.
+- 1 imagem só por link (D5, fluxo do OAuth), dispensável: a questão se resolve pelos papéis.
+- Nas dúvidas, nada diz qual trecho fez o aluno hesitar; nas duas sem comentário (D2, D6), o trecho riscado é a suposição mais provável. Uma linha anotada ao marcar a dúvida (item 1 da seção 5) resolveria. Nada novo a pedir à extensão.
+
+## Uso de 2026-11-20 (dúvidas de LTE-AL, 2ª revisão, 108 questões, schema 2 em 12 partes)
+
+- O export chegou completo (12 de 12 partes, 108 de 108 questões), sem aviso, com a ficha e o comentário em todas; é o maior caderno até aqui, e as 12 partes foram lidas juntas sem problema.
+- Todas C/E: nenhum limite de alternativas. 2 imagens só por link: a da D106 (esquema dos arts. 3º e 4º da Lei 6.771) foi baixada e não trazia nada além da lei; a da D30 era dispensável.
+- Vários comentários ensinam redação antiga da lei (CTE em vez de TATE, art. 28, § 1º, anterior à Lei 9.127/2023, "coordenadoria" em vez de Gerência de Julgamento) ou regra que a LC 227/2026 e a LC 236/2026 mudaram; tudo foi tratado pela pesquisa e vai ao anexo. É dado do TEC, não da extensão.
+- Nas dúvidas, nada diz qual trecho fez o aluno hesitar; o trecho riscado é a confusão mais provável (item 1 da seção 5). Nada novo a pedir à extensão.
+
+## Uso de 2026-11-27 (erradas de CASP, 2ª revisão, 27 questões, schema 2 inteiro)
+
+- O export chegou completo (27 de 27), sem aviso, com comentário em todas e as 3 imagens salvas em `imagens/` (lidas sem problema).
+- Nas 2 ME (E19, E20) só vieram a correta e a marcada (decisão do usuário de 2026-11-11: continua assim); na E19 as outras três saíram do comentário, na E20 o comentário não as descreve.
+- Em 3 questões de cálculo com resposta Certo (E12, E14, E15) nada diz em que passo da conta o aluno errou; o item supõe a armadilha mais comum. Uma linha anotada ao errar (seção 5) resolveria.
+- A ficha marcou o comentário da E4, da E5 e da E15 como possivelmente incompleto; nos três o trecho que decide estava inteiro (possível falso positivo do aviso de comentário cortado).
+- Três comentários com erro factual (E14, E21 e E2, E27): é dado do TEC, não da extensão. Nada novo a pedir à extensão.
