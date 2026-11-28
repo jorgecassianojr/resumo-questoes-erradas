@@ -2925,6 +2925,125 @@
       "vale": "na norma, o ABC é técnica de rastreamento dos custos indiretos até os objetos de custo final, que operacionaliza a absorção parcial ou integral; os métodos são direto, variável, absorção parcial e absorção integral (pleno)",
       "fonte": "NBC TSP 34, itens 5 e 38",
       "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · AFO/Princípio da universalidade orçamentária.md",
+      "diz": "na tabela “Créditos adicionais e a LOA”, o extraordinário “é aberto por medida provisória (art. 167, § 3º, CF/88)”, sem ressalva",
+      "vale": "por medida provisória na União (e onde a constituição estadual prevê o instrumento); nos demais casos, por decreto do Executivo, com imediato conhecimento ao Legislativo",
+      "fonte": "CF, art. 167, § 3º, c/c art. 62; Lei 4.320/1964, art. 44",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Lei estadual 18.4302023 Ceará.md",
+      "diz": "na regra-âncora final, “todos → abertos por decreto”, incluído o extraordinário",
+      "vale": "na União o crédito extraordinário é aberto por medida provisória (a própria nota diz isso na tabela e num bullet anterior)",
+      "fonte": "CF, art. 167, § 3º, c/c art. 62; MCASP 11ª ed., Parte I, item 4.3",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Reserva de contingência e créditos adicionais.md",
+      "diz": "a reserva de contingência tem o código \"99999999\" na classificação funcional e programática (texto, resumo e tabela)",
+      "vale": "o código é \"99.999.9999.xxxx.xxxx\" (função 99, subfunção 999, programa 9999, seguido da ação); na natureza da despesa, \"9.9.99.99.99\"",
+      "fonte": "Portaria Interministerial STN/SOF 163/2001, art. 8º (reproduzido no MCASP 11ª ed., Parte I, item 4.2.2.1)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Receita pública em sentido amplo.md",
+      "diz": "o sentido estrito (entrada definitiva, sem contrapartida no passivo) “na prática, coincide com a receita orçamentária”, e a Tabela 1 dá “Contrapartida no passivo: Não há” para a receita orçamentária",
+      "vale": "a receita orçamentária abrange a não efetiva, que constitui obrigação correspondente, como a operação de crédito; a entrada definitiva sem passivo corresponde só à receita efetiva",
+      "fonte": "MCASP 11ª ed., Parte I, item 3.1; Lei 4.320/1964, arts. 3º e 11, § 2º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Receita pública em sentido amplo.md",
+      "diz": "“O Manual adota expressamente o conceito amplo” (a Tabela 3 opõe “Sentido amplo (MCASP)” ao sentido estrito)",
+      "vale": "o manual define os dois sentidos e declara adotar o estrito, em que receita pública é a receita orçamentária",
+      "fonte": "MCASP 11ª ed., Parte I, item 3.1, nota 2; MTO 2027, item 3.1",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Dividendos como receita patrimonial.md",
+      "diz": "na resolução objetiva, “origem 1.3, ‘Valores Mobiliários’”",
+      "vale": "1.3 é a origem Receita Patrimonial; Valores Mobiliários é a espécie 1.3.2, e Dividendos, 1.3.2.2",
+      "fonte": "MTO 2027, item 12.1 (naturezas de receita da União); MCASP 11ª ed., Parte I, item 3.2.2",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Integração LOA e PPA em questão.md",
+      "diz": "o programa “é definido no PPA e repetido na LOA”, e a tabela dá “PPA e LOA” como onde aparece todo programa, sem ressalva",
+      "vale": "os programas de operações especiais constam só do orçamento e não integram o PPA",
+      "fonte": "MTO 2027, item 4.5.1; MCASP 11ª ed., Parte I, item 4.2.2.1",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Anexo de Metas Fiscais na Lei de Responsabilidade Fiscal.md",
+      "diz": "o horizonte do anexo é “exercício atual + 2 seguintes” (tabelas e dicas), sem a regra da União",
+      "vale": "as metas são para o exercício a que a LDO se refere, que é o seguinte ao da elaboração, e para os dois seguintes; na União, também para o de referência e os três seguintes",
+      "fonte": "LRF, art. 4º, §§ 1º e 5º, I",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Lei de diretrizes orçamentárias e metas fiscais.md",
+      "diz": "transcreve como redação literal e vigente do art. 165, § 2º, da CF o texto com “incluindo as despesas de capital para o exercício financeiro subsequente” e afirma que o dispositivo não foi alterado",
+      "vale": "a EC 109/2021 deu nova redação, sem essa expressão e com “estabelecerá as diretrizes de política fiscal e respectivas metas, em consonância com trajetória sustentável da dívida pública”",
+      "fonte": "CF, art. 165, § 2º (EC 109/2021)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Lei de diretrizes orçamentárias e metas fiscais.md",
+      "diz": "a política monetária “jamais integra PPA, LDO ou LOA” e as metas de inflação não entram na LDO",
+      "vale": "na União, a mensagem que encaminha o projeto de LDO apresenta, em anexo específico, os objetivos das políticas monetária, creditícia e cambial e as metas de inflação para o exercício seguinte",
+      "fonte": "LRF, art. 4º, § 4º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Despesas com pessoal e sentença judicial.md",
+      "diz": "no art. 23, § 3º, a ressalva às operações de crédito é para “o refinanciamento da dívida mobiliária” e as que visem reduzir a despesa com pessoal",
+      "vale": "desde a LC 178/2021, a ressalva é para as operações destinadas ao pagamento da dívida mobiliária e as que visem à redução das despesas com pessoal",
+      "fonte": "LRF, art. 23, § 3º, III (LC 178/2021)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Despesas com pessoal e sentença judicial.md",
+      "diz": "calamidade (art. 65) e PIB baixo ou negativo (art. 66) são “as únicas hipóteses” de flexibilização da recondução, e todas mexem só no prazo",
+      "vale": "o art. 23, § 5º, também afasta as sanções do § 3º para o Município com queda de receita real acima de 10% por diminuição do FPM decorrente de isenções da União ou dos royalties, se a despesa couber no limite calculado com a RCL do ano anterior (§ 6º)",
+      "fonte": "LRF, art. 23, §§ 5º e 6º (LC 164/2018)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "no item 2.9 da Parte I, transcreve o art. 167, § 4º na redação da EC 3/1993 (impostos dos arts. 155 e 156 e recursos dos arts. 157, 158 e 159, I, a e b, e II)",
+      "vale": "a redação dada pela EC 132/2023 (arts. 155, 156, 156-A, 157, 158 e 159, I, a, b, d, e e f, e II)",
+      "fonte": "CF, art. 167, § 4º (EC 132/2023)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · Direito Constitucional/01-Constituição Federal.md",
+      "diz": "no art. 167, § 4º, as alíneas aparecem com espaço dentro das aspas (\" a\", \" b\", \" d\", \" e\" e \" f\")",
+      "vale": "\"a\", \"b\", \"d\", \"e\" e \"f\", sem o espaço (erro de conversão)",
+      "fonte": "CF, art. 167, § 4º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "no item 4.3 da Parte I, que o art. 44 manda abrir os créditos extraordinários por decreto “e submetidos ao poder legislativo correspondente”",
+      "vale": "por decreto, a lei exige só o imediato conhecimento ao Legislativo, sem autorização prévia ou posterior; submissão ao Legislativo para conversão em lei só existe quando o veículo é medida provisória",
+      "fonte": "Lei 4.320/1964, art. 44; CF, art. 62 e art. 167, § 3º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "o art. 9º, § 3º (Executivo autorizado a limitar os valores dos outros Poderes e do Ministério Público) aparece como vigente, só com “Vide ADI 2238”",
+      "vale": "o dispositivo foi declarado inconstitucional pelo STF",
+      "fonte": "LRF, art. 9º, § 3º; STF, ADI 2238 (DOU de 13/8/2020)",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "o art. 23, § 2º (redução temporária da jornada com adequação dos vencimentos) aparece como vigente, só com “Vide ADI 2238”",
+      "vale": "o dispositivo foi declarado inconstitucional pelo STF",
+      "fonte": "LRF, art. 23, § 2º; STF, ADI 2238 (DOU de 13/8/2020)",
+      "visto_em": "2026-11-28"
     }
   ],
   "decisoes_do_aluno": [
