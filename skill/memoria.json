@@ -2743,6 +2743,188 @@
       "vale": "o texto oficial da lei é \"as dívidas fundadas e outras pagamento independa de autorização orçamentária\" (truncado na própria publicação); a Parte V, item 4.5.2, reescreve como \"outros compromissos exigíveis cujo pagamento independa\"; o critério é o mesmo",
       "fonte": "Lei 4.320/1964, art. 105, § 3º; MCASP 11ª ed., Parte V, item 4.5.2",
       "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Representação fidedigna na NBC TSP.md",
+      "diz": "identifica a NBC TSP Estrutura Conceitual como “Resolução CFC nº 1.374/2016”",
+      "vale": "a norma do setor público é a “NBC TSP Estrutura Conceitual, de 23 de setembro de 2016”, sem número de resolução; a Resolução CFC nº 1.374 (de 2011) é a estrutura conceitual do setor privado",
+      "fonte": "NBC TSP Estrutura Conceitual de 2016, cabeçalho; conhecimento consolidado",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Passivo e saída de recursos.md",
+      "diz": "na tabela “Ativo × Passivo”, o ativo se define pelo fluxo de “Entrada de benefícios econômicos ou potencial de serviços” (e, no resumo, “o ativo é recurso controlado que gera entrada”)",
+      "vale": "a definição não exige entrada esperada; ativo é recurso controlado no presente como resultado de evento passado, e o potencial de serviços pode existir sem gerar entrada líquida de caixa",
+      "fonte": "NBC TSP Estrutura Conceitual, itens 5.6 a 5.8",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Bases de mensuração contábil.md",
+      "diz": "a estrutura conceitual revisada “foi a consulta pública em 2025” e “não consegui confirmar se a EC (R1) já foi aprovada em definitivo”",
+      "vale": "a NBC TSP Estrutura Conceitual (R1) foi aprovada em 13/11/2025 e a NBC TSP 38 – Mensuração em 9/4/2026; as duas valem a partir de 1º/1/2027",
+      "fonte": "NBC TSP Estrutura Conceitual (R1), cabeçalho e Vigência; NBC TSP 38, cabeçalho e item 56",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Bases de mensuração contábil.md",
+      "diz": "na Tabela 1, o valor de mercado em mercado inativo “não” é específico da entidade",
+      "vale": "em mercado inativo, ser observável e ser específico “depende da técnica de atribuição de valor”; o “não específico” vale só para o mercado aberto, ativo e organizado",
+      "fonte": "NBC TSP Estrutura Conceitual, item 7.7, Quadro 2; MCASP 11ª ed., Parte II, item 3",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Reconhecimento da receita orçamentária.md",
+      "diz": "“Reconhecimento da receita patrimonial = lançamento”, usando “receita patrimonial” como nome da VPA",
+      "vale": "no manual, a receita sob o enfoque patrimonial chama-se variação patrimonial aumentativa; “Receita Patrimonial” é uma origem da receita corrente orçamentária (exploração do patrimônio do ente), e trocar os nomes pode induzir ao erro",
+      "fonte": "MCASP 11ª ed., Parte II, item 2.4.1; Parte I, item 3.2 (classificação por origem)",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Receita orçamentária reconhecimento.md",
+      "diz": "“Receita Patrimonial: … reconhecida em janeiro, quando ocorreu o fato gerador” e, na tabela, “VPA (receita patrimonial)”",
+      "vale": "a receita sob o enfoque patrimonial chama-se variação patrimonial aumentativa; “Receita Patrimonial” é uma origem da receita corrente orçamentária, reconhecida na arrecadação",
+      "fonte": "MCASP 11ª ed., Parte II, item 2.4.1; Parte I, itens 3.2 e 3.3",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Registro contábil de disponibilidade de recursos no PCASP.md",
+      "diz": "apresenta como “fundamentação textual do MCASP”, entre aspas, a frase “não pode haver lançamento a débito em conta da classe 1 (ativo) em contrapartida de crédito em conta de natureza 8 (controles credores)”",
+      "vale": "a regra está certa, mas a frase não está no manual; o texto oficial manda debitar e creditar contas da mesma natureza de informação e dá como exemplo de lançamento proibido Clientes (classe 1) × Receita Realizada (classe 6)",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.5.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Ativo intangível gerado internamente 1.md",
+      "diz": "a proibição de reconhecer marcas, títulos de publicações e listas de usuários gerados internamente, e o seu motivo, estão nos “itens 48-49” da NBC TSP 08",
+      "vale": "estão nos itens 61 e 62; o item 48 trata da diferença entre o valor de mercado da entidade e o valor contábil do patrimônio líquido, e o 49, da dificuldade de avaliar o intangível gerado internamente",
+      "fonte": "NBC TSP 08, itens 48, 49, 61 e 62",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Consolidação de demonstrações contábeis.md",
+      "diz": "os saldos Intra OFSS e Inter OFSS são “ambos excluídos” (bullets e tabela “Tipos de saldo no PCASP”), sem distinguir o nível da consolidação",
+      "vale": "o Intra OFSS sai na consolidação do ente; o Inter OFSS fica na consolidação do ente e só sai na consolidação de entes distintos (nacional)",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.2.3, e Parte V, item 11 (exemplo intragovernamental)",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Consolidação de demonstrações contábeis.md",
+      "diz": "a base é a NBC TSP 17, “reproduzida no MCASP”, e é ela que define a consolidação como agregação com exclusão das transações recíprocas (macroagregados, visão global) e “exemplifica as exclusões”",
+      "vale": "a definição e o rol exemplificativo de exclusões são do manual; a NBC TSP 17 fixa o controle como base, traz os procedimentos de consolidação e diz que sua consolidação não se confunde com a consolidação das contas nacional e por esfera de governo exigida pela lei",
+      "fonte": "MCASP 11ª ed., Parte V, item 11; NBC TSP 17, itens 2, 3A e 40",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Consolidação de demonstrações contábeis.md",
+      "diz": "a estatal dependente é a que recebe recursos do orçamento fiscal e da seguridade social “para custeio” (texto e tabela “Estatal dependente × independente”)",
+      "vale": "é a que recebe do ente controlador recursos para pessoal, custeio em geral ou capital, excluídos, no último caso, os de aumento de participação acionária",
+      "fonte": "LRF, art. 2º, III",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Consolidação de empresas estatais dependentes.md",
+      "diz": "a norma de demonstrações contábeis consolidadas é a “NBC TSP 35”",
+      "vale": "é a NBC TSP 17 (convergida com a norma internacional de número 35)",
+      "fonte": "NBC TSP 17, preâmbulo e título",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Consolidação no PCASP contas inter OFSS.md",
+      "diz": "o dígito 1 (Consolidação) marca as transações com quem está fora do setor público ou do OFSS (bullets e tabela, coluna “Contraparte”)",
+      "vale": "o dígito 1 também marca fatos sem contraparte, como as alterações patrimoniais dentro de uma mesma entidade (depreciação), e o registro e a baixa de bens transferidos entre entidades públicas",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.2.3, alíneas c e d",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Notas explicativas AFO e CPU.md",
+      "diz": "liga o reconhecimento de inconformidades às divulgações de incerteza e continuidade e, nos bullets e na tabela, monta o 4º grupo (“Outras divulgações”) só com passivos contingentes, compromissos não reconhecidos, divulgações não financeiras e riscos de instrumentos financeiros",
+      "vale": "no manual, o 4º grupo é “Outras informações relevantes” e inclui também o reconhecimento de inconformidades e os ajustes decorrentes de omissões e erros de registro",
+      "fonte": "MCASP 11ª ed., Parte V, item 8.2, d",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis segundo NBC TSP.md",
+      "diz": "“o passivo nasce na fase de liquidação da despesa”, como regra sem exceção",
+      "vale": "o passivo nasce no fato gerador da obrigação, que pode ocorrer antes ou no momento do empenho (ex.: precatórios), entre o empenho e a liquidação (ex.: recebimento provisório de material) ou na liquidação; o empenho, sozinho, não cria passivo",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.4.2; Parte II, item 2.4.2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Elementos das demonstrações contábeis na NBC TSP.md",
+      "diz": "“O passivo patrimonial nasce na liquidação — não no empenho”",
+      "vale": "o passivo nasce no fato gerador da obrigação, que pode vir antes do empenho, entre o empenho e a liquidação ou na liquidação",
+      "fonte": "MCASP 11ª ed., Parte IV, item 3.4.2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "na compra com prazo acima dos prazos normais de crédito, a diferença “deve ser reconhecida como variação patrimonial diminutiva com juros durante o período do crédito”, sem ressalva (Parte II, 11.3.1)",
+      "vale": "a norma ressalva os juros passíveis de capitalização pelo tratamento alternativo dos custos de empréstimos (ativo qualificável)",
+      "fonte": "NBC TSP 07, item 37; NBC TSP 37, item 20",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Variações patrimoniais quantitativas em contabilidade pública.md",
+      "diz": "na Tabela 3, VPA e VPD \"nunca\" estão envolvidas no fato permutativo",
+      "vale": "a inscrição em dívida ativa é fato permutativo para o ente e envolve VPD no órgão de origem e VPA no órgão que inscreve, que se anulam; a regra da nota induz ao erro cobrado no item da Q22 (TEC 4171310)",
+      "fonte": "MCASP 11ª ed., Parte III, item 5.2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Variações patrimoniais quantitativas em contabilidade pública.md",
+      "diz": "na Tabela 3, \"receita arrecadada\" é exemplo de fato modificativo, sem ressalva",
+      "vale": "a arrecadação de crédito já reconhecido (imposto lançado, dívida ativa) troca um direito por caixa e é fato permutativo; só a receita efetiva sem reconhecimento prévio do direito altera o PL",
+      "fonte": "MCASP 11ª ed., Parte II, item 2.4.2.1; Parte I, item 3.1; Parte III, item 5.2.4.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço orçamentário MCASP.md",
+      "diz": "entre os saldos de exercícios anteriores estão \"recursos arrecadados anteriormente e não utilizados\", sem restrição",
+      "vale": "a linha \"Recursos Arrecadados em Exercícios Anteriores\" é só dos valores do RPPS usados para pagar benefícios previdenciários do exercício; os demais saldos são o superávit financeiro e os créditos reabertos",
+      "fonte": "MCASP 11ª ed., Parte V, item 2.5.1",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "no art. 51 traz, antes do § 1º vigente, a redação anterior (“§ 1º Os Estados e os Municípios encaminharão suas contas ao Poder Executivo da União nos seguintes prazos:”) sem marca de alteração",
+      "vale": "o § 1º tem a redação da LC 178/2021 (“até 30 de abril”), e a redação anterior não vigora",
+      "fonte": "LRF, art. 51, § 1º, com a redação da LC 178/2021",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço financeiro no setor público.md",
+      "diz": "na estrutura do Balanço Financeiro e na definição do resultado financeiro, só receita e despesa orçamentárias, transferências financeiras, recebimentos e pagamentos extraorçamentários e saldos, e as receitas e despesas \"por destinação de recursos (ordinários e vinculados)\"",
+      "vale": "o quadro traz também as outras movimentações financeiras recebidas e concedidas (aplicações e resgates de investimentos, bloqueios e desbloqueios judiciais), e a segregação vigente é em recursos não vinculados, vinculados (exceto ao RPPS) e vinculados ao RPPS",
+      "fonte": "MCASP 11ª ed., Parte V, itens 3.1, 3.2 e 3.4",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Balanço financeiro no MCASP.md",
+      "diz": "a receita realizada e a despesa executada são detalhadas por fonte, \"separando as ordinárias das vinculadas\" (repetido no resumo: \"ordinárias e vinculadas\")",
+      "vale": "o manual discrimina em recursos não vinculados, recursos vinculados (exceto ao RPPS) e recursos vinculados ao RPPS; \"ordinários\" é a nomenclatura antiga e a nota omite a segregação do RPPS, cobrada na alínea a do conteúdo do quadro",
+      "fonte": "MCASP 11ª ed., Parte V, itens 3.1 e 3.2",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/NBC TSP 34 - Custo no Setor Público.md",
+      "diz": "apresenta como conceito da NBC TSP 34 o direcionador de custo como “fator que provoca ou influencia o consumo de recursos por uma atividade ou objeto de custo” (também na Tabela 1, nos bullets e na correção da alternativa E)",
+      "vale": "na norma, direcionador é o indicador que permite estabelecer a relação de causa e efeito para alocação dos custos indiretos",
+      "fonte": "NBC TSP 34, item 5",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/NBC TSP 34 - Custo no Setor Público.md",
+      "diz": "a frase “bens ou direitos reconhecidos no ativo em função dos benefícios futuros esperados” é a definição de ativo da NBC TSP Estrutura Conceitual (gatilhos, correção da alternativa E e Tabela 3)",
+      "vale": "é a definição de investimento da própria NBC TSP 34; ativo, na Estrutura Conceitual, é recurso controlado no presente pela entidade como resultado de evento passado",
+      "fonte": "NBC TSP 34, item 5; NBC TSP Estrutura Conceitual, item 5.6",
+      "visto_em": "2026-11-27"
+    },
+    {
+      "onde": "Obsidian · CASP/Custeio e comparabilidade de informações na NBC TSP 34.md",
+      "diz": "trata o custeio baseado em atividades como método de custeio (“método sofisticado”; linha própria na Tabela 1, ao lado dos métodos)",
+      "vale": "na norma, o ABC é técnica de rastreamento dos custos indiretos até os objetos de custo final, que operacionaliza a absorção parcial ou integral; os métodos são direto, variável, absorção parcial e absorção integral (pleno)",
+      "fonte": "NBC TSP 34, itens 5 e 38",
+      "visto_em": "2026-11-27"
     }
   ],
   "decisoes_do_aluno": [
