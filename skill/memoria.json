@@ -3044,6 +3044,125 @@
       "vale": "o dispositivo foi declarado inconstitucional pelo STF",
       "fonte": "LRF, art. 23, § 2º; STF, ADI 2238 (DOU de 13/8/2020)",
       "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Orçamento de desempenho Brasil.md",
+      "diz": "o DL 200/1967, art. 16, previu um orçamento-programa anual que detalha a etapa do programa plurianual “a ser executada no exercício”",
+      "vale": "a lei diz “a ser realizada no exercício seguinte”",
+      "fonte": "Decreto-Lei 200/1967, art. 16",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Objetivos e metas no orçamento público brasileiro.md",
+      "diz": "a Lei 4.320/1964, art. 2º, § 1º, II, prevê o Quadro Demonstrativo do Programa de Trabalho",
+      "vale": "o § 1º, II é o quadro da receita e da despesa por categorias econômicas (Anexo nº 1); o quadro do programa anual de trabalho do Governo está no § 2º, III, entre os que acompanham a lei",
+      "fonte": "Lei 4.320/1964, art. 2º, § 1º, II, e § 2º, III",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Orçamento público Brasil.md",
+      "diz": "a LC 200/2023, art. 2º, caput, manda a LDO fixar as metas “nos termos do § 2º do art. 4º da LRF”",
+      "vale": "o art. 2º diz “nos termos do § 2º do art. 165 da Constituição Federal e do art. 4º da Lei Complementar nº 101”; a remissão da nota está trocada",
+      "fonte": "LC 200/2023, art. 2º, caput",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Dívida flutuante e depósitos de tesouraria.md",
+      "diz": "iguala, sem ressalva, “Dívida fundada = passivo permanente” (resumo final) e põe a fundada no passivo permanente na Tabela 1",
+      "vale": "só a parcela ainda não empenhada da dívida fundada fica no passivo permanente; a parcela com execução orçamentária iniciada e pendente de pagamento integra o passivo financeiro",
+      "fonte": "Lei 4.320/1964, art. 105, §§ 3º e 4º; MCASP 11ª ed., Parte IV, item 3.3.2.1, e Parte V, item 4.5.2",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Descentralização orçamentária e financeira.md",
+      "diz": "no esquema do topo, a provisão é a descentralização de créditos “entre órgãos da mesma estrutura”",
+      "vale": "a provisão ocorre entre unidades gestoras de um mesmo órgão; entre órgãos ou entidades de estrutura diferente é destaque",
+      "fonte": "MCASP 11ª ed., Parte I, item 4.4.1.2",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Descentralização orçamentária e financeira.md",
+      "diz": "no esquema do topo, “a cota será liberada por repasse ou sub-repasse”",
+      "vale": "a cota é ela mesma a primeira etapa (do órgão central de programação financeira para os órgãos setoriais); repasse e sub-repasse são movimentos seguintes, dos órgãos setoriais, com o recurso recebido sob a forma de cota (ou de repasse, no sub-repasse)",
+      "fonte": "MCASP 11ª ed., Parte I, item 3.6.7",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Orçamento público Brasil.md",
+      "diz": "o AMF “genérico” (exercício “atual + 2”) é o dos estados, DF e municípios, e o horizonte de exercício + 3 é só da meta de resultado primário do Governo Central (LC 200/2023), com a regra-âncora “LRF → AMF → exercício + 2 para todos os entes”",
+      "vale": "o § 1º vale para todos os entes, inclusive a União, e conta a partir do exercício a que a LDO se refere (não o atual); e a própria LRF manda o AMF da União trazer as metas anuais para esse exercício e os três seguintes",
+      "fonte": "LRF, art. 4º, §§ 1º e 5º, I",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Anexo de metas fiscais na LDO.md",
+      "diz": "no exemplo, “a LDO de 2027 (enviada em abril de 2026) traz metas para 2027, 2028 e 2029”, sem ressalva",
+      "vale": "a LDO enviada em abril é a da União, cujo AMF traz metas para o exercício e os três seguintes (2027 a 2030); o exemplo de três anos vale para os demais entes",
+      "fonte": "LRF, art. 4º, § 5º, I",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Reserva de contingência na Lei de Responsabilidade Fiscal.md",
+      "diz": "o AMF “estabelece metas para o exercício corrente e os três seguintes (art. 4, §1º)” (e, na análise da alternativa E, “três anos seguintes… (LRF, art. 4, §1º)”)",
+      "vale": "o § 1º fixa metas para o exercício a que a LDO se refere e os dois seguintes; os três seguintes são só da União, no § 5º, I",
+      "fonte": "LRF, art. 4º, §§ 1º e 5º, I",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Reserva de contingência na Lei de Responsabilidade Fiscal.md",
+      "diz": "transcreve entre aspas o art. 5º, I terminando em “objetivos e metas constantes do Anexo de Metas Fiscais;”",
+      "vale": "a lei diz “objetivos e metas constantes do documento de que trata o § 1º do art. 4º;” (o sentido é o mesmo, mas o texto não é literal)",
+      "fonte": "LRF, art. 5º, I",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Receita Corrente Líquida na Lei de Responsabilidade Fiscal.md",
+      "diz": "as deduções do Estado são as parcelas entregues aos municípios por determinação constitucional, “ICMS — 25%, IPVA — 50%, ITR — 50%, FPM”, e, na alternativa B, as transferências “constitucionais/legais obrigatórias” a municípios",
+      "vale": "o ITR (50%) e o FPM são entregues aos municípios pela União, e não pelo Estado; o Estado deduz só as parcelas que ele entrega aos municípios por determinação constitucional (como 50% do IPVA e 25% do ICMS); “por determinação constitucional ou legal” é a regra da União",
+      "fonte": "LRF, art. 2º, IV, a e b; CF, arts. 158 e 159",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "troca “seguridade social” por “segurança social” em várias passagens (Parte I, item 3.2.2, observação das receitas intraorçamentárias; item 3.6.7, definições das Portarias 338/2006 e 688/2005; contribuições sociais e transcrição do art. 195 da CF; crédito orçamentário inicial; Parte IV, item 3.2.3, linha “Consolidação” do 5º nível)",
+      "vale": "o termo é “seguridade social” (o próprio arquivo o usa no nome da modalidade 91 e na linha “Intra OFSS”); erro de conversão, que não pode ir entre aspas",
+      "fonte": "CF, art. 165, § 5º, III, e art. 195, caput; MTO 2027, item 3.2.1.1",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "no elemento 92 (Parte I, item 4.2.4.5) e no item 19.1 da Parte II, transcreve o art. 37 da Lei 4.320 com “poderão ser pagas” e “discriminada por elemento” (e vírgula depois de “correspondente”)",
+      "vale": "a lei diz “poderão ser pagos à conta de dotação específica consignada no orçamento, discriminada por elementos”; a diferença é só de redação, sem efeito no conteúdo",
+      "fonte": "Lei 4.320/1964, art. 37",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · CASP/MCASP - 11ª Edição.md",
+      "diz": "além da Parte II, item 2.2.4, transcreve o art. 105, § 3º de outras duas formas: “outros pagamentos independa de autorização orçamentária” (Parte I, item 4.5) e “outras cujo pagamento independa de autorização orçamentária” (Parte IV, item 3.3.2.1)",
+      "vale": "o texto da lei é “as dívidas fundadas e outras pagamento independa de autorização orçamentária”; citar a lei, não o manual",
+      "fonte": "Lei 4.320/1964, art. 105, § 3º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · AFO/Anexo de Metas Fiscais na Lei de Responsabilidade Fiscal.md",
+      "diz": "transcreve entre aspas o § 1º como “Integrará o projeto de lei de diretrizes orçamentárias o Anexo de Metas Fiscais” e lista o conteúdo do § 2º só até o inciso V",
+      "vale": "a lei diz “Integrará o projeto de lei de diretrizes orçamentárias Anexo de Metas Fiscais”, sem o artigo; e o § 2º tem também o inciso VI (quadro demonstrativo do cálculo da meta de primário), incluído pela LC 200/2023",
+      "fonte": "LRF, art. 4º, § 1º e § 2º, VI",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "no art. 4º, § 2º, IV, “avaliação da situação financeira e atuarial;” (ponto e vírgula), e, no § 4º, “subsequente”",
+      "vale": "“avaliação da situação financeira e atuarial:” (dois-pontos, que introduzem as alíneas) e “subseqüente” (erros de conversão, sem efeito no conteúdo)",
+      "fonte": "LRF, art. 4º, § 2º, IV, e § 4º",
+      "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Leis Seca · AFO/02-LRF - LC 101_2000.md",
+      "diz": "no art. 19, I, “50% (cinquenta por cento)” e, no art. 20, III, b, “54% (cinquenta e quatro por cento)”",
+      "vale": "a redação oficial grafa “cinqüenta” e “cinqüenta e quatro”, com trema (atualização ortográfica da conversão, sem efeito no conteúdo; importa só para a citação literal)",
+      "fonte": "LRF, art. 19, I, e art. 20, III, b",
+      "visto_em": "2026-11-28"
     }
   ],
   "decisoes_do_aluno": [
