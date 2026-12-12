@@ -326,7 +326,7 @@ for g, assuntos in sorted(grupos.items()):
 EOF
 ```
 
-**2.9 Plano.** Mostre ao usuário a tabela tema → assuntos (peso, itens, cobertura preliminar das pastas), os alertas de gabarito ("Regra mudou": o que mudou, e que o resumo ensina a regra atual), as lacunas (questão sem comentário, imagem que não abriu) e a estimativa de agentes (pesquisa e redação: um por grupo; revisores: um a cada dois grupos) e **siga direto para a Etapa 3**, sem esperar aprovação. Pedido de mudança que chegar depois (juntar, separar, renomear, reordenar): ajuste os três arquivos, rode o 2.8 de novo e refaça só os agentes dos assuntos afetados.
+**2.9 Plano.** Mostre ao usuário a tabela tema → assuntos (peso, itens, cobertura preliminar das pastas), os alertas de gabarito ("Regra mudou": o que mudou, e que o resumo ensina a regra atual), as lacunas (questão sem comentário, imagem que não abriu) e a estimativa de agentes (pesquisa e redação: um por grupo; alunos simulados: um a cada até 40 questões na prova; revisores: um a cada dois grupos) e **siga direto para a Etapa 3**, sem esperar aprovação. Pedido de mudança que chegar depois (juntar, separar, renomear, reordenar): ajuste os três arquivos, rode o 2.8 de novo e refaça só os agentes dos assuntos afetados.
 
 ### Etapa 3 — Pesquisa (paralelo)
 
@@ -413,7 +413,7 @@ python "{DIR_SKILL}\scripts\verificar.py" "{DIR_TRABALHO}\resumo.html" "{DIR_TRA
 
 Depois de a Etapa 5 dar `0 falha(s)`, e antes da revisão. Um agente lê só o resumo, sem os cartões "Onde você errou", e resolve as questões às cegas; o que ele erra, ou acerta sem que o resumo decida, aponta um buraco no bloco. Roda em todo resumo, de qualquer tamanho.
 
-**5.5.1 Prova.** O comando grava em `{DIR_TRABALHO}\aluno\` o `resumo.md` (os blocos de assunto sem os cartões e sem os riscados), uma `prova-K.md` a cada até 40 questões (só enunciado e alternativas) e o `fora.json` (questões que ficam fora da prova e da nota, com o motivo). Imprime as provas e o tamanho do `resumo.md`.
+**5.5.1 Prova.** O comando grava em `{DIR_TRABALHO}\aluno\` o `resumo.md` (os blocos de assunto sem os cartões e sem os riscados), uma `prova-K.md` a cada até 40 questões (só enunciado e alternativas), o `provas.json` (os ids de cada prova) e o `fora.json` (questões que ficam fora da prova e da nota, com o motivo). Imprime as provas e o tamanho do `resumo.md`. Com `0 prova(s)` (todas as questões fora), o aluno não roda e o `corrigir` também não: siga para a Etapa 6, e os revisores recebem `nenhuma (o aluno simulado não rodou)` em `{FALHAS_DO_ALUNO}`, sozinho.
 
 ```
 python "{DIR_SKILL}\scripts\aluno.py" preparar "{DIR_TRABALHO}"
@@ -427,7 +427,7 @@ python "{DIR_SKILL}\scripts\aluno.py" preparar "{DIR_TRABALHO}"
 python "{DIR_SKILL}\scripts\aluno.py" corrigir "{DIR_TRABALHO}"
 ```
 
-`ERRO:` (prova sem respostas, JSON inválido, questão faltando ou sobrando) nomeia uma prova só, a primeira com defeito, e o comando não grava o `falhas.json` enquanto houver uma. Dispare de novo o aluno daquela prova e rode o `corrigir` outra vez, contando as tentativas por prova: no máximo duas vezes por prova. Prova desistida (ainda com `ERRO:` depois das duas): apague `{DIR_TRABALHO}\aluno\prova-K.md` e o `respostas-K.json` dela, se houver, e rode o `corrigir` de novo, para que as outras provas sejam corrigidas; as questões da prova desistida entram na pendência declarada na entrega. O aluno não roda de novo na rodada 2 da revisão.
+`ERRO:` de prova (`prova K: …`: prova sem respostas, JSON inválido, questão faltando, sobrando ou repetida, resposta fora das opções, `suporte` fora de `sim`/`parcial`/`nao`) nomeia uma prova só, a primeira com defeito, e o comando não grava o `falhas.json` enquanto houver uma. Dispare de novo o aluno daquela prova e rode o `corrigir` outra vez, contando as tentativas por prova: no máximo duas vezes por prova. Prova desistida (ainda com `ERRO:` depois das duas): apague `{DIR_TRABALHO}\aluno\prova-K.md` e o `respostas-K.json` dela, se houver, e rode o `corrigir` de novo, para que as outras provas sejam corrigidas (o `corrigir` só corrige as provas do `provas.json` cujo `prova-K.md` existe; não mexa no `provas.json`); as questões da prova desistida entram na pendência declarada na entrega. `ERRO:` do `preparar` ou do `corrigir` que não é de uma prova (arquivo faltando, `plano.json`, `resumo.html` sem blocos) é erro de execução: corrija a causa e rode o comando de novo, sem disparar aluno. O aluno não roda de novo na rodada 2 da revisão.
 
 ### Etapa 6 — Revisão de qualidade (paralelo, até 2 rodadas)
 
@@ -518,7 +518,7 @@ Padrões a calibrar com o uso. Quanto maior o arquivo, mais agentes em paralelo,
 
 Regra: diagnóstico = ⌈questões ÷ 15⌉; pesquisa = redação = número de grupos; alunos = ⌈questões na prova ÷ 40⌉; revisores = ⌈grupos ÷ 2⌉; mais as reescritas, se houver.
 
-Mecanismos contra a queda de qualidade: nenhum redator escreve mais que ~5 assuntos; todos recebem o mesmo prompt literal e o mesmo `guia-componentes.md`; o `verificar.py` compara a densidade do último terço com a do primeiro; os revisores são calibrados pelo bloco de referência; toda questão precisa aparecer num `data-q`.
+Mecanismos contra a queda de qualidade: nenhum redator escreve mais que ~5 assuntos; todos recebem o mesmo prompt literal e o mesmo `guia-componentes.md`; o `verificar.py` compara a densidade do último terço com a do primeiro; os revisores são calibrados pelo bloco de referência; o aluno simulado resolve as questões só pelo resumo sem os cartões, e o que ele não decide chega ao revisor do bloco; toda questão precisa aparecer num `data-q`.
 
 ## Entrega
 
