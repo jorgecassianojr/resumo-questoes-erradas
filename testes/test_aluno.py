@@ -63,6 +63,25 @@ def test_riscado_fora_do_cartao_some_e_o_certo_fica_sem_parenteses():
     assert md.startswith("## [a1-1] 1.1 Título") and "Fora" not in md
 
 
+def _md_de(corpo):
+    return resumo_sem_cartoes('<main class="conteudo"><div class="parte-titulo" data-escopo="assuntos"></div>'
+                              f'<h2 id="a1-1">1.1 T</h2>{corpo}</main>')
+
+
+def test_comentario_html_nao_chega_ao_aluno():
+    md = _md_de('<p>Texto <!-- E5 errada --> fim.</p><div class="box"><!-- nota --><p>Caixa.</p></div>'
+                '<ul><li>Item <!-- E7 --> um</li></ul><!-- solto -->')
+    assert "Texto fim." in md and "Caixa." in md and "- Item um" in md
+    assert "E5" not in md and "nota" not in md and "E7" not in md and "solto" not in md
+
+
+def test_expoente_indice_e_quebra_de_linha_nao_se_achatam():
+    md = _md_de("<p>Vale 10<sup>3</sup> e 2<sup>n+1</sup>, H<sub>2</sub>O e x<sub>ij</sub>.</p>"
+                "<p>linha1<br>linha2</p>")
+    assert "10^3 e 2^(n+1), H_2O e x_(ij)." in md
+    assert "linha1 linha2" in md
+
+
 def test_fora_da_prova_regra_mudou_e_gabarito_vazio():
     q = _questao()
     assert motivo_fora(q, "markdown", {"itens": [{"tipo": "regra_mudou"}]}) == "regra mudou: o resumo ensina a regra atual"

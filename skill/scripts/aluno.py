@@ -29,6 +29,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bs4 import BeautifulSoup, NavigableString, Tag  # noqa: E402
+from bs4.element import PreformattedString  # noqa: E402
 from extrair_tec import _IMAGEM_LOCAL, _IMAGEM_OMITIDA  # noqa: E402
 
 QUESTOES_POR_PROVA = 40
@@ -47,8 +48,12 @@ _PECAS_DE_BLOCO = {"p", "ul", "ol", "table", "div", "h2", "h3", "h4", "details"}
 
 def _inline(no: Tag | NavigableString) -> str:
     """O texto de um elemento, sem o que entregaria o item: riscado fora, `.certo` sem os parênteses de fora."""
+    if isinstance(no, PreformattedString):    # comentário HTML, CDATA…: nunca vai para o aluno
+        return ""
     if isinstance(no, NavigableString):
         return str(no)
+    if no.name == "br":
+        return " "
     classes = set(no.get("class", []))
     if (no.name == "s" and "trocado" in classes) or "peso" in classes:
         return ""
@@ -59,6 +64,9 @@ def _inline(no: Tag | NavigableString) -> str:
         return f"**{texto.strip()}**"
     if no.name == "code" and texto.strip():
         return f"`{texto.strip()}`"
+    if no.name in ("sup", "sub") and texto.strip():
+        marca, miolo = ("^" if no.name == "sup" else "_"), texto.strip()
+        return f"{marca}{miolo}" if len(miolo) == 1 else f"{marca}({miolo})"
     return texto
 
 
@@ -88,6 +96,8 @@ def _tabela(tabela: Tag) -> str:
 
 def _blocos(nos, saida: list[str]) -> None:
     for no in nos:
+        if isinstance(no, PreformattedString):
+            continue
         if isinstance(no, NavigableString):
             if no.strip():
                 saida.append(" ".join(no.split()))
