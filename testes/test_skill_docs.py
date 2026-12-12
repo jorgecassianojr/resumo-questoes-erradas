@@ -503,3 +503,9 @@ def test_campo_das_falhas_do_aluno_e_preenchido_sozinho_no_skill_md(dir_skill):
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
     linha = next(l for l in s.splitlines() if l.startswith("| `{FALHAS_DO_ALUNO}`"))
     assert "Revisor" in linha and "✔" in linha and "nenhuma (o aluno simulado não rodou)" in linha
+
+
+def test_redator_poe_a_regra_fora_do_cartao(dir_skill):
+    escrever = _secao(_prompts(dir_skill), "## Agente: Redação").split("COMO ESCREVER CADA BLOCO")[1].split("REGRAS DE ESCRITA")[0]
+    assert "fora do cartão" in escrever
+    assert "sem os cartões" in escrever
