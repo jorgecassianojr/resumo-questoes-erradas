@@ -1,15 +1,16 @@
 """Gera o prompt de um agente: copia o bloco literal de `referencia/prompts-agentes.md` e preenche os campos.
 
 Uso: python gerar_prompt.py <Agente> <DIR_TRABALHO> <DIR_SKILL> <N> [CAMPO=valor | CAMPO=@arquivo] ...
-  <Agente>: Diagnóstico, Pesquisa, Redação ou Revisor.
-  <N>: número do lote (Diagnóstico, Revisor) ou do grupo (Pesquisa, Redação); na rodada 2 do revisor, "<lote>-r2".
+  <Agente>: Diagnóstico, Pesquisa, Redação, Revisor ou Aluno simulado.
+  <N>: número do lote (Diagnóstico, Revisor), do grupo (Pesquisa, Redação) ou da prova (Aluno simulado); na rodada 2 do revisor, "<lote>-r2".
 
-Grava <DIR_TRABALHO>\\prompts\\<agente>-<N>.txt e imprime a ordem a passar ao agente (o `prompt` do `Agent`).
+Grava <DIR_TRABALHO>\\prompts\\<agente>-<N>.txt (o nome do agente sem acento e com hífen no lugar do espaço) e imprime a ordem a passar ao agente (o `prompt` do `Agent`).
 
 Campos preenchidos sozinhos (um CAMPO=valor na linha de comando vale mais):
   DIR_TRABALHO, DIR_SKILL, N; TIPO (`export.tipo` do questoes.json); IDS_DO_LOTE (entrada\\lote-N.json);
   ASSUNTOS_DO_GRUPO (as linhas do grupo N na seção "Grupos" do plano.md); PASTAS e LEIS (as pastas fixas
-  que existem, do pastas-fixas.json); REPROVACAO ("nenhuma (primeira redação)"); RODADA ("1").
+  que existem, do pastas-fixas.json); REPROVACAO ("nenhuma (primeira redação)"); RODADA ("1");
+  FALHAS_DO_ALUNO (Revisor, quando BLOCOS_DO_LOTE vem na linha de comando: as falhas do `aluno\\falhas.json` dos blocos do lote).
 Sem valor padrão: BLOCOS_DO_LOTE e BLOCO_REFERENCIA (Revisor). Campo que sobrar sem valor é ERRO.
 """
 import json
@@ -18,6 +19,11 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import aluno  # noqa: E402
 
 ORDEM = ("Sua instrução completa está no arquivo {arquivo} (UTF-8). Leia-o inteiro com a ferramenta Read, "
          "do começo ao fim, e execute exatamente o que ele pede: ele é o seu prompt, escrito pelo orquestrador "
@@ -79,13 +85,15 @@ def preencher(bloco: str, campos: dict) -> str:
 
 def _slug(agente: str) -> str:
     sem_acento = unicodedata.normalize("NFD", agente).encode("ascii", "ignore").decode()
-    return sem_acento.lower()
+    return sem_acento.lower().replace(" ", "-")
 
 
 def gerar(agente: str, trab: Path, dir_skill: Path, n: str, dados: dict | None = None) -> Path:
     """Grava o prompt preenchido em <trab>/prompts/<agente>-<n>.txt e devolve o caminho."""
     texto = (dir_skill / "referencia" / "prompts-agentes.md").read_text(encoding="utf-8")
     campos = {**campos_padrao(agente, trab, dir_skill, n), **(dados or {})}
+    if agente == "Revisor" and "FALHAS_DO_ALUNO" not in campos and "BLOCOS_DO_LOTE" in campos:
+        campos["FALHAS_DO_ALUNO"] = aluno.falhas_do_lote(trab, campos["BLOCOS_DO_LOTE"])
     prompt = preencher(bloco_do_agente(texto, agente), campos)
     destino = trab / "prompts" / f"{_slug(agente)}-{n}.txt"
     destino.parent.mkdir(parents=True, exist_ok=True)

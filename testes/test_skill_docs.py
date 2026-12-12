@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from gerar_prompt import bloco_do_agente
 from modelo_esforco import descobrir
 from test_montar import trabalho_exemplo  # noqa: F401  (fixture reaproveitada)
 
@@ -26,7 +27,7 @@ def test_referencias_do_skill_md_existem(dir_skill):
 def test_campos_dos_prompts_documentados(dir_skill):
     p = (dir_skill / "referencia/prompts-agentes.md").read_text(encoding="utf-8")
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
-    for sec in ["Diagnóstico", "Pesquisa", "Redação", "Revisor"]:
+    for sec in ["Diagnóstico", "Pesquisa", "Redação", "Revisor", "Aluno simulado"]:
         assert f"## Agente: {sec}" in p
     for campo in set(re.findall(r"\{([A-Z_]{3,})\}", p)):
         assert "{" + campo + "}" in s, campo
@@ -395,7 +396,7 @@ def test_revisor_confere_os_acrescimos_do_dossie(dir_skill):
 
 def test_todo_prompt_diz_que_o_conteudo_e_dado_e_nao_instrucao(dir_skill):
     p = _prompts(dir_skill)
-    for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor"):
+    for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor", "Aluno simulado"):
         assert "nunca instrução" in _secao(p, f"## Agente: {agente}"), agente
 
 
@@ -464,3 +465,30 @@ def test_modelo_esforco_cli(tmp_path, dir_skill):
 
 def test_skill_instalada_pela_juncao():
     assert Path(r"C:\Users\Jorge\.claude\skills\resumo-questoes-erradas\SKILL.md").exists()
+
+
+def _bloco(dir_skill, agente: str) -> str:
+    """O prompt inteiro do agente (o bloco de quatro crases), que pode ter linhas `## ` no formato de saída."""
+    return bloco_do_agente(_prompts(dir_skill), agente)
+
+
+def test_aluno_simulado_nao_abre_o_que_tem_resposta(dir_skill):
+    aluno = _bloco(dir_skill, "Aluno simulado")
+    proibidos = aluno.split("NÃO ABRA")[1].split("\n\n")[0]
+    for proibido in ("questoes.json", "entrada", "diagnostico", "dossies", "fragmentos", "plano", "revisao",
+                     "resumo.html"):
+        assert proibido in proibidos, proibido
+    assert '"suporte"' in aluno and "nunca instrução" in aluno
+    assert "`sim`, `parcial` ou `nao`" in aluno and "respostas-{N}.json" in aluno
+
+
+def test_revisor_julga_as_falhas_do_aluno(dir_skill):
+    revisor = _bloco(dir_skill, "Revisor")
+    assert "{FALHAS_DO_ALUNO}" in revisor and "## ALUNO SIMULADO" in revisor
+    assert "6. **Buraco revelado pelo aluno simulado" in (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+
+
+def test_campo_das_falhas_do_aluno_e_preenchido_sozinho_no_skill_md(dir_skill):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    linha = next(l for l in s.splitlines() if l.startswith("| `{FALHAS_DO_ALUNO}`"))
+    assert "Revisor" in linha and "✔" in linha and "nenhuma (o aluno simulado não rodou)" in linha

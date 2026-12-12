@@ -13,6 +13,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 4. **Bloco abaixo do mínimo do peso ou visivelmente mais raso que o bloco de referência.**
    Mais raso: faltam componentes que o conteúdo pedia, as tabelas têm linhas que não ensinam, o "Por quê" repete a afirmação em vez de explicar, faltam os conexos sem os quais o aluno erra de novo, ficou de fora o que o comentário das questões ensina e ajuda a acertar (o raciocínio, distinção, exceção, lista, exemplo), ou o que o dossiê sugere em "Acréscimos para o bloco" e "Das pastas" (vault, pastas, web) e ajuda a acertar.
 5. **Texto corrido ou conteúdo desnecessário em escala** — um padrão, não uma ocorrência isolada: parágrafos longos em sequência, explicação em prosa onde cabia tabela ou bullet, partes inteiras que não ajudam a acertar a questão.
+6. **Buraco revelado pelo aluno simulado:** questão que o aluno, lendo o resumo sem os cartões, não decidiu ou errou, e cuja regra decisiva não está no bloco fora do cartão. Só vale se, olhando a questão, o comentário e o dossiê, o bloco de fato não traz o que decide. Na ME, basta o bloco permitir achar a alternativa certa pela regra. Não é buraco: o aluno que leu mal o que o bloco ensina, nem a resposta oficial discutível ensinada como posição cobrada, com "Ponto de atenção".
 
 ## Ajuste — o orquestrador corrige por localizar e substituir
 
@@ -26,6 +27,7 @@ Réguas de profundidade: `exemplos/bloco-referencia.html` (o bloco ●●● apr
 - Preâmbulo ("como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar").
 - Conexo que não ajuda a acertar a questão.
 - Ponto do comentário das questões, ou dos "Acréscimos para o bloco" do dossiê, que ajuda a acertar, faltou no bloco e cabe em uma ou duas frases.
+- Buraco revelado pelo aluno simulado que cabe em uma ou duas frases.
 - "Ponto de atenção" faltando onde houve alerta de gabarito ou divergência da posição cobrada (linha "Ponto de atenção" dos "Acréscimos para o bloco" do dossiê).
 
 Ajuste que exige reescrever mais que uma ou duas frases vira reprovação.

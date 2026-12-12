@@ -9,7 +9,9 @@ import pytest
 
 from gerar_prompt import ORDEM, assuntos_do_grupo, bloco_do_agente, gerar, preencher
 
-AGENTES = ("Diagnóstico", "Pesquisa", "Redação", "Revisor")
+AGENTES = ("Diagnóstico", "Pesquisa", "Redação", "Revisor", "Aluno simulado")
+
+DADOS_REVISOR = {"BLOCOS_DO_LOTE": "a2-1, a2-2 (grupo 1)", "BLOCO_REFERENCIA": "a2-1, em fragmentos\\grupo-1.html"}
 
 
 @pytest.fixture
@@ -80,6 +82,39 @@ def test_gerar_revisor_exige_os_campos_sem_padrao(trabalho, dir_skill):
     dados = {"BLOCOS_DO_LOTE": "a2-1, a2-2 (grupo 1)", "BLOCO_REFERENCIA": "a2-1, em fragmentos\\grupo-1.html"}
     prompt = gerar("Revisor", trabalho, dir_skill, "1-r2", {**dados, "RODADA": "2"}).read_text(encoding="utf-8")
     assert "rodada 2" in prompt and "revisao\\lote-1-r2.md" in prompt
+
+
+def test_gerar_aluno_simulado(trabalho, dir_skill):
+    caminho = gerar("Aluno simulado", trabalho, dir_skill, "1")
+    prompt = caminho.read_text(encoding="utf-8")
+    assert caminho.name == "aluno-simulado-1.txt"
+    assert "aluno\\resumo.md" in prompt and "aluno\\prova-1.md" in prompt and "aluno\\respostas-1.json" in prompt
+    assert not re.search(r"\{[A-Z_]{3,}\}", prompt)
+
+
+def _grava_falhas(trabalho):
+    (trabalho / "aluno").mkdir()
+    falha = {"id": "E3", "formato": "CE", "resposta": "E", "gabarito": "C", "suporte": "sim", "bloco": "a2-1",
+             "trecho": "trecho", "falta": "", "blocos": ["a2-1"]}
+    (trabalho / "aluno" / "falhas.json").write_text(json.dumps([falha], ensure_ascii=False), encoding="utf-8")
+
+
+def test_revisor_recebe_as_falhas_do_aluno_do_lote(trabalho, dir_skill):
+    _grava_falhas(trabalho)
+    prompt = gerar("Revisor", trabalho, dir_skill, "1", DADOS_REVISOR).read_text(encoding="utf-8")
+    assert "- E3 (C/E)" in prompt
+    outro = {**DADOS_REVISOR, "BLOCOS_DO_LOTE": "a2-5 (grupo 2)"}
+    assert "Falhas do aluno simulado nas questões destes blocos (ele leu o resumo sem os cartões): nenhuma\n" in \
+        gerar("Revisor", trabalho, dir_skill, "2", outro).read_text(encoding="utf-8")
+
+
+def test_revisor_sem_aluno_e_campo_na_linha_de_comando_vale_mais(trabalho, dir_skill):
+    prompt = gerar("Revisor", trabalho, dir_skill, "1", DADOS_REVISOR).read_text(encoding="utf-8")
+    assert "nenhuma (o aluno simulado não rodou)" in prompt
+    _grava_falhas(trabalho)
+    manual = gerar("Revisor", trabalho, dir_skill, "1", {**DADOS_REVISOR, "FALHAS_DO_ALUNO": "- E9 (ME) · à mão"})
+    assert "- E9 (ME) · à mão" in manual.read_text(encoding="utf-8")
+    assert "- E3 (C/E)" not in manual.read_text(encoding="utf-8")
 
 
 def test_o_prompt_gerado_e_o_bloco_literal_com_os_campos_trocados(trabalho, dir_skill):

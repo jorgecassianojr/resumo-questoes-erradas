@@ -116,7 +116,7 @@ Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, com o `model` e o
 python "{DIR_SKILL}\scripts\gerar_prompt.py" "<Agente>" "{DIR_TRABALHO}" "{DIR_SKILL}" <N> [CAMPO=valor | CAMPO=@arquivo] …
 ```
 
-`<Agente>` é `Diagnóstico`, `Pesquisa`, `Redação` ou `Revisor`; `<N>`, o número do lote ou do grupo. O script preenche sozinho o que está no diretório de trabalho (coluna "De onde vem" da tabela); o resto vai em `CAMPO=valor` (texto de várias linhas: grave num arquivo do `{DIR_TRABALHO}` e passe `CAMPO=@arquivo`). `ERRO: campo sem valor: …`: passe o campo que faltou. Um comando por agente; os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
+`<Agente>` é `Diagnóstico`, `Pesquisa`, `Redação`, `Revisor` ou `Aluno simulado`; `<N>`, o número do lote, do grupo ou da prova. O script preenche sozinho o que está no diretório de trabalho (coluna "De onde vem" da tabela); o resto vai em `CAMPO=valor` (texto de várias linhas: grave num arquivo do `{DIR_TRABALHO}` e passe `CAMPO=@arquivo`). `ERRO: campo sem valor: …`: passe o campo que faltou. Um comando por agente; os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
 
 **Sempre prossiga até o resumo final** (regra do usuário). Terminou uma etapa, comece a seguinte: nunca pare só para perguntar se pode seguir para os próximos agentes. Pergunte só o que for muito relevante e mudar a estrutura ou o conteúdo do resumo, no início (Etapa 0) ou no meio da execução, quando surgir: tipo do export indefinido, parte faltando, regra mudou ou divergência que muda o que se ensina. O plano (Etapa 2) é mostrado e a execução segue; a entrega (Etapa 7) a encerra.
 
@@ -525,12 +525,13 @@ O `gerar_prompt.py` preenche sozinho os campos marcados com ✔; os outros você
 | `{DIR_TRABALHO}` | todos | ✔ O caminho absoluto impresso pelo comando 0.3 (argumento do script). |
 | `{DIR_SKILL}` | todos | ✔ O diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`). |
 | `{TIPO}` | todos | ✔ `export.tipo` do `questoes.json`: `erradas` ou `duvidas`. |
-| `{N}` | todos | ✔ O argumento `<N>` do script. Diagnóstico: o número do lote (comando 1.1). Pesquisa e Redação: o número do grupo (comando 2.8). Revisor: o número do lote de revisão (rodada 2: `<lote>-r2`). |
+| `{N}` | todos | ✔ O argumento `<N>` do script. Diagnóstico: o número do lote (comando 1.1). Pesquisa e Redação: o número do grupo (comando 2.8). Revisor: o número do lote de revisão (rodada 2: `<lote>-r2`). Aluno simulado: o número da prova. |
 | `{IDS_DO_LOTE}` | Diagnóstico | ✔ Os ids do lote, do `entrada\lote-N.json`, como o comando 1.1 imprime (ex.: `E1, E2, E5`). |
 | `{ASSUNTOS_DO_GRUPO}` | Pesquisa, Redação | ✔ As linhas do grupo na seção "Grupos" do `plano.md`, copiadas como estão (cada `- a… ·` com seus itens `N. data-q="…"`). Numa reprovação, passe só as dos blocos reprovados. |
 | `{PASTAS}` | Pesquisa | ✔ só as fixas que existem; com pasta da vez, ou fixa deixada de fora, passe o campo. As pastas de estudo confirmadas na Etapa 0, uma por linha: primeiro as fixas sem `papel` que existem, menos as deixadas de fora (`- apelido (fixa): caminho`), depois as da vez (`- apelido (indicada pelo aluno): caminho`). Sem nenhuma: `nenhuma (só a web e o conhecimento seguro)`. |
 | `{LEIS}` | Diagnóstico, Pesquisa | ✔ As pastas fixas com `"papel": "leis"` confirmadas na Etapa 0, uma por linha: `- apelido: caminho`. Sem nenhuma: `nenhuma (a lei vem da fonte oficial na web)`. |
 | `{REPROVACAO}` | Redação | ✔ `nenhuma (primeira redação)`; passe o campo quando for:  o texto exato das reprovações do revisor para os blocos listados; ou as falhas e avisos da conferência e do `verificar.py` (Etapas 4 e 5). |
 | `{BLOCOS_DO_LOTE}` | Revisor | Os ids dos blocos do lote com o grupo de cada um, ex.: `a1-1, a1-2, a1-3 (grupo 1); a2-1, a2-2 (grupo 2)`. |
+| `{FALHAS_DO_ALUNO}` | Revisor | ✔ As falhas do `aluno\falhas.json` cujos blocos aparecem em `{BLOCOS_DO_LOTE}`, uma por linha; `nenhuma` quando não há; `nenhuma (o aluno simulado não rodou)` sem o arquivo. Preenchido quando `BLOCOS_DO_LOTE` vem na linha de comando; na rodada 2, vale o mesmo `falhas.json` da rodada 1. |
 | `{BLOCO_REFERENCIA}` | Revisor | O id e o fragmento do primeiro bloco ●●● do documento (sem ●●●, o de mais itens), ex.: `a1-1, em fragmentos\grupo-1.html`. |
 | `{RODADA}` | Revisor | ✔ `1`; na rodada 2, passe `RODADA=2`. |
