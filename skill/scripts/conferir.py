@@ -7,7 +7,8 @@ proibidos, "Por quê", riscado → correto, chips do tipo do `config.json`, mata
 o `data-q` de toda questão do grupo, nenhum `data-q` de fora dele e nenhum `span.neg` escrito à mão.
 
 Imprime `FALHA: …` e `AVISO: …` e fecha com `N falha(s), M aviso(s)`. Com `--todos`, confere cada
-`fragmentos\\grupo-*.html` em ordem numérica (`grupo N:` antes das linhas) e fecha com `TOTAL: …`.
+`fragmentos\\grupo-*.html` em ordem numérica (`grupo N:` antes das linhas), acusa o grupo do plano sem fragmento
+(`FALHA: grupo N: fragmento ausente`) e fecha com `TOTAL: …`.
 Saída 1 se houver falha ou erro de uso/dados (`ERRO: …`).
 """
 from __future__ import annotations
@@ -49,6 +50,11 @@ def _grupos_dos_fragmentos(trab: Path) -> list[int]:
     return sorted(numeros)
 
 
+def _grupos_do_plano(trab: Path) -> set[int]:
+    plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
+    return {a["grupo"] for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]}
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 3 or (args[2] != "--todos" and not args[2].isdigit()):
@@ -61,8 +67,14 @@ def main(argv: list[str] | None = None) -> int:
         grupos = _grupos_dos_fragmentos(trab) if args[2] == "--todos" else [int(args[2])]
         if not grupos:
             raise FileNotFoundError(f"não há fragmentos\\grupo-*.html em {trab}")
+        if args[2] == "--todos":
+            grupos = sorted(set(grupos) | _grupos_do_plano(trab))
         total_falhas = total_avisos = 0
         for grupo in grupos:
+            if args[2] == "--todos" and not (trab / "fragmentos" / f"grupo-{grupo}.html").is_file():
+                print(f"FALHA: grupo {grupo}: fragmento ausente")
+                total_falhas += 1
+                continue
             if args[2] == "--todos":
                 print(f"grupo {grupo}:")
             falhas, avisos = conferir_grupo(trab, dir_skill, grupo)

@@ -68,6 +68,17 @@ def test_cli_todos_confere_os_grupos_em_ordem_numerica(trabalho_exemplo, dir_ski
     assert ordem == ["grupo 1:", "grupo 2:", "grupo 10:"]
 
 
+def test_cli_todos_acusa_grupo_do_plano_sem_fragmento(trabalho_exemplo, dir_skill, capsys):
+    plano = json.loads((trabalho_exemplo / "plano.json").read_text(encoding="utf-8"))
+    assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
+    assuntos.append({**assuntos[1], "id": "a2-3", "num": "2.3", "questoes": [], "grupo": 3})
+    (trabalho_exemplo / "plano.json").write_text(json.dumps(plano), encoding="utf-8")
+    assert main([str(trabalho_exemplo), str(dir_skill), "--todos"]) == 1
+    linhas = capsys.readouterr().out.strip().splitlines()
+    assert "FALHA: grupo 3: fragmento ausente" in linhas
+    assert linhas[-1] == "TOTAL: 1 falha(s), 0 aviso(s)"
+
+
 def test_cli_sem_argumentos_mostra_o_uso(capsys):
     assert main([]) == 1
     assert "uso:" in capsys.readouterr().out

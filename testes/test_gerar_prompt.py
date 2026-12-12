@@ -48,6 +48,23 @@ def test_preencher_troca_os_campos_e_acusa_o_que_sobra():
         preencher("rodada {RODADA}", {"N": "1"})
 
 
+def test_preencher_nao_reinterpreta_o_valor_inserido():
+    valor = "usa ${HOME} e {{NOME}} e {RODADA}"
+    assert preencher("trecho: {FALHAS_DO_ALUNO}; rodada {RODADA}", {"FALHAS_DO_ALUNO": valor, "RODADA": "1"}) == \
+        "trecho: usa ${HOME} e {{NOME}} e {RODADA}; rodada 1"
+    with pytest.raises(ValueError, match="RODADA"):
+        preencher("{FALHAS_DO_ALUNO} {RODADA}", {"FALHAS_DO_ALUNO": "{ABC}"})
+
+
+def test_revisor_com_chaves_e_quebras_no_texto_do_aluno(trabalho, dir_skill):
+    (trabalho / "aluno").mkdir()
+    falha = {"id": "E3", "formato": "CE", "resposta": "E", "gabarito": "C", "suporte": "parcial", "bloco": "a2-1",
+             "trecho": "${HOME}\n{{NOME}}", "falta": "{ABC}\nlinha 2", "blocos": ["a2-1"]}
+    (trabalho / "aluno" / "falhas.json").write_text(json.dumps([falha]), encoding="utf-8")
+    prompt = gerar("Revisor", trabalho, dir_skill, "1", DADOS_REVISOR).read_text(encoding="utf-8")
+    assert "trecho citado: ${HOME} {{NOME}} (bloco a2-1) · faltou: {ABC} linha 2\n" in prompt
+
+
 def test_assuntos_do_grupo_copia_as_linhas_do_plano(trabalho):
     linhas = assuntos_do_grupo((trabalho / "plano.md").read_text(encoding="utf-8"), "1")
     assert linhas.startswith("- a2-1 · 2.1") and linhas.endswith("termo inicial com efeitos patrimoniais contínuos")

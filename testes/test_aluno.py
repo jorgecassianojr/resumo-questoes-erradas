@@ -307,7 +307,8 @@ def test_resposta_vazia_e_falha(trabalho_preparado):
 
 def test_questao_me_compara_a_letra(trabalho_preparado):
     dados = json.loads((trabalho_preparado / "questoes.json").read_text(encoding="utf-8"))
-    dados["questoes"][0].update(formato="ME", gabarito="B")
+    dados["questoes"][0].update(formato="ME", gabarito="B",
+                                alternativas=[{"letra": "A", "texto": "x"}, {"letra": "B", "texto": "y"}])
     (trabalho_preparado / "questoes.json").write_text(json.dumps(dados), encoding="utf-8")
     respostas = [_resposta("E2", "b"), _resposta("E3", "C"), _resposta("E4", "C"), _resposta("E13", "C")]
     _grava_respostas(trabalho_preparado, respostas)
@@ -415,3 +416,107 @@ def test_cli_corrigir_erro_de_prova_e_de_uso(trabalho_preparado, capsys):
     assert main(["corrigir", str(trabalho_preparado)]) == 1
     assert "ERRO: prova 1: respostas-1.json não existe" in capsys.readouterr().out
     assert main(["corrigir"]) == 1
+
+
+# --- correções da revisão final ------------------------------------------------------------------
+
+def _respostas_certas(trab, ids, k=1):
+    _grava_respostas(trab, [_resposta(i, "C") for i in ids], k)
+
+
+@pytest.mark.parametrize("enunciado", ["Código:\n## carrega os dados\nfim.", "Antes\n## \ndepois"])
+def test_cabecalho_no_enunciado_nao_quebra_a_correcao(tmp_path, enunciado):
+    trab = _trabalho_sintetico(tmp_path, 2)
+    dados = json.loads((trab / "questoes.json").read_text(encoding="utf-8"))
+    dados["questoes"][0]["enunciado"] = enunciado
+    (trab / "questoes.json").write_text(json.dumps(dados), encoding="utf-8")
+    (trab / "plano.json").write_text(json.dumps({"disciplinas": []}), encoding="utf-8")
+    preparar(trab)
+    assert json.loads((trab / "aluno" / "provas.json").read_text(encoding="utf-8")) == {"1": ["E1", "E2"]}
+    _respostas_certas(trab, ["E1", "E2"])
+    r = corrigir(trab)
+    assert r["na_prova"] == 2 and r["falhas"] == []
+
+
+def test_provas_json_por_prova_e_prova_apagada_nao_conta(tmp_path):
+    trab = _trabalho_sintetico(tmp_path, 81)
+    (trab / "plano.json").write_text(json.dumps({"disciplinas": []}), encoding="utf-8")
+    preparar(trab)
+    provas = json.loads((trab / "aluno" / "provas.json").read_text(encoding="utf-8"))
+    assert list(provas) == ["1", "2", "3"] and provas["2"][0] == "E28" and len(provas["3"]) == 27
+    _respostas_certas(trab, provas["1"], 1)
+    _respostas_certas(trab, provas["3"], 3)
+    (trab / "aluno" / "prova-2.md").unlink()          # prova desistida: as outras são corrigidas
+    assert corrigir(trab)["na_prova"] == 54
+
+
+def test_preparar_sem_prova_grava_provas_json_vazio(tmp_path):
+    trab = _trabalho_sintetico(tmp_path, 3)
+    preparar(trab)
+    dados = json.loads((trab / "questoes.json").read_text(encoding="utf-8"))
+    for q in dados["questoes"]:
+        q["gabarito"] = ""
+    (trab / "questoes.json").write_text(json.dumps(dados), encoding="utf-8")
+    assert preparar(trab)["provas"] == 0
+    assert json.loads((trab / "aluno" / "provas.json").read_text(encoding="utf-8")) == {}
+
+
+def test_me_com_menos_de_duas_alternativas_fica_fora():
+    me = _questao(formato="ME", gabarito="A", alternativas=[{"letra": "A", "texto": "Única"}])
+    assert motivo_fora(me, "markdown", None) == "múltipla escolha sem alternativas para escolher"
+    assert motivo_fora({**me, "alternativas": []}, "markdown", None) == "múltipla escolha sem alternativas para escolher"
+    duas = {**me, "alternativas": [{"letra": "A", "texto": "x"}, {"letra": "B", "texto": "y"}]}
+    assert motivo_fora(duas, "markdown", None) is None
+    assert motivo_fora(_questao(formato="CE"), "markdown", None) is None
+
+
+def test_resposta_por_extenso_com_sinonimos_e_pontuacao():
+    for certo in ("Correto", "correta", "C.", "Certo.", "certa"):
+        assert normalizar_resposta(certo, "CE") == "C", certo
+    for errado in ("Errada", "Incorreto", "incorreta", "E.", "Errado!"):
+        assert normalizar_resposta(errado, "CE") == "E", errado
+    assert normalizar_resposta("b.", "ME") == "B" and normalizar_resposta("B)", "ME") == "B"
+
+
+@pytest.mark.parametrize("resposta, formato", [("Talvez", "CE"), ("X", "CE"), ("D", "ME")])
+def test_resposta_fora_das_opcoes_manda_refazer_a_prova(trabalho_preparado, resposta, formato):
+    dados = json.loads((trabalho_preparado / "questoes.json").read_text(encoding="utf-8"))
+    dados["questoes"][0].update(formato=formato, gabarito="B" if formato == "ME" else dados["questoes"][0]["gabarito"],
+                                alternativas=[{"letra": "A", "texto": "x"}, {"letra": "B", "texto": "y"}])
+    (trabalho_preparado / "questoes.json").write_text(json.dumps(dados), encoding="utf-8")
+    _grava_respostas(trabalho_preparado, [_resposta("E2", resposta), *RESPOSTAS_DO_EXEMPLO[1:]])
+    with pytest.raises(CorrecaoError, match=f'prova 1: E2: resposta "{resposta}" fora das opções'):
+        corrigir(trabalho_preparado)
+    assert not (trabalho_preparado / "aluno" / "falhas.json").exists()
+
+
+def test_id_repetido_nas_respostas_manda_refazer_a_prova(trabalho_preparado):
+    _grava_respostas(trabalho_preparado, [*RESPOSTAS_DO_EXEMPLO, _resposta("E3", "C")])
+    with pytest.raises(CorrecaoError, match="prova 1: E3 repetida"):
+        corrigir(trabalho_preparado)
+
+
+def test_falha_com_varias_linhas_e_chaves_vira_uma_linha(trabalho_preparado):
+    respostas = [_resposta("E2", "C", trecho="usa ${HOME}\n  e {{NOME}}", falta="o prazo\r\nde cinco anos"),
+                 *RESPOSTAS_DO_EXEMPLO[1:]]
+    _grava_respostas(trabalho_preparado, respostas)
+    corrigir(trabalho_preparado)
+    linha = falhas_do_lote(trabalho_preparado, "a2-1").splitlines()[0]
+    assert linha == ("- E2 (C/E) · respondeu C, gabarito E · suporte sim · trecho citado: usa ${HOME} e {{NOME}} "
+                     "(bloco a2-1) · faltou: o prazo de cinco anos")
+
+
+@pytest.mark.parametrize("envolve", ["article", "li", "td"])
+def test_cartao_dentro_de_outro_elemento_nao_chega_ao_aluno(envolve):
+    cartao = ('<div class="erro-card"><div class="tag">1 armadilha</div><p>Segredo do item '
+              '<s class="trocado">errado</s></p></div>')
+    corpo = {"article": f"<article>{cartao}<p>Fica.</p></article>",
+             "li": f"<ul><li>Fica. {cartao}</li></ul>",
+             "td": f"<table><tr><td>Fica. {cartao}</td></tr></table>"}[envolve]
+    md = _md_de(corpo)
+    assert "Fica." in md and "Segredo" not in md and "armadilha" not in md and "errado" not in md
+
+
+def test_lista_e_paragrafos_em_celula_nao_colam():
+    md = _md_de("<table><tr><td><ul><li>x</li><li>y</li></ul></td><td><p>a</p><p>b</p></td><td>Não</td></tr></table>")
+    assert "x; y | a; b | Não" in md

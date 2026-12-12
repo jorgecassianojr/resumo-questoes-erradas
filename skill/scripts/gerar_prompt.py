@@ -74,13 +74,13 @@ def campos_padrao(agente: str, trab: Path, dir_skill: Path, n: str) -> dict:
 
 
 def preencher(bloco: str, campos: dict) -> str:
-    """Troca cada {CAMPO} pelo valor; campo em maiúsculas que sobrar é erro (os marcadores em minúsculas ficam)."""
-    for nome, valor in campos.items():
-        bloco = bloco.replace("{" + nome + "}", valor)
-    faltam = sorted(set(re.findall(r"\{([A-Z_]{3,})\}", bloco)))
+    """Troca cada {CAMPO} pelo valor; campo em maiúsculas sem valor é erro (os marcadores em minúsculas ficam).
+    Os campos sem valor são procurados no bloco antes da troca, e a troca é uma passada só: o valor inserido
+    (texto do aluno com `${HOME}` ou `{{NOME}}`, por exemplo) nunca é lido de novo como campo."""
+    faltam = sorted({nome for nome in re.findall(r"\{([A-Z_]{3,})\}", bloco) if nome not in campos})
     if faltam:
         raise ValueError("campo sem valor: " + ", ".join(faltam))
-    return bloco
+    return re.sub(r"\{(\w+)\}", lambda achado: campos.get(achado[1], achado[0]), bloco)
 
 
 def _slug(agente: str) -> str:

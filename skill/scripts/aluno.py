@@ -8,18 +8,21 @@
   as etiquetas de contagem e os pesos; a Véspera da prova e o anexo de divergências ficam de fora;
 - `prova-1.md`, `prova-2.md`…: as questões do `questoes.json` só com enunciado e alternativas (nunca gabarito,
   comentário ou resposta do aluno), em até `QUESTOES_POR_PROVA` questões por prova, equilibradas;
+- `provas.json`: `{"1": ["E2", "E3"], "2": […]}`, os ids de cada prova (o `corrigir` lê daqui, nunca do `.md`);
 - `fora.json`: `[{"id": "E7", "motivo": "…"}]`, as questões que ficam fora da prova e da nota.
 Apaga as provas, as respostas (`respostas-K.json`) e as falhas de uma preparação anterior.
 
-`corrigir` lê `aluno\\respostas-K.json` de cada prova, compara com o gabarito do `questoes.json` e grava
-`aluno\\falhas.json`; `falhas_do_lote` devolve o texto das falhas de um lote de revisão (campo do prompt do revisor).
+`corrigir` lê `aluno\\respostas-K.json` de cada prova do `provas.json` cujo `prova-K.md` ainda existe (a prova
+desistida, apagada, não conta), compara com o gabarito do `questoes.json` e grava `aluno\\falhas.json`;
+`falhas_do_lote` devolve o texto das falhas de um lote de revisão (campo do prompt do revisor).
 
 Imagens. No Markdown, a referência `![…](imagens/NOME)` fica no texto do campo (enunciado, alternativa ou
 comentário) e `imagens_locais` lista os arquivos na ordem da primeira aparição de cada NOME no texto da questão,
 que é a ordem do arquivo: enunciado, alternativas, comentário (conferido com a amostra sintética, onde a
 imagem do comentário da E1 é a única da questão). Por isso o NOME do k-ésimo lugar da ordem é o k-ésimo arquivo de
 `imagens_locais`; se as contagens não casam (o `extrair_tec.py` pulou um arquivo ausente), a ordem não é confiável
-e a questão fica fora. Só entra na prova a imagem que o enunciado ou uma alternativa cita: a do comentário costuma
+e a questão fica fora quando o enunciado ou uma alternativa cita imagem local (se só o comentário cita, ela fica,
+sem imagem). Só entra na prova a imagem que o enunciado ou uma alternativa cita: a do comentário costuma
 trazer a resolução. `[imagem omitida: …](url)` entra pelo arquivo que o diagnóstico baixou para aquela URL.
 """
 from __future__ import annotations
@@ -43,6 +46,7 @@ MOTIVO_REGRA_MUDOU = "regra mudou: o resumo ensina a regra atual"
 MOTIVO_SEM_GABARITO = "gabarito nulo ou anulada"
 MOTIVO_IMAGEM_SEM_ORIGEM = "imagem sem origem conhecida"
 MOTIVO_IMAGEM_INDISPONIVEL = "imagem do enunciado indisponível"
+MOTIVO_ME_SEM_ALTERNATIVAS = "múltipla escolha sem alternativas para escolher"
 
 SUPORTES = ("sim", "parcial", "nao")
 SEM_FALHAS = "nenhuma"
@@ -51,12 +55,15 @@ SEM_ALUNO = "nenhuma (o aluno simulado não rodou)"
 # Referência de imagem no texto: grupo 1 = nome do arquivo salvo; grupo 2 = URL da imagem omitida.
 _REFERENCIA = re.compile(f"{_IMAGEM_LOCAL.pattern}|\\[?{_IMAGEM_OMITIDA.pattern}")
 _PECAS_DE_BLOCO = {"p", "ul", "ol", "table", "div", "h2", "h3", "h4", "details"}
+_PECAS_DA_CELULA = {"p", "ul", "ol", "li", "div"}
+# O que entregaria o item, tirado da sopa inteira antes de percorrer (esteja onde estiver: li, td, article…).
+_FORA_DO_RESUMO = ".erro-card, s.trocado, .tag, .peso"
 
 
 # --- resumo.html → resumo.md -------------------------------------------------------------------
 
 def _inline(no: Tag | NavigableString) -> str:
-    """O texto de um elemento, sem o que entregaria o item: riscado fora, `.certo` sem os parênteses de fora."""
+    """O texto de um elemento, com o `.certo` sem os parênteses de fora (o riscado já saiu da sopa)."""
     if isinstance(no, PreformattedString):    # comentário HTML, CDATA…: nunca vai para o aluno
         return ""
     if isinstance(no, NavigableString):
@@ -64,8 +71,6 @@ def _inline(no: Tag | NavigableString) -> str:
     if no.name == "br":
         return " "
     classes = set(no.get("class", []))
-    if (no.name == "s" and "trocado" in classes) or "peso" in classes:
-        return ""
     texto = "".join(_inline(f) for f in no.children)
     if "certo" in classes:
         texto = re.sub(r"^\s*\((.*)\)\s*$", r"\1", texto, flags=re.DOTALL)
@@ -99,8 +104,25 @@ def _tabela(tabela: Tag) -> str:
     if legenda:
         linhas.append(f"Tabela: {_limpo(legenda)}")
     for tr in tabela.find_all("tr"):
-        linhas.append(" | ".join(_limpo(c) for c in tr.find_all(["th", "td"], recursive=False)))
+        linhas.append(" | ".join(_celula(c) for c in tr.find_all(["th", "td"], recursive=False)))
     return "\n".join(linhas)
+
+
+def _pedacos(no: Tag) -> list[str]:
+    """Os textos de um elemento, um pedaço por parágrafo, lista ou item (o texto solto entre eles é outro pedaço)."""
+    pedacos, corrente = [], ""
+    for filho in no.children:
+        if isinstance(filho, Tag) and filho.name in _PECAS_DA_CELULA:
+            pedacos += [corrente, *_pedacos(filho)]
+            corrente = ""
+        else:
+            corrente += _inline(filho)
+    return [*pedacos, corrente]
+
+
+def _celula(celula: Tag) -> str:
+    """A célula numa linha: parágrafos e itens de lista separados por "; ", sem colar o texto."""
+    return "; ".join(t for t in (" ".join(p.split()) for p in _pedacos(celula)) if t)
 
 
 def _blocos(nos, saida: list[str]) -> None:
@@ -112,8 +134,6 @@ def _blocos(nos, saida: list[str]) -> None:
                 saida.append(" ".join(no.split()))
             continue
         classes = set(no.get("class", []))
-        if classes & {"erro-card", "tag"}:
-            continue
         if no.name == "h2":
             saida.append(f"## [{no.get('id', '')}] {_limpo(no)}")
         elif "tema-titulo" in classes:
@@ -138,6 +158,8 @@ def resumo_sem_cartoes(html: str) -> str:
     principal = BeautifulSoup(html, "html.parser").select_one("main.conteudo")
     if principal is None:
         raise ValueError("o resumo.html não tem main.conteudo")
+    for no in principal.select(_FORA_DO_RESUMO):
+        no.decompose()
     dentro, saida = False, []
     for no in principal.children:
         if not isinstance(no, Tag):
@@ -192,6 +214,8 @@ def motivo_fora(questao: dict, formato_export: str, diagnostico: dict | None) ->
         return MOTIVO_REGRA_MUDOU
     if not questao.get("gabarito"):
         return MOTIVO_SEM_GABARITO
+    if questao.get("formato") == "ME" and len(questao.get("alternativas", [])) < 2:
+        return MOTIVO_ME_SEM_ALTERNATIVAS    # a única alternativa seria a resposta
     if formato_export.startswith("html"):
         # HTML: o texto não diz onde a imagem estava; fora se ela é embutida ou se o diagnóstico precisou examiná-la
         examinada = any(i.get("situacao") == "examinada" for i in (diagnostico or {}).get("imagens", []))
@@ -267,13 +291,16 @@ def preparar(trab: Path) -> dict:
 
     pasta = trab / "aluno"
     pasta.mkdir(exist_ok=True)
-    for velha in [*pasta.glob("prova-*.md"), *pasta.glob("respostas-*.json"), pasta / "falhas.json"]:
+    for velha in [*pasta.glob("prova-*.md"), *pasta.glob("respostas-*.json"), pasta / "falhas.json",
+                  pasta / "provas.json"]:
         velha.unlink(missing_ok=True)
     (pasta / "resumo.md").write_text(resumo, encoding="utf-8")
     provas = _repartir(na_prova, QUESTOES_POR_PROVA)
     for k, fatia in enumerate(provas, 1):
         corpo = "\n\n".join(_questao_da_prova(q, diagnosticos.get(q["id"]), trab) for q in fatia)
         (pasta / f"prova-{k}.md").write_text(f"# Prova {k}\n\n{corpo}\n", encoding="utf-8")
+    ids_por_prova = {str(k): [q["id"] for q in fatia] for k, fatia in enumerate(provas, 1)}
+    (pasta / "provas.json").write_text(json.dumps(ids_por_prova, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (pasta / "fora.json").write_text(json.dumps(fora, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"provas": len(provas), "na_prova": len(na_prova), "fora": fora,
             "linhas": resumo.count("\n"), "caracteres": len(resumo)}
@@ -285,16 +312,23 @@ class CorrecaoError(Exception):
     """A prova K não pode ser corrigida (respostas ausentes ou fora do formato): o aluno daquela prova roda de novo."""
 
 
+_POR_EXTENSO = {"certo": "C", "certa": "C", "correto": "C", "correta": "C",
+                "errado": "E", "errada": "E", "incorreto": "E", "incorreta": "E"}
+
+
 def normalizar_resposta(valor: str, formato: str) -> str:
-    """`C`/`E` nas de certo/errado (aceita "Certo", "errado"…); a letra maiúscula na ME; vazio fica vazio."""
-    limpo = str(valor or "").strip()
-    if formato == "CE" and limpo.lower() in ("certo", "errado"):
-        return limpo[0].upper()
+    """`C`/`E` nas de certo/errado (aceita "Certo", "errada", "Correto", "Incorreta"…); a letra maiúscula na ME;
+    pontuação final ("C.", "B)") fora; vazio fica vazio."""
+    limpo = str(valor or "").strip().rstrip(".,;:!?)").strip()
+    if formato == "CE" and limpo.lower() in _POR_EXTENSO:
+        return _POR_EXTENSO[limpo.lower()]
     return limpo.upper()
 
 
-def _ids_da_prova(prova: Path) -> list[str]:
-    return [linha.split()[1] for linha in prova.read_text(encoding="utf-8").splitlines() if linha.startswith("## ")]
+def _opcoes(questao: dict) -> set[str]:
+    if questao["formato"] == "CE":
+        return {"C", "E"}
+    return {str(a.get("letra", "")).upper() for a in questao.get("alternativas", [])}
 
 
 def _respostas_da_prova(pasta: Path, k: int, ids: list[str]) -> dict[str, dict]:
@@ -309,6 +343,11 @@ def _respostas_da_prova(pasta: Path, k: int, ids: list[str]) -> dict[str, dict]:
         raise CorrecaoError(f"{rotulo} JSON inválido") from None
     if not isinstance(lista, list) or not all(isinstance(r, dict) and "id" in r for r in lista):
         raise CorrecaoError(f"{rotulo} sem a lista \"respostas\" de objetos com id")
+    vistos = set()
+    for r in lista:
+        if r["id"] in vistos:
+            raise CorrecaoError(f"prova {k}: {r['id']} repetida")
+        vistos.add(r["id"])
     por_id = {r["id"]: r for r in lista}
     sobrando = [i for i in por_id if i not in ids]
     if sobrando:
@@ -341,17 +380,20 @@ def corrigir(trab: Path) -> dict:
     gabaritos = {q["id"]: q for q in json.loads((trab / "questoes.json").read_text(encoding="utf-8"))["questoes"]}
     blocos = _blocos_do_plano(trab)
     fora = json.loads((pasta / "fora.json").read_text(encoding="utf-8"))
-    provas = sorted(pasta.glob("prova-*.md"), key=lambda p: int(p.stem.split("-")[1]))
+    provas = json.loads((pasta / "provas.json").read_text(encoding="utf-8"))
 
     na_prova, certas, falhas = 0, 0, []
-    for prova in provas:
-        k = int(prova.stem.split("-")[1])
-        ids = _ids_da_prova(prova)
-        respostas = _respostas_da_prova(pasta, k, ids)
+    for k in sorted(provas, key=int):
+        if not (pasta / f"prova-{k}.md").is_file():    # prova desistida, apagada pelo orquestrador
+            continue
+        ids = provas[k]
+        respostas = _respostas_da_prova(pasta, int(k), ids)
         for id_ in ids:
             questao, r = gabaritos[id_], respostas[id_]
             na_prova += 1
             resposta = normalizar_resposta(r.get("resposta", ""), questao["formato"])
+            if resposta and resposta not in _opcoes(questao):
+                raise CorrecaoError(f"prova {k}: {id_}: resposta \"{str(r.get('resposta')).strip()}\" fora das opções")
             if resposta == questao["gabarito"] and r["suporte"] == "sim":
                 certas += 1
                 continue
@@ -363,10 +405,16 @@ def corrigir(trab: Path) -> dict:
     return {"na_prova": na_prova, "certas_com_suporte": certas, "falhas": falhas, "fora": fora}
 
 
+def _uma_linha(valor) -> str:
+    """O texto do aluno numa linha só: espaços e quebras de linha viram um espaço."""
+    return " ".join(str(valor or "").split())
+
+
 def _linha_da_falha(f: dict) -> str:
+    trecho, bloco, falta = (_uma_linha(f[c]) for c in ("trecho", "bloco", "falta"))
     return (f"- {f['id']} ({'C/E' if f['formato'] == 'CE' else 'ME'}) · respondeu {f['resposta'] or 'nada'}, "
-            f"gabarito {f['gabarito']} · suporte {f['suporte']} · trecho citado: {f['trecho'] or '—'} "
-            f"(bloco {f['bloco'] or '—'}) · faltou: {f['falta'] or '—'}")
+            f"gabarito {f['gabarito']} · suporte {f['suporte']} · trecho citado: {trecho or '—'} "
+            f"(bloco {bloco or '—'}) · faltou: {falta or '—'}")
 
 
 def falhas_do_lote(trab: Path, blocos_do_lote: str) -> str:
