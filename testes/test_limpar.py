@@ -39,6 +39,14 @@ def test_limpar_apaga_as_execucoes_anteriores_e_o_que_sobra_desta(cenario):
     assert entregue.read_text(encoding="utf-8") == "<html>"  # o resumo entregue não é tocado
 
 
+def test_limpar_apaga_a_pasta_do_aluno(cenario):
+    _, atual, entregue = cenario
+    (atual / "aluno").mkdir()
+    (atual / "aluno" / "resumo.md").write_text("x" * 100, encoding="utf-8")
+    limpar(atual, entregue)
+    assert not (atual / "aluno").exists()
+
+
 def test_limpar_duas_vezes_nao_apaga_mais_nada(cenario):
     _, atual, entregue = cenario
     limpar(atual, entregue)

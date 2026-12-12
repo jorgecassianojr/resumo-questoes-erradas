@@ -280,12 +280,20 @@ def test_usuario_escolhe_modelo_e_esforco_de_cada_agente(dir_skill):
         assert trecho in secao, trecho
     assert "Opus · Extra" not in s and "Usar as sugestões" not in s
     preferencias = json.loads((dir_skill / "preferencias.json").read_text(encoding="utf-8"))
-    assert set(preferencias["agentes"]) == {"diagnostico", "pesquisa", "redacao", "revisao"}
+    assert set(preferencias["agentes"]) == {"diagnostico", "pesquisa", "redacao", "revisao", "aluno"}
     modelos, esforcos = {"conversa", "fable", "opus", "sonnet", "haiku"}, {"conversa", "low", "medium", "high", "xhigh", "max"}
     for agente, escolha in preferencias["agentes"].items():
         assert escolha["modelo"] in modelos and escolha["esforco"] in esforcos, agente
     exemplo = json.loads(re.search(r"```json\n(.*?)```", secao, re.S).group(1))
     assert set(exemplo["agentes"]) == set(preferencias["agentes"])
+
+
+def test_etapa_do_aluno_simulado_vem_antes_da_revisao(dir_skill):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    assert s.index("### Etapa 5.5") < s.index("### Etapa 6")
+    etapa = _secao(s, "### Etapa 5.5")
+    assert 'aluno.py" preparar' in etapa and 'aluno.py" corrigir' in etapa and "no máximo duas vezes" in etapa
+    assert "{FALHAS_DO_ALUNO}" in s
 
 
 def test_prompts_sao_gerados_por_script(dir_skill):

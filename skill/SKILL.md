@@ -30,7 +30,7 @@ O problema não é falta de conteúdo: é material que o aluno não lê. Nas pal
 
 ## Modelo e esforço
 
-**Regra (do usuário).** No início de cada resumo o usuário escolhe o modelo e o esforço de cada agente: diagnóstico, pesquisa, redação e revisão. Em toda chamada `Agent`, passe o que foi escolhido para aquele agente:
+**Regra (do usuário).** No início de cada resumo o usuário escolhe o modelo e o esforço de cada agente: diagnóstico, pesquisa, redação, revisão e aluno simulado. Em toda chamada `Agent`, passe o que foi escolhido para aquele agente:
 - `model`: `fable`, `opus`, `sonnet` ou `haiku`. Quando a escolha for "da conversa", **omita o parâmetro `model`** (o subagente herda o modelo).
 - `effort`: `low`, `medium`, `high`, `xhigh` ou `max`. "Da conversa" é o esforço que o comando abaixo imprime. **Passe `effort` sempre**: sem ele, o subagente roda no esforço padrão da definição dele, não no da conversa (só um fork herda o esforço de quem o chama).
 
@@ -46,10 +46,10 @@ Imprime `modelo esforço` (ex.: `claude-opus-5-5 xhigh`), lendo o `.jsonl` mais 
 
 **A escolha** (Etapa 0.6, na mesma chamada da pergunta das pastas). Leia `{DIR_SKILL}\preferencias.json`, que guarda a escolha do último resumo, e pergunte com `AskUserQuestion`:
 - **"Igual à última vez (Recomendado)"**, com o modelo · esforço de cada agente na descrição;
-- **"Tudo igual à conversa"**: {modelo · esforço atual} nos quatro agentes (se a última vez já foi essa, fica uma opção só);
+- **"Tudo igual à conversa"**: {modelo · esforço atual} nos cinco agentes (se a última vez já foi essa, fica uma opção só);
 - **"Escolher por agente"**.
 
-Com "Escolher por agente", faça uma segunda chamada `AskUserQuestion` com quatro perguntas, uma por agente (Diagnóstico, Pesquisa, Redação, Revisão). Cada uma oferece até quatro combinações `modelo · esforço`: a da conversa; a da última vez, se for outra; o modelo da conversa um nível de esforço acima; e uma mais econômica (`sonnet · high`). O usuário pode digitar outra em "Other" (ex.: `opus xhigh`). Resposta que não der um modelo e um esforço das listas acima: pergunte de novo só aquele agente.
+Com "Escolher por agente", faça duas chamadas `AskUserQuestion` (o limite é quatro perguntas por chamada): quatro perguntas na primeira, uma por agente (Diagnóstico, Pesquisa, Redação, Revisão), e a do Aluno simulado na segunda. Cada uma oferece até quatro combinações `modelo · esforço`: a da conversa; a da última vez, se for outra; o modelo da conversa um nível de esforço acima; e uma mais econômica (`sonnet · high`). As do Aluno simulado são: a da última vez; `sonnet · high`; `haiku · high`; e a da conversa (um modelo mais barato e menos "sabido" depende mais do resumo e deixa os buracos mais evidentes). Preferências sem `aluno` no arquivo: vale `sonnet · high`. O usuário pode digitar outra em "Other" (ex.: `opus xhigh`). Resposta que não der um modelo e um esforço das listas acima: pergunte de novo só aquele agente.
 
 Sem resposta, ou sem usuário presente: vale a última vez; diga isso nas premissas.
 
@@ -61,7 +61,8 @@ Sem resposta, ou sem usuário presente: vale a última vez; diga isso nas premis
     "diagnostico": {"modelo": "conversa", "esforco": "conversa"},
     "pesquisa": {"modelo": "conversa", "esforco": "conversa"},
     "redacao": {"modelo": "opus", "esforco": "high"},
-    "revisao": {"modelo": "conversa", "esforco": "xhigh"}
+    "revisao": {"modelo": "conversa", "esforco": "xhigh"},
+    "aluno": {"modelo": "sonnet", "esforco": "high"}
   },
   "data": "2026-11-12"
 }
@@ -408,15 +409,35 @@ python "{DIR_SKILL}\scripts\verificar.py" "{DIR_TRABALHO}\resumo.html" "{DIR_TRA
 - Avisos de parágrafo longo, comparativa curta e preâmbulo: corrija você mesmo. **Queda de densidade** no último terço = blocos finais mais rasos: o redator desses grupos de novo, com o aviso em `{REPROVACAO}`.
 - **Abra e olhe** as telas de perto (Read em cada `perto-*.png`): elas mostram um trecho em tamanho de leitura. As três telas da página inteira servem para o conjunto (em documento longo saem reduzidas). O `_verif\resumo.pdf` abre no Read só onde houver o `pdftoppm`; o texto de páginas escolhidas sai com `python "{DIR_SKILL}\scripts\ler_pdf.py" "{DIR_TRABALHO}\_verif\resumo.pdf" --paginas 1-3`. Confira: capa com o título do tipo certo, mapa, um bloco ●●● com riscado e correto, negação em vermelho, exceção grifada e "Por quê" azul, a véspera em checklist, o botão "Só o essencial" na barra, e 375 px sem rolagem lateral.
 
+### Etapa 5.5 — Aluno simulado (paralelo)
+
+Depois de a Etapa 5 dar `0 falha(s)`, e antes da revisão. Um agente lê só o resumo, sem os cartões "Onde você errou", e resolve as questões às cegas; o que ele erra, ou acerta sem que o resumo decida, aponta um buraco no bloco. Roda em todo resumo, de qualquer tamanho.
+
+**5.5.1 Prova.** O comando grava em `{DIR_TRABALHO}\aluno\` o `resumo.md` (os blocos de assunto sem os cartões e sem os riscados), uma `prova-K.md` a cada até 40 questões (só enunciado e alternativas) e o `fora.json` (questões que ficam fora da prova e da nota, com o motivo). Imprime as provas e o tamanho do `resumo.md`.
+
+```
+python "{DIR_SKILL}\scripts\aluno.py" preparar "{DIR_TRABALHO}"
+```
+
+**5.5.2 Agentes.** Um **"Agente: Aluno simulado"** por prova (`<N>` = o número da prova), todos juntos, com o modelo e o esforço escolhidos para o aluno. Cada um grava `aluno\respostas-K.json`.
+
+**5.5.3 Correção.** O comando compara as respostas com o gabarito, grava `aluno\falhas.json` e imprime: questões na prova, certas com suporte, falhas e fora da prova.
+
+```
+python "{DIR_SKILL}\scripts\aluno.py" corrigir "{DIR_TRABALHO}"
+```
+
+`ERRO:` (prova sem respostas, JSON inválido, questão faltando ou sobrando): dispare de novo o aluno daquela prova, no máximo duas vezes; se ainda assim falhar, a execução segue sem aquela prova e a pendência é declarada na entrega. O aluno não roda de novo na rodada 2 da revisão.
+
 ### Etapa 6 — Revisão de qualidade (paralelo, até 2 rodadas)
 
-**6.1 Rodada 1.** Um **"Agente: Revisor"** a cada ~10 blocos (dois grupos seguidos), todos juntos, com `{RODADA}` = 1. O bloco de referência é o primeiro bloco ●●● do documento (sem ●●●, o de mais itens). Cada um grava `revisao\lote-N.md` com `## REPROVAÇÕES` e `## AJUSTES` por id de bloco. Critérios em `referencia/rubrica-revisor.md`.
+**6.1 Rodada 1.** Um **"Agente: Revisor"** a cada ~10 blocos (dois grupos seguidos), todos juntos, com `{RODADA}` = 1. O bloco de referência é o primeiro bloco ●●● do documento (sem ●●●, o de mais itens). O `{FALHAS_DO_ALUNO}` de cada revisor sai sozinho do `aluno\falhas.json`, pelos `BLOCOS_DO_LOTE`. Cada um grava `revisao\lote-N.md` com `## REPROVAÇÕES` e `## AJUSTES` por id de bloco e, com falhas do aluno, `## ALUNO SIMULADO`. Critérios em `referencia/rubrica-revisor.md`.
 
 **6.2 Ajustes.** Aplique cada um no fragmento com a ferramenta Edit, que só aceita trecho único (o equivalente a `assert s.count(antigo) == 1`).
 
 **6.3 Reprovações.** Um redator por grupo com blocos reprovados (nunca dois no mesmo arquivo), com o mesmo prompt, gerado de novo com `ASSUNTOS_DO_GRUPO=@arquivo` (só as linhas dos blocos reprovados) e `REPROVACAO=@arquivo` (o texto exato da reprovação). Depois, a Etapa 5 de novo.
 
-**6.4 Rodada 2.** Revisores só para os blocos reescritos, com `{RODADA}` = 2 e `{N}` = `<lote>-r2`. Ajustes e reprovações como acima. Não há terceira rodada de reescrita: depois da rodada 2, remonte, verifique, confira você mesmo os blocos reescritos contra a reprovação e entregue; o que não se resolveu vira pendência declarada em uma frase.
+**6.4 Rodada 2.** Revisores só para os blocos reescritos, com `{RODADA}` = 2 e `{N}` = `<lote>-r2`. O aluno simulado não roda de novo: as falhas dos blocos reescritos voltam ao revisor em `{FALHAS_DO_ALUNO}` (o mesmo `falhas.json`), para ele conferir se o buraco fechou. Ajustes e reprovações como acima. Não há terceira rodada de reescrita: depois da rodada 2, remonte, verifique, confira você mesmo os blocos reescritos contra a reprovação e entregue; o que não se resolveu vira pendência declarada em uma frase.
 
 **6.5 Passada entre blocos** (só você vê o todo). Leia a Véspera da prova e a regra que decide de cada bloco. Informação repetida fica no bloco de maior impacto; contradição se resolve pela regra atual verificada. Corrija nos fragmentos e rode a Etapa 5 uma última vez: `0 falha(s)`.
 
@@ -488,14 +509,14 @@ Por último, a mensagem da seção "Entrega", que encerra a execução.
 
 Padrões a calibrar com o uso. Quanto maior o arquivo, mais agentes em paralelo, para que nenhum escreva tanto que comece a encurtar.
 
-| Questões | Diagnóstico (~15 questões cada) | Pesquisa + Redação (grupos de até 5 assuntos) | Revisor (~10 blocos cada) |
-|---|---|---|---|
-| até 15 (ex.: 8) | 1 | 1–2 + 1–2 | 1 |
-| 14 (amostra de Direito Administrativo) | 1 | ~2 + ~2 | 1–2 |
-| 50 | 4 | ~6 + ~6 | 3 |
-| 100+ | 7+ | ~10 + ~10 | 5+ |
+| Questões | Diagnóstico (~15 questões cada) | Pesquisa + Redação (grupos de até 5 assuntos) | Aluno (até 40 questões cada) | Revisor (~10 blocos cada) |
+|---|---|---|---|---|
+| até 15 (ex.: 8) | 1 | 1–2 + 1–2 | 1 | 1 |
+| 14 (amostra de Direito Administrativo) | 1 | ~2 + ~2 | 1 | 1–2 |
+| 50 | 4 | ~6 + ~6 | 2 | 3 |
+| 100+ | 7+ | ~10 + ~10 | 3+ | 5+ |
 
-Regra: diagnóstico = ⌈questões ÷ 15⌉; pesquisa = redação = número de grupos; revisores = ⌈grupos ÷ 2⌉; mais as reescritas, se houver.
+Regra: diagnóstico = ⌈questões ÷ 15⌉; pesquisa = redação = número de grupos; alunos = ⌈questões na prova ÷ 40⌉; revisores = ⌈grupos ÷ 2⌉; mais as reescritas, se houver.
 
 Mecanismos contra a queda de qualidade: nenhum redator escreve mais que ~5 assuntos; todos recebem o mesmo prompt literal e o mesmo `guia-componentes.md`; o `verificar.py` compara a densidade do último terço com a do primeiro; os revisores são calibrados pelo bloco de referência; toda questão precisa aparecer num `data-q`.
 
@@ -508,6 +529,7 @@ Mensagem curta ao usuário:
 - páginas A4 medidas (só informativo: não há limite);
 - agentes usados por etapa, com o modelo · esforço de cada um;
 - o que o revisor apontou e foi corrigido; as pendências declaradas;
+- o aluno simulado: questões na prova, certas com suporte, falhas e o que o revisor fez delas (buracos corrigidos, erros do aluno, esperados), o modelo · esforço dele e, se alguma prova deu `ERRO:` nas três tentativas, a pendência;
 - os alertas de gabarito tratados (a regra atual ensinada) e os textos que ficaram sem verificação online;
 - as divergências apontadas: quantas e de que tipo (nota × fonte, comentário × fonte, gabarito × doutrina), lembrando que a lista completa está no anexo do fim do resumo;
 - o que no export limitou o diagnóstico (resposta deduzida, ME só com duas alternativas, imagem só por link, comentário cortado), com a sugestão para a extensão do usuário (`C:\Claude-Code\extensao-tec`), registrada em `C:\Claude-Code\resumo-questoes-erradas\docs\sugestoes-extensao.md` (regra do usuário);
