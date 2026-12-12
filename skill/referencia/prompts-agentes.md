@@ -294,30 +294,7 @@ CONFERÊNCIA (obrigatória antes de responder)
 Rode no Bash e corrija o fragmento até sair "0 falha(s)". Avisos se avaliam: corrija os que forem reais.
 
 ```bash
-python - "{DIR_TRABALHO}" "{DIR_SKILL}" "{N}" <<'EOF'
-import json, re, sys
-from pathlib import Path
-trab, skill, grupo = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(skill / "scripts"))
-from checagens import checar
-plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
-tipo = json.loads((trab / "config.json").read_text(encoding="utf-8"))["tipo"]  # os chips do cartão seguem o tipo
-for disciplina in plano["disciplinas"]:
-    for tema in disciplina["temas"]:
-        tema["assuntos"] = [a for a in tema["assuntos"] if a["grupo"] == grupo]
-fragmento = (trab / "fragmentos" / f"grupo-{grupo}.html").read_text(encoding="utf-8")
-relatorio = checar('<main class="conteudo">' + fragmento + "</main>", plano, tipo)
-falhas = [f for f in relatorio.falhas if "data-q=" not in f]  # no fragmento o data-q é obrigatório
-citadas = {q for valor in re.findall(r'data-q="([^"]*)"', fragmento) for q in valor.split()}
-previstas = {q for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"] for q in a["questoes"]}
-falhas += [f"{q}: questão do grupo sem data-q" for q in sorted(previstas - citadas)]
-falhas += [f"{q}: data-q de questão de fora do grupo" for q in sorted(citadas - previstas)]
-falhas += ['span.neg escrito à mão (a montagem marca a negação)'] if 'class="neg"' in fragmento else []
-for linha in [f"FALHA: {f}" for f in falhas] + [f"AVISO: {a}" for a in relatorio.avisos]:
-    print(linha)
-print(f"{len(falhas)} falha(s), {len(relatorio.avisos)} aviso(s)")
-EOF
+python "{DIR_SKILL}\scripts\conferir.py" "{DIR_TRABALHO}" "{DIR_SKILL}" {N}
 ```
 
 Responda só com: o caminho do arquivo; por bloco, o id, o peso e o número de itens; a última linha da conferência.

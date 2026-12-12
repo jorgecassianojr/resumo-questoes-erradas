@@ -90,13 +90,16 @@ def test_conferencia_do_diagnostico_cobra_tipo_do_item_e_ids_do_lote(dir_skill, 
     assert "E2: item com tipo armadilha" in saida and "E1" not in saida
 
 
-def test_conferencia_da_redacao_confere_os_chips_pelo_tipo_do_config(dir_skill, trabalho_exemplo):
-    codigo = _heredoc(_prompts(dir_skill), "CONFERÊNCIA (obrigatória")
-    assert _rodar(codigo, trabalho_exemplo, dir_skill, 1).stdout.strip().endswith("0 falha(s), 0 aviso(s)")
-    config = json.loads((trabalho_exemplo / "config.json").read_text(encoding="utf-8"))
-    (trabalho_exemplo / "config.json").write_text(json.dumps({**config, "tipo": "duvidas"}), encoding="utf-8")
-    saida = _rodar(codigo, trabalho_exemplo, dir_skill, 1).stdout
-    assert "FALHA: a2-1: chip erro no cartão" in saida and "FALHA: a2-2: chip erro no cartão" in saida
+def test_conferencia_da_redacao_e_da_etapa_4_2_rodam_o_conferir_py(dir_skill):
+    """O comportamento está em `test_conferir.py`; aqui, que os documentos mandam rodar o script."""
+    prompts = _prompts(dir_skill)
+    bloco = prompts[prompts.index("CONFERÊNCIA (obrigatória"):]
+    bloco = bloco[:bloco.index("Responda só com")]
+    assert r'scripts\conferir.py" "{DIR_TRABALHO}" "{DIR_SKILL}" {N}' in bloco and "<<'EOF'" not in bloco
+    skill_md = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    etapa = skill_md[skill_md.index("**4.2 Conferência"):]
+    etapa = etapa[:etapa.index("\n")]
+    assert "conferir.py" in etapa and "--todos" in etapa
 
 
 def _trabalho_do_plano(dir_skill, pasta: Path, plano_md: str) -> Path:

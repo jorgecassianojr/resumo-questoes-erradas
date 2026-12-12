@@ -394,7 +394,7 @@ EOF
 
 **4.1 Agentes.** Um **"Agente: Redação"** por grupo, todos juntos, com `{REPROVACAO}` = `nenhuma (primeira redação)`. Cada um lê o diagnóstico, os dossiês e também o comentário inteiro das questões do grupo (`entrada\grupo-N.json`; regra do usuário: o comentário é fonte direta do bloco, não só pelo diagnóstico) e grava só `fragmentos\grupo-N.html`.
 
-**4.2 Conferência de cada fragmento.** Rode você mesmo, para cada grupo, o bloco "CONFERÊNCIA" do prompt de redação (`referencia/prompts-agentes.md`), com o número do grupo. Ele confere os h2 do plano, itens = plano, o `data-q` de toda questão, os mínimos do peso, termos proibidos, "Por quê", riscado → correto, os chips do tipo do resumo (do `config.json`) e matador sem "?". Falha pontual: corrija você mesmo no fragmento, com a ferramenta Edit. Falha estrutural (bloco faltando, abaixo do mínimo, itens errados): o redator do grupo de novo, com a lista de falhas em `{REPROVACAO}` (não conta como rodada de revisão).
+**4.2 Conferência de cada fragmento.** Depois de voltarem todos os redatores (e de novo depois de cada reescrita), rode uma vez `python "{DIR_SKILL}\scripts\conferir.py" "{DIR_TRABALHO}" "{DIR_SKILL}" --todos` (a mesma conferência que cada redator rodou, em todos os grupos). Ela confere os h2 do plano, itens = plano, o `data-q` de toda questão, os mínimos do peso, termos proibidos, "Por quê", riscado → correto, os chips do tipo do resumo (do `config.json`) e matador sem "?". Falha pontual: corrija você mesmo no fragmento, com a ferramenta Edit. Falha estrutural (bloco faltando, abaixo do mínimo, itens errados): o redator do grupo de novo, com a lista de falhas em `{REPROVACAO}` (não conta como rodada de revisão).
 
 ### Etapa 5 — Montagem e verificação
 
