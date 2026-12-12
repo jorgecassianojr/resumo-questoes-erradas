@@ -6,7 +6,8 @@ import pytest
 from bs4 import BeautifulSoup
 
 from aluno import (
-    QUESTOES_POR_PROVA, imagens_do_enunciado, main, motivo_fora, preparar, resumo_sem_cartoes,
+    QUESTOES_POR_PROVA, CorrecaoError, corrigir, falhas_do_lote, imagens_do_enunciado, main, motivo_fora,
+    normalizar_resposta, preparar, resumo_sem_cartoes,
 )
 from montar import montar
 from test_montar import trabalho_exemplo  # noqa: F401  (fixture reaproveitada)
@@ -246,3 +247,171 @@ def test_main_erro_de_uso_e_de_dados(tmp_path, capsys):
     capsys.readouterr()
     assert main(["preparar", str(tmp_path)]) == 1
     assert "ERRO:" in capsys.readouterr().out
+
+
+# --- corrigir e falhas_do_lote -------------------------------------------------------------------
+
+@pytest.fixture
+def trabalho_preparado(trabalho_montado):
+    """O trabalho montado, com `aluno\\prova-1.md` (E2, E3, E4, E13; blocos a2-1 e a2-2) já preparada."""
+    preparar(trabalho_montado)
+    return trabalho_montado
+
+
+def _resposta(id_, resposta, suporte="sim", bloco="a2-1", trecho="trecho", falta=""):
+    return {"id": id_, "resposta": resposta, "suporte": suporte, "bloco": bloco, "trecho": trecho, "falta": falta}
+
+
+def _grava_respostas(trab, respostas, k=1):
+    (trab / "aluno" / f"respostas-{k}.json").write_text(json.dumps({"respostas": respostas}), encoding="utf-8")
+
+
+RESPOSTAS_DO_EXEMPLO = [   # gabaritos: E2 = E, E3 = C, E4 = C, E13 = C
+    _resposta("E2", "E"), _resposta("E3", "E"), _resposta("E4", "C", "parcial", falta="o prazo"),
+    _resposta("E13", "C", "nao", bloco="", trecho="", falta="o termo inicial"),
+]
+
+
+def test_certa_com_suporte_nao_e_falha_e_errada_e(trabalho_preparado):
+    _grava_respostas(trabalho_preparado, RESPOSTAS_DO_EXEMPLO)
+    r = corrigir(trabalho_preparado)
+    assert r["na_prova"] == 4 and r["certas_com_suporte"] == 1 and r["fora"] == []
+    assert [f["id"] for f in r["falhas"]] == ["E3", "E4", "E13"]
+    gravadas = json.loads((trabalho_preparado / "aluno/falhas.json").read_text(encoding="utf-8"))
+    assert gravadas == r["falhas"]
+    assert gravadas[0]["blocos"] == ["a2-1"] and gravadas[2]["blocos"] == ["a2-2"]
+    assert gravadas[0] == {"id": "E3", "formato": "CE", "resposta": "E", "gabarito": "C", "suporte": "sim",
+                           "bloco": "a2-1", "trecho": "trecho", "falta": "", "blocos": ["a2-1"]}
+
+
+def test_resposta_por_extenso_e_minuscula_e_normalizada():
+    assert normalizar_resposta("Certo", "CE") == "C" and normalizar_resposta("errado", "CE") == "E"
+    assert normalizar_resposta("C", "CE") == "C" and normalizar_resposta(" e ", "CE") == "E"
+    assert normalizar_resposta(" b ", "ME") == "B" and normalizar_resposta("", "CE") == ""
+    assert normalizar_resposta("", "ME") == ""
+
+
+def test_resposta_por_extenso_acerta_na_correcao(trabalho_preparado):
+    respostas = [_resposta("E2", "errado"), _resposta("E3", "Certo"), _resposta("E4", "c"), _resposta("E13", "C")]
+    _grava_respostas(trabalho_preparado, respostas)
+    r = corrigir(trabalho_preparado)
+    assert r["certas_com_suporte"] == 4 and r["falhas"] == []
+
+
+def test_resposta_vazia_e_falha(trabalho_preparado):
+    respostas = [_resposta("E2", ""), _resposta("E3", "C"), _resposta("E4", "C"), _resposta("E13", "C")]
+    _grava_respostas(trabalho_preparado, respostas)
+    r = corrigir(trabalho_preparado)
+    assert [f["id"] for f in r["falhas"]] == ["E2"] and r["falhas"][0]["resposta"] == ""
+
+
+def test_questao_me_compara_a_letra(trabalho_preparado):
+    dados = json.loads((trabalho_preparado / "questoes.json").read_text(encoding="utf-8"))
+    dados["questoes"][0].update(formato="ME", gabarito="B")
+    (trabalho_preparado / "questoes.json").write_text(json.dumps(dados), encoding="utf-8")
+    respostas = [_resposta("E2", "b"), _resposta("E3", "C"), _resposta("E4", "C"), _resposta("E13", "C")]
+    _grava_respostas(trabalho_preparado, respostas)
+    assert corrigir(trabalho_preparado)["falhas"] == []
+    _grava_respostas(trabalho_preparado, [_resposta("E2", "A"), *respostas[1:]])
+    falha = corrigir(trabalho_preparado)["falhas"][0]
+    assert falha["id"] == "E2" and falha["formato"] == "ME" and falha["gabarito"] == "B" and falha["resposta"] == "A"
+
+
+def test_fora_da_prova_vem_do_fora_json_e_nao_conta(trabalho_montado):
+    dg = json.loads((trabalho_montado / "diagnostico" / "lote-1.json").read_text(encoding="utf-8"))
+    dg[1]["itens"][0]["tipo"] = "regra_mudou"
+    (trabalho_montado / "diagnostico" / "lote-1.json").write_text(json.dumps(dg), encoding="utf-8")
+    preparar(trabalho_montado)
+    fora_id = dg[1]["id"]
+    respostas = [_resposta(i, "C") for i in ("E2", "E3", "E4", "E13") if i != fora_id]
+    _grava_respostas(trabalho_montado, respostas)
+    r = corrigir(trabalho_montado)
+    assert r["na_prova"] == 3 and [f["id"] for f in r["fora"]] == [fora_id]
+
+
+@pytest.mark.parametrize("estrago, trecho_do_erro", [
+    ("sem arquivo", "prova 1: respostas-1.json não existe"),
+    ("json invalido", "prova 1: respostas-1.json JSON inválido"),
+    ("sem lista", "prova 1: respostas-1.json sem a lista"),
+    ("falta E13", "prova 1: respostas-1.json falta E13"),
+    ("sobra E99", "prova 1: respostas-1.json E99 não está na prova"),
+    ("suporte talvez", 'prova 1: respostas-1.json E2: suporte "talvez"'),
+])
+def test_erros_que_mandam_refazer_a_prova(trabalho_preparado, estrago, trecho_do_erro):
+    arquivo = trabalho_preparado / "aluno" / "respostas-1.json"
+    respostas = [dict(r) for r in RESPOSTAS_DO_EXEMPLO]
+    if estrago == "json invalido":
+        arquivo.write_text("{ não é json", encoding="utf-8")
+    elif estrago == "sem lista":
+        arquivo.write_text(json.dumps({"respostas": "x"}), encoding="utf-8")
+    elif estrago != "sem arquivo":
+        if estrago == "falta E13":
+            respostas = respostas[:3]
+        elif estrago == "sobra E99":
+            respostas.append(_resposta("E99", "C"))
+        else:
+            respostas[0]["suporte"] = "talvez"
+        _grava_respostas(trabalho_preparado, respostas)
+    with pytest.raises(CorrecaoError) as erro:
+        corrigir(trabalho_preparado)
+    assert trecho_do_erro in str(erro.value)
+
+
+def test_preparar_de_novo_apaga_respostas_e_falhas_velhas(trabalho_preparado):
+    _grava_respostas(trabalho_preparado, RESPOSTAS_DO_EXEMPLO)
+    corrigir(trabalho_preparado)
+    preparar(trabalho_preparado)
+    assert not list((trabalho_preparado / "aluno").glob("respostas-*.json"))
+    assert not (trabalho_preparado / "aluno" / "falhas.json").exists()
+    with pytest.raises(CorrecaoError, match="prova 1"):
+        corrigir(trabalho_preparado)
+
+
+def _planos_com_e4_repartida(trab):
+    plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
+    assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
+    assuntos[1]["questoes"] = ["E4", "E13"]
+    (trab / "plano.json").write_text(json.dumps(plano), encoding="utf-8")
+
+
+def test_questao_repartida_aparece_nos_dois_lotes(trabalho_preparado):
+    _planos_com_e4_repartida(trabalho_preparado)
+    _grava_respostas(trabalho_preparado, RESPOSTAS_DO_EXEMPLO)
+    falha = [f for f in corrigir(trabalho_preparado)["falhas"] if f["id"] == "E4"][0]
+    assert falha["blocos"] == ["a2-1", "a2-2"]
+    assert "E4" in falhas_do_lote(trabalho_preparado, "a2-1 (grupo 1)")
+    assert "E4" in falhas_do_lote(trabalho_preparado, "a2-2 (grupo 1)")
+
+
+def test_falhas_do_lote_linha_e_filtro_por_palavra_inteira(trabalho_preparado):
+    _grava_respostas(trabalho_preparado, RESPOSTAS_DO_EXEMPLO)
+    corrigir(trabalho_preparado)
+    texto = falhas_do_lote(trabalho_preparado, "a2-1 (grupo 1)")
+    assert texto.splitlines() == [
+        "- E3 (C/E) · respondeu E, gabarito C · suporte sim · trecho citado: trecho (bloco a2-1) · faltou: —",
+        "- E4 (C/E) · respondeu C, gabarito C · suporte parcial · trecho citado: trecho (bloco a2-1) · faltou: o prazo",
+    ]
+    lote2 = falhas_do_lote(trabalho_preparado, "a2-2, a2-3")
+    assert lote2 == ("- E13 (C/E) · respondeu C, gabarito C · suporte nao · trecho citado: — (bloco —) "
+                     "· faltou: o termo inicial")
+    assert falhas_do_lote(trabalho_preparado, "a2-10") == "nenhuma"   # a2-1 não é palavra inteira de a2-10
+
+
+def test_falhas_do_lote_sem_falha_e_sem_arquivo(trabalho_preparado, tmp_path):
+    respostas = [_resposta("E2", "E"), _resposta("E3", "C"), _resposta("E4", "C"), _resposta("E13", "C", "nao")]
+    _grava_respostas(trabalho_preparado, respostas)
+    corrigir(trabalho_preparado)
+    assert falhas_do_lote(trabalho_preparado, "a2-1 (grupo 1)") == "nenhuma"
+    assert falhas_do_lote(tmp_path / "vazio", "a2-1 (grupo 1)") == "nenhuma (o aluno simulado não rodou)"
+
+
+def test_cli_corrigir_imprime_o_resumo(trabalho_preparado, capsys):
+    _grava_respostas(trabalho_preparado, RESPOSTAS_DO_EXEMPLO)
+    assert main(["corrigir", str(trabalho_preparado)]) == 0
+    assert "4 questões na prova, 1 certas com suporte, 3 falha(s), 0 fora da prova" in capsys.readouterr().out
+
+
+def test_cli_corrigir_erro_de_prova_e_de_uso(trabalho_preparado, capsys):
+    assert main(["corrigir", str(trabalho_preparado)]) == 1
+    assert "ERRO: prova 1: respostas-1.json não existe" in capsys.readouterr().out
+    assert main(["corrigir"]) == 1

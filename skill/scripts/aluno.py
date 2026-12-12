@@ -1,6 +1,7 @@
 """Aluno simulado: prepara o que um agente-aluno lê e resolve, às cegas, antes do revisor (Etapa 5.5 do SKILL.md).
 
     python aluno.py preparar <DIR_TRABALHO>
+    python aluno.py corrigir <DIR_TRABALHO>
 
 `preparar` grava em `<DIR_TRABALHO>\\aluno\\`:
 - `resumo.md`: o `resumo.html` montado só com os blocos de assunto, sem os cartões "Onde você errou", os riscados,
@@ -8,6 +9,10 @@
 - `prova-1.md`, `prova-2.md`…: as questões do `questoes.json` só com enunciado e alternativas (nunca gabarito,
   comentário ou resposta do aluno), em até `QUESTOES_POR_PROVA` questões por prova, equilibradas;
 - `fora.json`: `[{"id": "E7", "motivo": "…"}]`, as questões que ficam fora da prova e da nota.
+Apaga as provas, as respostas (`respostas-K.json`) e as falhas de uma preparação anterior.
+
+`corrigir` lê `aluno\\respostas-K.json` de cada prova, compara com o gabarito do `questoes.json` e grava
+`aluno\\falhas.json`; `falhas_do_lote` devolve o texto das falhas de um lote de revisão (campo do prompt do revisor).
 
 Imagens. No Markdown, a referência `![…](imagens/NOME)` fica no texto do campo (enunciado, alternativa ou
 comentário) e `imagens_locais` lista os arquivos na ordem da primeira aparição de cada NOME no texto da questão,
@@ -38,6 +43,10 @@ MOTIVO_REGRA_MUDOU = "regra mudou: o resumo ensina a regra atual"
 MOTIVO_SEM_GABARITO = "gabarito nulo ou anulada"
 MOTIVO_IMAGEM_SEM_ORIGEM = "imagem sem origem conhecida"
 MOTIVO_IMAGEM_INDISPONIVEL = "imagem do enunciado indisponível"
+
+SUPORTES = ("sim", "parcial", "nao")
+SEM_FALHAS = "nenhuma"
+SEM_ALUNO = "nenhuma (o aluno simulado não rodou)"
 
 # Referência de imagem no texto: grupo 1 = nome do arquivo salvo; grupo 2 = URL da imagem omitida.
 _REFERENCIA = re.compile(f"{_IMAGEM_LOCAL.pattern}|\\[?{_IMAGEM_OMITIDA.pattern}")
@@ -258,8 +267,8 @@ def preparar(trab: Path) -> dict:
 
     pasta = trab / "aluno"
     pasta.mkdir(exist_ok=True)
-    for velha in pasta.glob("prova-*.md"):
-        velha.unlink()
+    for velha in [*pasta.glob("prova-*.md"), *pasta.glob("respostas-*.json"), pasta / "falhas.json"]:
+        velha.unlink(missing_ok=True)
     (pasta / "resumo.md").write_text(resumo, encoding="utf-8")
     provas = _repartir(na_prova, QUESTOES_POR_PROVA)
     for k, fatia in enumerate(provas, 1):
@@ -268,6 +277,106 @@ def preparar(trab: Path) -> dict:
     (pasta / "fora.json").write_text(json.dumps(fora, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"provas": len(provas), "na_prova": len(na_prova), "fora": fora,
             "linhas": resumo.count("\n"), "caracteres": len(resumo)}
+
+
+# --- correção ------------------------------------------------------------------------------------
+
+class CorrecaoError(Exception):
+    """A prova K não pode ser corrigida (respostas ausentes ou fora do formato): o aluno daquela prova roda de novo."""
+
+
+def normalizar_resposta(valor: str, formato: str) -> str:
+    """`C`/`E` nas de certo/errado (aceita "Certo", "errado"…); a letra maiúscula na ME; vazio fica vazio."""
+    limpo = str(valor or "").strip()
+    if formato == "CE" and limpo.lower() in ("certo", "errado"):
+        return limpo[0].upper()
+    return limpo.upper()
+
+
+def _ids_da_prova(prova: Path) -> list[str]:
+    return [linha.split()[1] for linha in prova.read_text(encoding="utf-8").splitlines() if linha.startswith("## ")]
+
+
+def _respostas_da_prova(pasta: Path, k: int, ids: list[str]) -> dict[str, dict]:
+    """As respostas da prova K por id; `CorrecaoError` se o arquivo falta, não lê, ou não casa com a prova."""
+    rotulo = f"prova {k}: respostas-{k}.json"
+    arquivo = pasta / f"respostas-{k}.json"
+    if not arquivo.is_file():
+        raise CorrecaoError(f"{rotulo} não existe")
+    try:
+        lista = json.loads(arquivo.read_text(encoding="utf-8")).get("respostas")
+    except (ValueError, AttributeError):
+        raise CorrecaoError(f"{rotulo} JSON inválido") from None
+    if not isinstance(lista, list) or not all(isinstance(r, dict) and "id" in r for r in lista):
+        raise CorrecaoError(f"{rotulo} sem a lista \"respostas\" de objetos com id")
+    por_id = {r["id"]: r for r in lista}
+    sobrando = [i for i in por_id if i not in ids]
+    if sobrando:
+        raise CorrecaoError(f"{rotulo} {sobrando[0]} não está na prova")
+    faltando = [i for i in ids if i not in por_id]
+    if faltando:
+        raise CorrecaoError(f"{rotulo} falta {', '.join(faltando)}")
+    for i in ids:
+        if por_id[i].get("suporte") not in SUPORTES:
+            raise CorrecaoError(f"{rotulo} {i}: suporte \"{por_id[i].get('suporte')}\" (use sim, parcial ou nao)")
+    return por_id
+
+
+def _blocos_do_plano(trab: Path) -> dict[str, list[str]]:
+    """Id da questão → ids dos assuntos do plano que a contêm, na ordem do plano."""
+    plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
+    blocos: dict[str, list[str]] = {}
+    for disciplina in plano["disciplinas"]:
+        for tema in disciplina["temas"]:
+            for assunto in tema["assuntos"]:
+                for q in assunto["questoes"]:
+                    blocos.setdefault(q, []).append(assunto["id"])
+    return blocos
+
+
+def corrigir(trab: Path) -> dict:
+    """Corrige as respostas do aluno e grava `aluno\\falhas.json`: a questão errada, ou certa com suporte
+    `nao`/`parcial`, é falha. Devolve `na_prova`, `certas_com_suporte`, `falhas` e `fora`."""
+    pasta = trab / "aluno"
+    gabaritos = {q["id"]: q for q in json.loads((trab / "questoes.json").read_text(encoding="utf-8"))["questoes"]}
+    blocos = _blocos_do_plano(trab)
+    fora = json.loads((pasta / "fora.json").read_text(encoding="utf-8"))
+    provas = sorted(pasta.glob("prova-*.md"), key=lambda p: int(p.stem.split("-")[1]))
+
+    na_prova, certas, falhas = 0, 0, []
+    for prova in provas:
+        k = int(prova.stem.split("-")[1])
+        ids = _ids_da_prova(prova)
+        respostas = _respostas_da_prova(pasta, k, ids)
+        for id_ in ids:
+            questao, r = gabaritos[id_], respostas[id_]
+            na_prova += 1
+            resposta = normalizar_resposta(r.get("resposta", ""), questao["formato"])
+            if resposta == questao["gabarito"] and r["suporte"] == "sim":
+                certas += 1
+                continue
+            falhas.append({"id": id_, "formato": questao["formato"], "resposta": resposta,
+                           "gabarito": questao["gabarito"], "suporte": r["suporte"], "bloco": r.get("bloco", ""),
+                           "trecho": r.get("trecho", ""), "falta": r.get("falta", ""),
+                           "blocos": blocos.get(id_, [])})
+    (pasta / "falhas.json").write_text(json.dumps(falhas, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"na_prova": na_prova, "certas_com_suporte": certas, "falhas": falhas, "fora": fora}
+
+
+def _linha_da_falha(f: dict) -> str:
+    return (f"- {f['id']} ({'C/E' if f['formato'] == 'CE' else 'ME'}) · respondeu {f['resposta'] or 'nada'}, "
+            f"gabarito {f['gabarito']} · suporte {f['suporte']} · trecho citado: {f['trecho'] or '—'} "
+            f"(bloco {f['bloco'] or '—'}) · faltou: {f['falta'] or '—'}")
+
+
+def falhas_do_lote(trab: Path, blocos_do_lote: str) -> str:
+    """O texto das falhas do aluno cujos blocos aparecem (palavra inteira) em `blocos_do_lote`, uma por linha."""
+    arquivo = trab / "aluno" / "falhas.json"
+    if not arquivo.is_file():
+        return SEM_ALUNO
+    do_lote = [f for f in json.loads(arquivo.read_text(encoding="utf-8"))
+               if any(re.search(rf"(?<![\w-]){re.escape(b)}(?![\w-])", blocos_do_lote) for b in f["blocos"])]
+    return "\n".join(_linha_da_falha(f) for f in do_lote) or SEM_FALHAS
 
 
 # --- linha de comando ----------------------------------------------------------------------------
@@ -285,7 +394,19 @@ def _cmd_preparar(args: list[str]) -> int:
     return 0
 
 
-COMANDOS = {"preparar": _cmd_preparar}
+def _cmd_corrigir(args: list[str]) -> int:
+    if len(args) != 1:
+        print("uso: python aluno.py corrigir <DIR_TRABALHO>")
+        return 1
+    resultado = corrigir(Path(args[0]))
+    print(f"{resultado['na_prova']} questões na prova, {resultado['certas_com_suporte']} certas com suporte, "
+          f"{len(resultado['falhas'])} falha(s), {len(resultado['fora'])} fora da prova")
+    for f in resultado["fora"]:
+        print(f"FORA: {f['id']} — {f['motivo']}")
+    return 0
+
+
+COMANDOS = {"preparar": _cmd_preparar, "corrigir": _cmd_corrigir}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -295,7 +416,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     try:
         return COMANDOS[args[0]](args[1:])
-    except (OSError, ValueError, KeyError) as erro:
+    except (OSError, ValueError, KeyError, CorrecaoError) as erro:
         print(f"ERRO: {erro}")
         return 1
 
