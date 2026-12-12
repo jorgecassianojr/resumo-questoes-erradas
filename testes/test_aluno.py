@@ -117,6 +117,16 @@ def test_html_com_imagem_embutida_fica_fora():
     assert motivo_fora(_questao(), "html-legado", None) is None
 
 
+def test_html_com_imagem_remota_so_fica_fora_se_o_diagnostico_a_examinou():
+    q = _questao(imagens=["https://exemplo/x.png"])
+    examinada = {"itens": [], "imagens": [{"url": "https://exemplo/x.png", "arquivo": "entrada/imagens/E1-1.png",
+                                           "situacao": "examinada"}]}
+    dispensada = {"itens": [], "imagens": [{"url": "https://exemplo/x.png", "arquivo": "", "situacao": "não necessária"}]}
+    assert motivo_fora(q, "html-legado", examinada) == "imagem sem origem conhecida"
+    assert motivo_fora(q, "html-legado", dispensada) is None
+    assert motivo_fora(q, "html-legado", None) is None
+
+
 def test_prova_nao_tem_gabarito_nem_comentario(trabalho_montado):
     resultado = preparar(trabalho_montado)
     prova = (trabalho_montado / "aluno" / "prova-1.md").read_text(encoding="utf-8")

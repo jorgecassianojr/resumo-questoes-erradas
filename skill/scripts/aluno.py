@@ -174,7 +174,10 @@ def motivo_fora(questao: dict, formato_export: str, diagnostico: dict | None) ->
     if not questao.get("gabarito"):
         return MOTIVO_SEM_GABARITO
     if formato_export.startswith("html"):
-        return MOTIVO_IMAGEM_SEM_ORIGEM if questao.get("imagens_locais") else None
+        # HTML: o texto não diz onde a imagem estava; fora se ela é embutida ou se o diagnóstico precisou examiná-la
+        examinada = any(i.get("situacao") == "examinada" for i in (diagnostico or {}).get("imagens", []))
+        depende = questao.get("imagens_locais") or (questao.get("imagens") and examinada)
+        return MOTIVO_IMAGEM_SEM_ORIGEM if depende else None
     if not _citadas(questao, diagnostico)[1]:
         return MOTIVO_IMAGEM_INDISPONIVEL
     return None
