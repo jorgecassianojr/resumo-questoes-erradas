@@ -3163,6 +3163,90 @@
       "vale": "a redação oficial grafa “cinqüenta” e “cinqüenta e quatro”, com trema (atualização ortográfica da conversão, sem efeito no conteúdo; importa só para a citação literal)",
       "fonte": "LRF, art. 19, I, e art. 20, III, b",
       "visto_em": "2026-11-28"
+    },
+    {
+      "onde": "Obsidian · Direito Constitucional/Atribuições Privativas do Presidente da República.md",
+      "diz": "na tabela de delegação, a linha “LXXIII - Conceder indulto e comutar penas”",
+      "vale": "indulto e comutação de penas estão no inciso XII do art. 84, que não tem inciso LXXIII (a dica 3 da própria nota acerta o XII)",
+      "fonte": "CF, art. 84, XII e parágrafo único",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Mudanças na Lei de Licitações e Contratos Públicos.md",
+      "diz": "na Lei 14.133/2021 a locação de imóvel pela Administração continua sendo dispensa (“art. 72, VIII — sem alteração”), e “locação e compra de imóvel sempre foram dispensa — nunca inexigibilidade”",
+      "vale": "na Lei 14.133/2021, a aquisição ou locação de imóvel cujas características de instalações e de localização tornem necessária sua escolha é hipótese de inexigibilidade (art. 74, V); o art. 72 só lista os documentos da contratação direta (o inciso VIII é a autorização da autoridade competente); a dispensa era o regime da Lei 8.666/1993 (art. 24, X)",
+      "fonte": "Lei 14.133/2021, arts. 72, VIII, e 74, V",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Prescrição de sanções em ação de improbidade administrativa.md",
+      "diz": "na Tabela 3, o resultado central do Tema 1199 é \"Norma benéfica é irretroativa\"",
+      "vale": "a revogação da modalidade culposa não alcança a coisa julgada nem a execução, mas se aplica aos atos culposos sem condenação transitada em julgado (o juiz examina o dolo); o novo regime prescricional é que é irretroativo",
+      "fonte": "STF, Tema 1199 da repercussão geral (ARE 843.989), teses 2, 3 e 4",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Reajustamento de serviços contínuos na Lei 14.1332021.md",
+      "diz": "na Tabela 1, a data-base do reajustamento em sentido estrito é a \"data prevista no contrato/edital\"",
+      "vale": "a data-base do índice de reajustamento é vinculada à data do orçamento estimado",
+      "fonte": "Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Organizações sociais e requisitos institucionais.md",
+      "diz": "a Lei 9.637/1998 não escreve as palavras \"associação\" ou \"fundação\"",
+      "vale": "a lei fala em \"associação civil\" (art. 2º, I, g, e art. 3º, I, c); só a fundação não é nomeada, e cabe porque a lei qualifica pessoas jurídicas de direito privado sem fins lucrativos",
+      "fonte": "Lei 9.637/1998, art. 1º, art. 2º, I, g, e art. 3º, I, c",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Organizações sociais e requisitos institucionais.md",
+      "diz": "\"OSCIP pode ser OS (OS não tem requisito que OSCIP não tenha)\"",
+      "vale": "as qualificações não se acumulam (a OS não pode ser OSCIP, e a acumulação só valeu na transição do art. 18 da Lei 9.790), e a OS tem requisitos que a OSCIP não tem, como representantes do Poder Público no conselho e a aprovação discricionária",
+      "fonte": "Lei 9.790/1999, art. 2º, IX, e art. 18; Lei 9.637/1998, art. 2º, II, e art. 3º, I, a",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Organizações sociais e requisitos institucionais.md",
+      "diz": "na lista da OSCIP, \"Devem licitar\" (e nada sobre a OS)",
+      "vale": "a OSCIP e a OS publicam regulamento próprio com os procedimentos para contratar obras, serviços e compras com recursos públicos",
+      "fonte": "Lei 9.790/1999, art. 14; Lei 9.637/1998, art. 17",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · Direito Administrativo/Organizações sociais e requisitos institucionais.md",
+      "diz": "na Tabela 2, a EIRELI aparece entre as pessoas jurídicas de direito privado",
+      "vale": "a EIRELI deixou de existir; o inciso VI do art. 44 do Código Civil foi revogado",
+      "fonte": "Código Civil, art. 44, VI (revogado pela Lei 14.382/2022)",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Administrativo/08-OSCIP - Lei 9.790_1999.md",
+      "diz": "ordinais convertidos errado: \"§ 1²\", \"§ 2²\", \"Art. 2²\", \"art. 3²\"",
+      "vale": "§ 1º, § 2º, art. 2º, art. 3º",
+      "fonte": "Lei 9.790/1999, arts. 1º e 2º (texto oficial)",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Administrativo/01-Improbidade Administrativa - Lei 8.429_1992.md",
+      "diz": "o art. 23, § 5º (prazo recomeça \"pela metade do prazo previsto no caput\") aparece vigente, só com \"Vide ADI 7236\"",
+      "vale": "o STF declarou inconstitucional a redução pela metade: interrompida a prescrição, o prazo volta a ser de 8 anos, com duração máxima de 20 anos para o processo",
+      "fonte": "STF, ADIs 7156 e 7236 (julgamento concluído em 1º/7/2026)",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Administrativo/01-Improbidade Administrativa - Lei 8.429_1992.md",
+      "diz": "o art. 17-C, § 2º (condenação no limite da participação e dos benefícios diretos, \"vedada qualquer solidariedade\") aparece sem marca do julgamento",
+      "vale": "o STF o declarou inconstitucional em parte; segundo as notícias, a solidariedade volta a valer para o ressarcimento do dano (conferir no acórdão, ainda não publicado na pesquisa)",
+      "fonte": "STF, ADI 7156 (julgamento concluído em 1º/7/2026)",
+      "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Leis Seca · Direito Administrativo/01-Improbidade Administrativa - Lei 8.429_1992.md",
+      "diz": "o art. 17, caput, diz que a ação \"será proposta pelo Ministério Público\", só com \"Vide ADI 7042\" e \"Vide ADI 7043\"",
+      "vale": "o STF restabeleceu a legitimidade ativa concorrente do Ministério Público e da pessoa jurídica interessada (inconstitucionalidade parcial sem redução de texto)",
+      "fonte": "STF, ADIs 7042 e 7043 (conhecimento consolidado)",
+      "visto_em": "2026-12-12"
     }
   ],
   "decisoes_do_aluno": [
