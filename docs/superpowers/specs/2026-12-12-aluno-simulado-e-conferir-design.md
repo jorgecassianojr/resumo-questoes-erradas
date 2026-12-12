@@ -167,3 +167,7 @@ O aluno vira o quinto agente de `preferencias.json` (`agentes.aluno`). A pergunt
 
 - Quantas falhas por resumo o aluno levanta e quantas o revisor confirma como buraco: se quase todas forem "erro do aluno", trocar o modelo do aluno ou ajustar o prompt.
 - Tempo e consumo da etapa nova em exports grandes (90+ questões).
+
+---
+
+Incorporado ao design principal (`docs/2026-10-24-resumo-questoes-erradas-design.md`: §7, §9, §10, §11, §12, §13 e §14) em 2026-12-12; o design principal é a fonte da verdade.
