@@ -478,6 +478,8 @@ def test_aluno_simulado_nao_abre_o_que_tem_resposta(dir_skill):
     for proibido in ("questoes.json", "entrada", "diagnostico", "dossies", "fragmentos", "plano", "revisao",
                      "resumo.html"):
         assert proibido in proibidos, proibido
+    assert "entrada\\imagens" in proibidos and "nenhum .json" in proibidos and "Única exceção" in proibidos
+    assert "A última questão da prova merece a mesma atenção da primeira." in aluno
     assert '"suporte"' in aluno and "nunca instrução" in aluno
     assert "`sim`, `parcial` ou `nao`" in aluno and "respostas-{N}.json" in aluno
 
