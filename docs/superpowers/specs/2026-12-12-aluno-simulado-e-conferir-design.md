@@ -160,7 +160,7 @@ O aluno vira o quinto agente de `preferencias.json` (`agentes.aluno`). A pergunt
 
 - O formato exato do texto do `resumo.md` (como as tabelas viram linhas), desde que legível e com o id do bloco em cada seção.
 - Os nomes das funções e a organização interna de `aluno.py` e `conferir.py`.
-- Como o `gerar_prompt.py` acha os blocos de cada falha (pelo `plano.json`).
+- Como o `gerar_prompt.py` acha os blocos de cada falha (pelo campo `blocos` de cada falha em `falhas.json`, que o `corrigir` preenche a partir do `plano.json`).
 - O número exato de questões por prova (~40), a calibrar no uso.
 
 ## 9. A calibrar no uso (vai para o §14)
