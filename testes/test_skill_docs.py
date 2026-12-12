@@ -293,6 +293,7 @@ def test_etapa_do_aluno_simulado_vem_antes_da_revisao(dir_skill):
     assert s.index("### Etapa 5.5") < s.index("### Etapa 6")
     etapa = _secao(s, "### Etapa 5.5")
     assert 'aluno.py" preparar' in etapa and 'aluno.py" corrigir' in etapa and "no máximo duas vezes" in etapa
+    assert "prova-K.md" in etapa and "rode o `corrigir` de novo" in etapa and "pendência" in etapa
     assert "{FALHAS_DO_ALUNO}" in s
 
 

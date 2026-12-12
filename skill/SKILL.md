@@ -427,7 +427,7 @@ python "{DIR_SKILL}\scripts\aluno.py" preparar "{DIR_TRABALHO}"
 python "{DIR_SKILL}\scripts\aluno.py" corrigir "{DIR_TRABALHO}"
 ```
 
-`ERRO:` (prova sem respostas, JSON inválido, questão faltando ou sobrando): dispare de novo o aluno daquela prova, no máximo duas vezes; se ainda assim falhar, a execução segue sem aquela prova e a pendência é declarada na entrega. O aluno não roda de novo na rodada 2 da revisão.
+`ERRO:` (prova sem respostas, JSON inválido, questão faltando ou sobrando) nomeia uma prova só, a primeira com defeito, e o comando não grava o `falhas.json` enquanto houver uma. Dispare de novo o aluno daquela prova e rode o `corrigir` outra vez, contando as tentativas por prova: no máximo duas vezes por prova. Prova desistida (ainda com `ERRO:` depois das duas): apague `{DIR_TRABALHO}\aluno\prova-K.md` e o `respostas-K.json` dela, se houver, e rode o `corrigir` de novo, para que as outras provas sejam corrigidas; as questões da prova desistida entram na pendência declarada na entrega. O aluno não roda de novo na rodada 2 da revisão.
 
 ### Etapa 6 — Revisão de qualidade (paralelo, até 2 rodadas)
 
