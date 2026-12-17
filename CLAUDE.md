@@ -6,21 +6,14 @@ Skill do Claude Code que transforma **um export do TEC Concursos** (questões er
 
 ## Estado atual
 
-- Skill pronta e em uso real desde 2026-10-28 (40+ resumos, todos com 0 falhas). Última mudança: aluno simulado (Etapa 5.5, `aluno.py`) e `conferir.py`, em 2026-12-12; primeiro uso só na amostra de 14 questões.
+- Skill pronta e em uso real desde 2026-10-28 (40+ resumos, todos com 0 falhas).
 - **Diário de usos e mudanças:** `docs/historico.md`. A cada uso real ou mudança, acrescente uma linha lá (não aqui) e registre os números e achados no design §14. Os usos de 2026-11-26 a 2026-12-12 ainda não estão no §14.
-- **Próximo passo:** medir o aluno simulado num export grande (90+ questões): falhas × buracos, custo e tempo. Depois: ver o `FONTE COM QUESTÃO` pegar um caso real; testar o schema 2 em HTML com ficha; decidir o uso dos campos novos (histórico no peso e na véspera); decidir o que fazer com o caderno de questões discursivas.
-- **Pendências vistas em uso real e ainda abertas:**
-  - O Planalto recusa a conexão do `baixar_texto.py` (fonte oficial alternativa: portal da Câmara); o script quebra com PDF (`RecursionError`) e o `ler_pdf.py` não roda com `python -I`.
-  - O comando 7.2 segura defeitos novos como `ARQUIVO JÁ NA MEMÓRIA` (o orquestrador acrescenta à mão); a pesquisa às vezes acrescenta "(defeito já registrado na memória; continua)" ao "diz".
-  - Falsos positivos: `FONTE A CONFERIR` em "NBC TSP Estrutura Conceitual (2016)"; "enunciado" dentro de "denunciado" no `checagens.py`.
-  - Expoentes: o guia não diz se é `^` ou `<sup>` (candidato a regra).
+- **Próximo passo e pendências abertas:** seção "Em aberto" do `docs/historico.md`. Leia antes de começar trabalho novo e atualize-a ao resolver ou achar uma pendência.
 
 ## Onde está cada coisa
 
 | Caminho | O quê |
 |---|---|
-| `docs/2026-10-24-resumo-questoes-erradas-design.md` | Especificação (fonte da verdade) |
-| `docs/historico.md` | Diário de usos e mudanças |
 | `docs/mockups/*.html` | Modelos visuais aprovados (não sobrescrever sem pedido; modelo novo = arquivo novo) |
 | `docs/sugestoes-extensao.md` | O que no export limita o resumo e o que pedir à extensão. Atualizar a cada uso real. |
 | `skill/` | Fonte da skill (`SKILL.md`, `referencia/`, `scripts/`). **Edite sempre aqui.** |
@@ -67,6 +60,6 @@ Skill do Claude Code que transforma **um export do TEC Concursos** (questões er
 
 ## Convenções
 
-- Windows: caminhos com acento e espaço (sempre entre aspas); Python abre arquivos com `encoding="utf-8"` explícito. Python 3.15; dependências em `testes/requirements.txt` (a Etapa 0.2 do `SKILL.md` instala).
-- Prompts dos agentes saem literais de `prompts-agentes.md` pelo `scripts/gerar_prompt.py`; nunca redigitados.
+- Windows: caminhos com acento e espaço (sempre entre aspas); Python abre arquivos com `encoding="utf-8"` explícito.
+- Prompts dos agentes saem literais de `prompts-agentes.md` pelo `scripts/gerar_prompt.py`; nunca redigitados (única exceção: a linha `Retomada:` do resumo de passagem, no `SKILL.md`).
 - Edições pontuais em fragmentos: find/replace com `assert s.count(antigo) == 1`.
