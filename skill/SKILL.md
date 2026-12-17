@@ -111,7 +111,7 @@ Na entrega, informe o modelo · esforço de cada agente: o `model` e o `effort` 
 
 Chame `{DIR_SKILL}` o diretório deste `SKILL.md` (normalmente `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas`) e `{DIR_TRABALHO}` o diretório de trabalho criado na Etapa 0. Escreva os dois por extenso em cada comando: o estado do shell não persiste entre chamadas. Os comandos de uma linha (`python "…"`) funcionam igual no Bash e no PowerShell; os blocos `bash` usam heredoc e rodam na ferramenta Bash (Git Bash), um bloco por chamada, sem juntar outro comando. Heredoc que falhar (`unexpected EOF while looking for matching`), ou script seu de várias linhas (o que grava o plano, por exemplo): grave o código Python num arquivo `.py` do `{DIR_TRABALHO}`, com a ferramenta Write, e rode `python "<arquivo>" <argumentos>`. Caminhos sempre entre aspas e sem barra invertida no fim.
 
-Agentes: ferramenta `Agent`, `subagent_type: general-purpose`, com o `model` e o `effort` escolhidos para aquele agente (seção "Modelo e esforço"; `model` omitido quando a escolha for "da conversa"). O prompt de cada agente é **gerado por script** (regra do usuário), nunca redigitado: o `scripts/gerar_prompt.py` copia o bloco literal da seção correspondente de `referencia/prompts-agentes.md`, troca só os campos entre chaves (tabela "Campos dos prompts", no fim), grava o resultado em `{DIR_TRABALHO}\prompts\` e imprime a ordem de uma linha que você passa, como está, no `prompt` do `Agent`:
+Agentes: ferramenta `Agent`, `subagent_type: subagente-enxuto`, com o `model` e o `effort` escolhidos para aquele agente (seção "Modelo e esforço"; `model` omitido quando a escolha for "da conversa"). O prompt de cada agente é **gerado por script** (regra do usuário), nunca redigitado: o `scripts/gerar_prompt.py` copia o bloco literal da seção correspondente de `referencia/prompts-agentes.md`, troca só os campos entre chaves (tabela "Campos dos prompts", no fim), grava o resultado em `{DIR_TRABALHO}\prompts\` e imprime a ordem de uma linha que você passa, como está, no `prompt` do `Agent`:
 
 ```
 python "{DIR_SKILL}\scripts\gerar_prompt.py" "<Agente>" "{DIR_TRABALHO}" "{DIR_SKILL}" <N> [CAMPO=valor | CAMPO=@arquivo] …
@@ -120,6 +120,13 @@ python "{DIR_SKILL}\scripts\gerar_prompt.py" "<Agente>" "{DIR_TRABALHO}" "{DIR_S
 `<Agente>` é `Diagnóstico`, `Pesquisa`, `Redação`, `Revisor` ou `Aluno simulado`; `<N>`, o número do lote, do grupo ou da prova. O script preenche sozinho o que está no diretório de trabalho (coluna "De onde vem" da tabela); o resto vai em `CAMPO=valor` (texto de várias linhas: grave num arquivo do `{DIR_TRABALHO}` e passe `CAMPO=@arquivo`). `ERRO: campo sem valor: …`: passe o campo que faltou. Um comando por agente; os agentes de uma etapa saem todos no mesmo bloco de chamadas, em paralelo; espere todos terminarem antes da etapa seguinte. Se houver ferramenta de lista de tarefas, crie uma tarefa por etapa.
 
 **Sempre prossiga até o resumo final** (regra do usuário). Terminou uma etapa, comece a seguinte: nunca pare só para perguntar se pode seguir para os próximos agentes. Pergunte só o que for muito relevante e mudar a estrutura ou o conteúdo do resumo, no início (Etapa 0) ou no meio da execução, quando surgir: tipo do export indefinido, parte faltando, regra mudou ou divergência que muda o que se ensina. O plano (Etapa 2) é mostrado e a execução segue; a entrega (Etapa 7) a encerra.
+
+**Resumo de passagem (regra do usuário).** O limite de uso (créditos ou a janela de 5 horas) pode cortar a execução sem aviso; por isso o resumo é mantido o tempo todo, não só no fim:
+
+- **Criar:** na Etapa 0.3, `{DIR_TRABALHO}\HANDOFF.md`; diga o caminho nas premissas.
+- **Atualizar** a cada marco: fim de etapa, agente que termina, lote aceito ou devolvido, antes de um comando demorado. Curto, para ler em um minuto: o export, o tipo e o `{DIR_TRABALHO}`; as decisões do usuário (pastas da vez, modelo · esforço de cada agente, respostas às perguntas); o que está pronto, com caminhos; o que falta, em ordem; cada agente em andamento (papel, `<N>`, id do `Agent`, arquivo de saída esperado) e o comando `gerar_prompt.py` que gerou o prompt dele; armadilhas já vistas nesta execução.
+- **Aviso de limite ou de créditos acabando:** não dispare agente novo; atualize o `HANDOFF.md` na hora e diga ao usuário onde ele está e o que falta.
+- **Retomada** (depois do limite ou numa sessão nova): leia o `HANDOFF.md` antes de tudo e confira no `{DIR_TRABALHO}` o que cada agente já gravou (pelo comando de checagem da etapa, quando houver). Agente com a saída completa não roda de novo. Na mesma sessão, retome o agente parado com `SendMessage` no mesmo id, dizendo o que já está gravado e o que falta. Numa sessão nova, rode de novo o mesmo comando `gerar_prompt.py` e dispare um agente novo com a ordem que ele imprimir, como está, seguida de uma linha `Retomada: já estão gravados <arquivos>; faça só o que falta.` (a única coisa que se acrescenta ao prompt). Depois, siga o fluxo da etapa onde parou.
 
 ### Etapa 0 — Preparar
 
@@ -139,6 +146,8 @@ for sub in ("entrada/imagens", "diagnostico", "dossies", "fragmentos", "revisao"
 print(trab)
 EOF
 ```
+
+Crie também o `{DIR_TRABALHO}\HANDOFF.md` ("Resumo de passagem", em "Fluxo") e atualize-o a cada marco.
 
 **0.4 Extrair o export.** O arquivo fica onde está; a skill só o lê.
 
