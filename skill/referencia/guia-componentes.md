@@ -3,8 +3,8 @@
 Este guia é o contrato entre o conteúdo e o template. O redator escreve **só HTML de conteúdo**, com as classes daqui; o visual (CSS) e as ferramentas (JS) já estão em `referencia/template.html`, e o `montar.py` encaixa tudo. Classe que não está neste guia não tem estilo: não invente.
 
 Exemplos completos, prontos para imitar:
-- `referencia/exemplos/bloco-referencia.html`: bloco ●●● com todos os componentes (é a régua de profundidade);
-- `referencia/exemplos/bloco-simples.html`: bloco ● com os mínimos do peso 1.
+- `referencia/exemplos/bloco-referencia.html`: bloco de 3 itens com todos os componentes (é a régua de profundidade);
+- `referencia/exemplos/bloco-simples.html`: bloco de 1 item com os mínimos do peso 1.
 
 ## 1. O fragmento
 
@@ -24,30 +24,22 @@ O tipo vem do `config.json` (`"tipo"`). Um resumo nunca mistura os dois.
 | Título do cartão | `Onde você errou` | `Onde você hesitou` |
 | Etiqueta do item | `<span class="chip erro">Armadilha</span>` | `<span class="chip duvida">Dúvida</span>` |
 | Regra mudou (lei nova, entendimento superado) | `<span class="chip regra">Regra mudou</span>` | `<span class="chip regra">Regra mudou</span>` |
-| Contador (`div.tag`) | `3 armadilhas neste assunto` / `1 armadilha neste assunto` | `2 dúvidas neste assunto` / `1 dúvida neste assunto` |
 
-O número do contador é o total de itens do cartão (os de "Regra mudou" contam junto) e é **igual** ao `itens` do plano. Na montagem, o `montar.py` reescreve o texto do contador e o título do cartão a partir do `itens` e do tipo do resumo; escreva-os certo de qualquer forma. A etiqueta de item do outro tipo no cartão (`chip duvida` num resumo de erradas, `chip erro` num de dúvidas) é falha na verificação; o `chip erro` "Não" das tabelas não conta.
+**O resumo não conta erros nem dúvidas** (pedido do aluno): nada de "3 armadilhas neste assunto", bolinhas ou número de vezes. A verificação falha com `div.tag` ou `span.peso` num bloco. Na montagem, o `montar.py` reescreve o título do cartão a partir do tipo do resumo e o número e o título do `h2` a partir do plano; escreva-os certo de qualquer forma. A etiqueta de item do outro tipo no cartão (`chip duvida` num resumo de erradas, `chip erro` num de dúvidas) é falha na verificação; o `chip erro` "Não" das tabelas não conta.
 
 ## 3. O bloco, componente por componente
 
-A ordem é fixa. Os componentes 8 e 9 só entram quando o conteúdo pede; o que é obrigatório depende do peso (seção 4).
+A ordem é fixa. Os componentes 7 e 8 só entram quando o conteúdo pede; o que é obrigatório depende do peso (seção 4).
 
 ### 1 · Título
 
 ```html
-<h2 id="a2-1">2.1 Ato administrativo: o que é, o que não é e o que não se revoga <span class="peso p3">●●●</span></h2>
+<h2 id="a2-1">2.1 Ato administrativo: o que é, o que não é e o que não se revoga</h2>
 ```
 
 - Número e título exatamente como no plano (`num` e `titulo`).
-- Peso pelo número de itens: `<span class="peso p3">●●●</span>` (3 ou mais), `<span class="peso p2">●●</span>` (2), `<span class="peso">●</span>` (1).
 
-### 2 · Contador
-
-```html
-<div class="tag">3 armadilhas neste assunto</div>
-```
-
-### 3 · Definição
+### 2 · Definição
 
 ```html
 <p class="definicao"><strong>Ato administrativo</strong> é a declaração do Estado que <span class="destaque">produz efeitos jurídicos imediatos</span>, sob regime de direito público.</p>
@@ -55,7 +47,7 @@ A ordem é fixa. Os componentes 8 e 9 só entram quando o conteúdo pede; o que 
 
 Uma frase: o que é o assunto.
 
-### 4 · Onde você errou (cartão de itens)
+### 3 · Onde você errou (cartão de itens)
 
 ```html
 <div class="erro-card"><div class="t">Onde você errou</div>
@@ -72,7 +64,7 @@ Uma frase: o que é o assunto.
 - "Regra mudou": a regra antiga vai em `s.trocado`, a atual em `.certo`, e o "Por quê" diz o que mudou.
 - O "Por quê" tem uma ou duas frases. Ao lado do riscado não se escreve "O certo": a correção já está entre parênteses.
 
-### 5 · Regra que decide
+### 4 · Regra que decide
 
 ```html
 <div class="box box-regra"><div class="box-t">★ Regra que decide</div>
@@ -81,7 +73,7 @@ Uma frase: o que é o assunto.
 
 O critério que resolve as questões do bloco. Quando o assunto é lei, o texto **literal e verificado** vem entre aspas, com `<mark>` nas palavras decisivas. Sem lei a citar, o critério vai em uma ou duas frases, sem aspas.
 
-### 6 · Tabela explicativa
+### 5 · Tabela explicativa
 
 ```html
 <div class="tabela-scroll">
@@ -100,7 +92,7 @@ O critério que resolve as questões do bloco. Quando o assunto é lei, o texto 
 - A legenda começa por "Explicativa:". A primeira célula de cada linha é `<th scope="row">`.
 - Sim/Não numa célula: `<span class="chip ok">Sim</span>` e `<span class="chip erro">Não</span>`.
 
-### 7 · Tabela comparativa
+### 6 · Tabela comparativa
 
 ```html
 <div class="tabela-scroll">
@@ -118,7 +110,7 @@ O critério que resolve as questões do bloco. Quando o assunto é lei, o texto 
 
 X × Y lado a lado, com **3 linhas de dados ou mais**. A legenda começa por "Comparativa:" e a primeira célula do cabeçalho fica vazia.
 
-### 8 · Ponto de atenção (só quando a regra mudou ou há divergência)
+### 7 · Ponto de atenção (só quando a regra mudou ou há divergência)
 
 ```html
 <div class="box box-atencao"><div class="box-t">◉ Ponto de atenção</div>
@@ -127,7 +119,7 @@ X × Y lado a lado, com **3 linhas de dados ou mais**. A legenda começa por "Co
 
 Sem citar banca, órgão nem ano de prova.
 
-### 9 · Números que caem (só quando há prazos ou números relevantes)
+### 8 · Números que caem (só quando há prazos ou números relevantes)
 
 ```html
 <div class="box box-numeros"><div class="box-t"># Números que caem</div>
@@ -136,7 +128,7 @@ Sem citar banca, órgão nem ano de prova.
   </ul></div>
 ```
 
-### 10 · Não confunda
+### 9 · Não confunda
 
 ```html
 <div class="box box-nc"><div class="box-t">⚠ Não confunda</div>
@@ -145,7 +137,7 @@ Sem citar banca, órgão nem ano de prova.
 
 Pares que se confundem. O par trocado → correto também pode aparecer aqui, se ajudar.
 
-### 11 · Para fechar o assunto
+### 10 · Para fechar o assunto
 
 ```html
 <h4 class="fechar">Para fechar o assunto: atos que não se revogam</h4>
@@ -157,7 +149,7 @@ Pares que se confundem. O par trocado → correto também pode aparecer aqui, se
 
 Só os assuntos conexos **necessários** para acertar as questões, curtos. Uma linha de abertura em `<p>` antes da lista é permitida.
 
-### 12 · ⚡ Bulletpoints matadores
+### 11 · ⚡ Bulletpoints matadores
 
 ```html
 <div class="matadores"><div class="t">⚡ Bulletpoints matadores</div>
@@ -174,15 +166,17 @@ Só os assuntos conexos **necessários** para acertar as questões, curtos. Uma 
 
 ## 4. Mínimos por peso
 
-Peso = número de itens do cartão: ●●● = 3 ou mais, ●● = 2, ● = 1. Bloco abaixo do mínimo é falha na verificação.
+Peso = número de itens do cartão: 3 (3 itens ou mais), 2 ou 1. É medida interna, que não aparece no documento. Bloco abaixo do mínimo é falha na verificação.
 
 | Peso | Mínimo obrigatório |
 |---|---|
-| ● | Componentes 1 a 5 (título, contador, definição, cartão, regra que decide) + pelo menos uma tabela (explicativa ou comparativa) + matadores (2 ou mais). Os demais só se houver confusão real ou conexo necessário. |
-| ●● | Tudo do ● + "Não confunda" + "Para fechar o assunto"; matadores (3 ou mais). |
-| ●●● | Componentes 1 a 7, 10 e 11 (as duas tabelas, "Não confunda" e "Para fechar"); matadores (4 ou mais). |
+| 1 | Título, definição, cartão, regra que decide, pelo menos uma tabela (explicativa ou comparativa), "Não confunda" e matadores (2 ou mais). |
+| 2 | Tudo do peso 1 + "Para fechar o assunto"; matadores (3 ou mais). |
+| 3 | Tudo do peso 2, com as duas tabelas (explicativa e comparativa); matadores (4 ou mais). |
 
-Os componentes 8 e 9 entram em qualquer peso quando o conteúdo pede. O número de itens do cartão é **igual** ao `itens` do plano: o plano define os itens e o redator escreve esses, nem mais, nem menos.
+"Não confunda" é obrigatório em todo bloco: o que o assunto pode confundir é o foco do resumo.
+
+Os componentes 7 e 8 entram em qualquer peso quando o conteúdo pede. O número de itens do cartão é **igual** ao `itens` do plano: o plano define os itens e o redator escreve esses, nem mais, nem menos.
 
 ## 5. Marcas de leitura
 
@@ -213,7 +207,7 @@ Fora isso, use só `<strong>` para os termos que puxam a linha. Não use `<em>`,
 
 - [ ] Um `h2` por assunto do grupo, com o `id` e o número do plano, na ordem do plano.
 - [ ] Nenhum invólucro em volta dos blocos; nenhum `<style>`, `<script>` ou `style=`.
-- [ ] Contador e título do cartão do tipo certo; um `li` com `data-q` por item; toda questão do grupo em algum `data-q`.
+- [ ] Título do cartão do tipo certo; nenhuma contagem; um `li` com `data-q` por item; toda questão do grupo em algum `data-q`.
 - [ ] Todo `li` do cartão com `p.porque`; todo `s.trocado` seguido de `span.certo` entre parênteses.
 - [ ] Mínimos do peso cumpridos; comparativa com 3 linhas ou mais; toda tabela em `div.tabela-scroll`.
 - [ ] Exceções em `.excecao`; nenhum `.neg` escrito à mão.
@@ -223,7 +217,7 @@ Fora isso, use só `<strong>` para os termos que puxam a linha. Não use `<em>`,
 
 ## Anexo — o que o `montar.py` gera (o redator não escreve)
 
-Referência para quem mantém o `montar.py`. Tudo é inserido como **filho direto** de `main.conteudo`, exceto os cartões da capa e o sumário. Textos vindos do plano ou do `config.json` entram com escape de HTML. Em cada bloco, o `montar.py` também reescreve o `div.tag` (a partir do `itens` e do tipo) e o `div.t` do `erro-card` ("Onde você errou" / "Onde você hesitou", a partir do tipo).
+Referência para quem mantém o `montar.py`. Tudo é inserido como **filho direto** de `main.conteudo`, exceto os cartões da capa e o sumário. Textos vindos do plano ou do `config.json` entram com escape de HTML. Em cada bloco, o `montar.py` também reescreve o número e o título do `h2` (a partir do plano) e o `div.t` do `erro-card` ("Onde você errou" / "Onde você hesitou", a partir do tipo).
 
 | Campo do template | Valor |
 |---|---|
@@ -249,12 +243,11 @@ Com várias disciplinas, o `<b>` de cada cartão traz o nome da disciplina no lu
 ```html
 <div class="mapa-tema">Atos administrativos</div>
 <div class="mapa cor-1">
-  <a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga <span class="peso p3">●●●</span></b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small><br><span class="arm e">3 armadilhas</span></span></a>
-  <a href="#a2-2"><span class="n">2.2</span><span><b>Prazo para anular: cinco anos e o primeiro pagamento <span class="peso">●</span></b><small>Decadência de cinco anos e o termo inicial nos efeitos contínuos.</small><br><span class="arm e">1 armadilha</span></span></a>
+  <a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga</b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small></span></a>
+  <a href="#a2-2"><span class="n">2.2</span><span><b>Prazo para anular: cinco anos e o primeiro pagamento</b><small>Decadência de cinco anos e o termo inicial nos efeitos contínuos.</small></span></a>
 </div>
 ```
 
-- Etiqueta: `<span class="arm e">N armadilhas</span>` nas erradas; `<span class="arm d">N dúvidas</span>` nas dúvidas (singular com 1). O N é o `itens` do plano.
 - Com várias disciplinas, antes dos temas de cada uma: `<div class="mapa-disciplina cor-2">Direito Constitucional</div>`, e a grade usa a cor dela (`<div class="mapa cor-2">`).
 
 **Sumário lateral:**

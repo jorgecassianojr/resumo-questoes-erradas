@@ -342,28 +342,28 @@ def html_duvidas(trabalho_exemplo, dir_skill):  # noqa: F811
 
 def test_chip_duvida_num_resumo_de_erradas_falha(html_ok, plano_ok):
     html = html_ok.replace('<span class="chip erro">Armadilha</span>', '<span class="chip duvida">Dúvida</span>', 1)
-    assert _tem(checar(html, plano_ok).falhas, "a2-1: ", "chip duvida", "erradas")
+    assert _tem(checar(html, plano_ok, "erradas").falhas, "a2-1: ", "chip duvida", "erradas")
 
 
 def test_resumo_de_duvidas_com_chips_certos_passa(html_duvidas, plano_ok):
     # as tabelas continuam com chip erro "Não": só o cartão é conferido
     assert 'chip erro">Não' in html_duvidas
-    assert checar(html_duvidas, plano_ok).falhas == []
+    assert checar(html_duvidas, plano_ok, "duvidas").falhas == []
 
 
 def test_chip_erro_num_resumo_de_duvidas_falha(html_duvidas, plano_ok):
     html = html_duvidas.replace('<span class="chip duvida">Dúvida</span>', '<span class="chip erro">Armadilha</span>', 1)
-    assert _tem(checar(html, plano_ok).falhas, "a2-1: ", "chip erro", "dúvidas")
+    assert _tem(checar(html, plano_ok, "duvidas").falhas, "a2-1: ", "chip erro", "dúvidas")
 
 
 def test_chip_regra_vale_nos_dois_tipos(html_ok, html_duvidas, plano_ok):
     regra = '<span class="chip regra">Regra mudou</span>'
-    assert checar(html_ok.replace('<span class="chip erro">Armadilha</span>', regra, 1), plano_ok).falhas == []
-    assert checar(html_duvidas.replace('<span class="chip duvida">Dúvida</span>', regra, 1), plano_ok).falhas == []
+    assert checar(html_ok.replace('<span class="chip erro">Armadilha</span>', regra, 1), plano_ok, "erradas").falhas == []
+    assert checar(html_duvidas.replace('<span class="chip duvida">Dúvida</span>', regra, 1), plano_ok, "duvidas").falhas == []
 
 
 def test_tipo_explicito_vale_para_o_fragmento(dir_skill, plano_ok):
-    # no fragmento não há mapa de onde tirar o tipo: a conferência do redator o passa
+    # a conferência do redator passa o tipo do config.json
     fragmento = ((dir_skill / "referencia/exemplos/bloco-referencia.html").read_text(encoding="utf-8")
                  + (dir_skill / "referencia/exemplos/bloco-simples.html").read_text(encoding="utf-8"))
     html = f'<main class="conteudo">{fragmento}</main>'
@@ -415,7 +415,7 @@ def test_bloco_peso3_sem_comparativa_falha(html_ok, plano_ok):
     (r'<h4 class="fechar">.*?(?=<div class="matadores">)', "fechar"),
     (r'<div class="box box-regra">.*?</p></div>', "box_regra"),
     (r'<div class="tabela-scroll">\s*<table class="tab tab-exp">.*?</table>\s*</div>', "tab_exp"),
-    (r'(?<=<div class="tag">3 armadilhas neste assunto</div>)\s*<p class="definicao">.*?</p>', "definicao")])
+    (r'(?<=o que não se revoga</h2>)\s*<p class="definicao">.*?</p>', "definicao")])
 def test_bloco_peso3_sem_componente_obrigatorio_falha(html_ok, plano_ok, padrao, chave):
     html = re.sub(padrao, "", html_ok, count=1, flags=re.S)
     assert _tem(checar(html, plano_ok).falhas, "a2-1: abaixo do mínimo do peso 3", f"{chave} 0 de 1")
@@ -436,10 +436,22 @@ def test_bloco_peso1_sem_tabela_falha(html_ok, plano_ok):
 
 
 def test_peso_vem_dos_itens_do_plano_e_nao_do_texto_do_bloco(html_ok, plano_ok):
-    # com 1 item o a2-1 só precisa do mínimo do peso 1: sem "Não confunda" e sem "Para fechar" não há falha de mínimo
-    html = re.sub(r'<div class="box box-nc">.*?</p></div>', "", html_ok, count=1, flags=re.S)
+    # com 1 item o a2-1 só precisa do mínimo do peso 1: sem "Para fechar" não há falha de mínimo
+    html = re.sub(r'<h4 class="fechar">.*?(?=<div class="matadores">)', "", html_ok, count=1, flags=re.S)
     falhas = checar(html, _com_itens(plano_ok, "a2-1", 1)).falhas
     assert not _tem(falhas, "abaixo do mínimo")
+
+
+def test_nao_confunda_e_obrigatorio_ate_com_um_item(html_ok, plano_ok):
+    antes, depois = html_ok.split('<h2 id="a2-2">')
+    html = antes + '<h2 id="a2-2">' + re.sub(r'<div class="box box-nc">.*?</p></div>', "", depois, count=1, flags=re.S)
+    assert _tem(checar(html, plano_ok).falhas, "a2-2: abaixo do mínimo do peso 1", "box_nc 0 de 1")
+
+
+@pytest.mark.parametrize("contagem", ['<div class="tag">3 armadilhas neste assunto</div>', '<span class="peso">●</span>'])
+def test_contagem_ou_peso_no_bloco_falha(html_ok, plano_ok, contagem):
+    html = html_ok.replace('<div class="matadores">', f'{contagem}<div class="matadores">', 1)
+    assert _tem(checar(html, plano_ok).falhas, "a2-1", "não mostra contagem")
 
 
 def test_script_e_style_dentro_do_bloco_falham(html_ok, plano_ok):

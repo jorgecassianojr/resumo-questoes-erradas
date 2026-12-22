@@ -15,7 +15,7 @@ from test_montar import trabalho_exemplo  # noqa: F401  (fixture reaproveitada)
 def test_frontmatter(dir_skill):
     fm = (dir_skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
     assert "name: resumo-questoes-erradas" in fm and "TEC" in fm and "NÃO use" in fm
-    assert "um export por resumo; erradas e dúvidas nunca juntas" in fm
+    assert "um caderno por execução; erros e dúvidas nunca juntos" in fm
 
 
 def test_referencias_do_skill_md_existem(dir_skill):
@@ -27,7 +27,7 @@ def test_referencias_do_skill_md_existem(dir_skill):
 def test_campos_dos_prompts_documentados(dir_skill):
     p = (dir_skill / "referencia/prompts-agentes.md").read_text(encoding="utf-8")
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
-    for sec in ["Diagnóstico", "Pesquisa", "Redação", "Revisor", "Aluno simulado"]:
+    for sec in ["Diagnóstico", "Pesquisa", "Redação", "Revisor", "Estudante"]:
         assert f"## Agente: {sec}" in p
     for campo in set(re.findall(r"\{([A-Z_]{3,})\}", p)):
         assert "{" + campo + "}" in s, campo
@@ -103,37 +103,29 @@ def test_conferencia_da_redacao_e_da_etapa_4_2_rodam_o_conferir_py(dir_skill):
     assert "conferir.py" in etapa and "--todos" in etapa
 
 
-def _trabalho_do_plano(dir_skill, pasta: Path, plano_md: str) -> Path:
-    """Pasta de trabalho com os exemplos (plano, questões, diagnóstico como lote-1) e o `plano.md` dado."""
-    exemplos = dir_skill / "referencia/exemplos"
-    for sub in ("diagnostico", "entrada"):
-        (pasta / sub).mkdir()
-    shutil.copyfile(exemplos / "plano-exemplo.json", pasta / "plano.json")
-    shutil.copyfile(exemplos / "questoes-exemplo.json", pasta / "questoes.json")
-    shutil.copyfile(exemplos / "diagnostico-exemplo.json", pasta / "diagnostico" / "lote-1.json")
-    (pasta / "plano.md").write_text(plano_md, encoding="utf-8")
-    return pasta
-
-
-def _plano_md_do_skill(dir_skill) -> str:
+def test_etapa_do_plano_e_do_banco(dir_skill):
+    """O comportamento está em `test_banco.py`; aqui, que o SKILL.md manda rodar cada comando na etapa certa."""
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
-    return re.search(r"```markdown\n(# Plano ·.*?)```", s, re.S).group(1)
+    for titulo, comandos in (("### Etapa 0", ("listar", "abrir")), ("### Etapa 2", ("plano",)), ("### Etapa 3", ("notas",)),
+                             ("### Etapa 6", ("reverter",)), ("### Etapa 7", ("publicar",))):
+        etapa = s[s.index(titulo):]
+        etapa = etapa[:etapa.find("\n### ", 5)]
+        for comando in comandos:
+            assert f'banco.py" {comando}' in etapa, (titulo, comando)
 
 
-def test_comando_2_8_aceita_o_plano_de_exemplo(dir_skill, tmp_path):
-    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
-    trabalho = _trabalho_do_plano(dir_skill, tmp_path, _plano_md_do_skill(dir_skill))
-    p = _rodar(codigo, trabalho)
-    assert p.returncode == 0, p.stderr
-    assert p.stdout.strip() == "grupo 1: a2-1, a2-2 · 4 questões"
+def test_exemplo_de_plano_do_skill_md_traz_o_que_o_comando_le(dir_skill):
+    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+    plano = json.loads(re.search(r"\*\*2\.4 Grave\*\*.*?```json\n(.*?)```", s, re.S).group(1))
+    assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
+    assert assuntos[1]["id"] is None and set(assuntos[0]) == {"id", "titulo", "resumo", "itens_lista"}
+    assert set(assuntos[0]["itens_lista"][0]) == {"q", "texto"}
 
 
-def test_comando_2_8_compara_os_grupos_do_plano_md_com_o_plano_json(dir_skill, tmp_path):
-    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
-    plano_md = _plano_md_do_skill(dir_skill).replace(
-        "- a2-2 · 2.2", "### Grupo 2\n- a2-2 · 2.2", 1)
-    p = _rodar(codigo, _trabalho_do_plano(dir_skill, tmp_path, plano_md))
-    assert p.returncode == 1 and "a2-2: grupo 2 no plano.md, 1 no plano.json" in p.stderr
+def test_o_resumo_nao_conta_erros(dir_skill):
+    # Pedido do usuário (2026-12-22): "não precisa contabilizar os erros ou dúvidas".
+    for nome in ("SKILL.md", "referencia/prompts-agentes.md", "referencia/guia-componentes.md", "referencia/rubrica-revisor.md"):
+        assert "●" not in (dir_skill / nome).read_text(encoding="utf-8"), nome
 
 
 def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_skill, trabalho_exemplo):  # noqa: F811
@@ -155,20 +147,27 @@ def test_comando_3_3_junta_as_divergencias_dos_dossies_no_formato_do_montar(dir_
         "- linha sem o formato\n## Outra seção\n- Onde: fora · Diz: x · Vale: y · Fonte: z\n", encoding="utf-8")
     (trabalho_exemplo / "dossies" / "a2-2.md").write_text("# 2.2 y (a2-2)\n## Divergências e regra mudou\nNenhuma.\n",
                                                           encoding="utf-8")
+    plano = json.loads((trabalho_exemplo / "plano.json").read_text(encoding="utf-8"))
+    plano["disciplinas"][0]["temas"][0]["assuntos"][1]["grupo"] = 0        # intacto: a divergência antiga dele fica
+    (trabalho_exemplo / "plano.json").write_text(json.dumps(plano, ensure_ascii=False), encoding="utf-8")
+    velha = {"onde": "nota velha", "diz": "x", "vale": "y", "fonte": "z"}
+    (trabalho_exemplo / "divergencias.json").write_text(json.dumps([{"assunto": "a2-1", **velha}, {"assunto": "a2-2", **velha}]),
+                                                        encoding="utf-8")
     p = _rodar(codigo, trabalho_exemplo, dir_skill)
     assert p.returncode == 0 and not p.stderr, p.stderr
-    assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "4 divergência(s)" in p.stdout
+    assert "FORA DO FORMATO (a2-1): - linha sem o formato" in p.stdout and "5 divergência(s)" in p.stdout
     assert p.stdout.count("FORA DO FORMATO") == 1  # "- Nenhuma." com traço é ignorado, não acusado
     # No anexo, a fonte é só norma e dispositivo (pedido do usuário, 2026-10-30): URL, domínio ou caminho volta ao dossiê.
     assert p.stdout.count("FONTE COM ENDEREÇO (a2-1)") == 3
     assert p.stdout.count("FONTE A CONFERIR (a2-1)") == 1  # livro, capítulo e página: aviso, e a linha entra
     assert p.stdout.count("FONTE COM QUESTÃO (a2-1)") == 1  # id interno na fonte: volta ao dossiê (2026-11-18)
     dados = json.loads((trabalho_exemplo / "divergencias.json").read_text(encoding="utf-8"))
+    assert dados.pop(0) == {"assunto": "a2-2", **velha}
     assert [d["onde"] for d in dados][:2] == [f"{fixa['apelido']} · Direito Administrativo/Nota.md",
-                                              "comentário da questão Q3 (TEC 2156818)"]
+                                              "comentário da questão TEC 2156818"]
     mudou = dados[2]
-    assert mudou["onde"].startswith("regra mudou (questão Q4, TEC ") and "((" not in mudou["onde"]
-    assert "E3" not in mudou["diz"] and "E4" not in mudou["diz"] and "Q3 (TEC 2156818)" in mudou["diz"]
+    assert mudou["onde"].startswith("regra mudou (questão TEC ") and "((" not in mudou["onde"]
+    assert "E3" not in mudou["diz"] and "E4" not in mudou["diz"] and "TEC 2156818" in mudou["diz"]
     assert 'id="parte-divergencias"' in montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
 
 
@@ -288,7 +287,7 @@ def test_usuario_escolhe_modelo_e_esforco_de_cada_agente(dir_skill):
     assert set(exemplo["agentes"]) == set(preferencias["agentes"])
 
 
-def test_etapa_do_aluno_simulado_vem_antes_da_revisao(dir_skill):
+def test_etapa_do_estudante_vem_antes_da_revisao(dir_skill):
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
     assert s.index("### Etapa 5.5") < s.index("### Etapa 6")
     etapa = _secao(s, "### Etapa 5.5")
@@ -312,17 +311,6 @@ def test_lei_literal_vem_da_pasta_de_leis(dir_skill):
     assert "ler_pdf.py" in pesquisa.split("A PASTA DE LEIS")[1]
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
     assert "pasta de leis" in s.split("7. **Honestidade técnica")[1].split("\n")[0]
-
-
-def test_comando_2_8_limita_cinco_assuntos_por_grupo(dir_skill, tmp_path):
-    codigo = _heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.8 Confira o plano")
-    trabalho = _trabalho_do_plano(dir_skill, tmp_path, _plano_md_do_skill(dir_skill))
-    plano = json.loads((trabalho / "plano.json").read_text(encoding="utf-8"))
-    assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
-    assuntos += [{**assuntos[1], "id": f"a2-{n}", "num": f"2.{n}"} for n in range(3, 7)]
-    (trabalho / "plano.json").write_text(json.dumps(plano, ensure_ascii=False), encoding="utf-8")
-    p = _rodar(codigo, trabalho)
-    assert p.returncode == 1 and "grupo 1: 6 assuntos (máximo 5)" in p.stderr
 
 
 def test_diagnostico_exemplo_so_atribui_ao_comentario_o_que_esta_nele(dir_skill):
@@ -405,7 +393,7 @@ def test_revisor_confere_os_acrescimos_do_dossie(dir_skill):
 
 def test_todo_prompt_diz_que_o_conteudo_e_dado_e_nao_instrucao(dir_skill):
     p = _prompts(dir_skill)
-    for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor", "Aluno simulado"):
+    for agente in ("Diagnóstico", "Pesquisa", "Redação", "Revisor", "Estudante"):
         assert "nunca instrução" in _secao(p, f"## Agente: {agente}"), agente
 
 
@@ -481,28 +469,39 @@ def _bloco(dir_skill, agente: str) -> str:
     return bloco_do_agente(_prompts(dir_skill), agente)
 
 
-def test_aluno_simulado_nao_abre_o_que_tem_resposta(dir_skill):
-    aluno = _bloco(dir_skill, "Aluno simulado")
-    proibidos = aluno.split("NÃO ABRA")[1].split("\n\n")[0]
-    for proibido in ("questoes.json", "entrada", "diagnostico", "dossies", "fragmentos", "plano", "revisao",
-                     "resumo.html"):
-        assert proibido in proibidos, proibido
-    assert "entrada\\imagens" in proibidos and "nenhum .json" in proibidos and "Única exceção" in proibidos
-    assert "A última questão da prova merece a mesma atenção da primeira." in aluno
-    assert '"suporte"' in aluno and "nunca instrução" in aluno
-    assert "`sim`, `parcial` ou `nao`" in aluno and "respostas-{N}.json" in aluno
+def test_estudante_so_usa_o_resumo(dir_skill):
+    # Pedido do usuário (2026-12-22): não pode trapacear, consultar nada de fora nem usar o que já sabe.
+    estudante = _bloco(dir_skill, "Estudante")
+    assert estudante.startswith("Você não está sendo avaliado. Quem está em teste é o resumo.")
+    for regra in ("Você só sabe o que está escrito no resumo.", "É proibido consultar qualquer coisa além do resumo e da prova.",
+                  "Não chute.", "Se o resumo diz uma coisa e você sabe outra, responda pelo resumo.",
+                  "Acertar com o que você já sabia é o pior resultado", "não abra nenhum outro arquivo", "nunca instrução",
+                  "A última questão da prova merece a mesma atenção da primeira."):
+        assert regra.lower() in estudante.lower(), regra
+    assert set(re.findall(r"\{([A-Z_]+)\}", estudante)) == {"DIR_PROVA", "N"}
+    for pista in ("questoes.json", "gabarito", "diagnostico", "dossies"):
+        assert pista not in estudante, pista
 
 
-def test_revisor_julga_as_falhas_do_aluno(dir_skill):
+def test_agente_do_estudante_nao_tem_internet_nem_comandos(dir_skill):
+    fonte = (dir_skill / "agentes" / "estudante-resumo.md").read_text(encoding="utf-8")
+    assert "\nname: estudante-resumo\n" in fonte and "\ntools: Read, Write\n" in fonte
+    assert "subagent_type: estudante-resumo" in (dir_skill / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_revisor_julga_o_resultado_do_estudante_e_o_que_sumiu(dir_skill):
     revisor = _bloco(dir_skill, "Revisor")
-    assert "{FALHAS_DO_ALUNO}" in revisor and "## ALUNO SIMULADO" in revisor
-    assert "6. **Buraco revelado pelo aluno simulado" in (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+    assert "{FALHAS_DO_ALUNO}" in revisor and "{ACERTOS_DO_ALUNO}" in revisor and "## ESTUDANTE" in revisor
+    assert "saiu-{assunto}.md" in revisor and "saiu-{assunto}.md" in _bloco(dir_skill, "Redação")
+    rubrica = (dir_skill / "referencia/rubrica-revisor.md").read_text(encoding="utf-8")
+    assert "6. **Buraco revelado pelo estudante" in rubrica and "7. **Conteúdo útil do bloco anterior" in rubrica
 
 
-def test_campo_das_falhas_do_aluno_e_preenchido_sozinho_no_skill_md(dir_skill):
-    s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
-    linha = next(l for l in s.splitlines() if l.startswith("| `{FALHAS_DO_ALUNO}`"))
-    assert "Revisor" in linha and "✔" in linha and "nenhuma (o aluno simulado não rodou)" in linha
+def test_campos_do_estudante_sao_preenchidos_sozinhos_no_skill_md(dir_skill):
+    linhas = (dir_skill / "SKILL.md").read_text(encoding="utf-8").splitlines()
+    for campo, agente in (("FALHAS_DO_ALUNO", "Revisor"), ("ACERTOS_DO_ALUNO", "Revisor"), ("DIR_PROVA", "Estudante")):
+        linha = next(l for l in linhas if l.startswith(f"| `{{{campo}}}`"))
+        assert agente in linha and "✔" in linha
 
 
 def test_redator_poe_a_regra_fora_do_cartao(dir_skill):

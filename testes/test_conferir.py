@@ -98,3 +98,12 @@ def test_todos_sem_fragmentos_e_erro(tmp_path, dir_skill, capsys):
     (tmp_path / "plano.json").write_text("{}", encoding="utf-8")
     assert main([str(tmp_path), str(dir_skill), "--todos"]) == 1
     assert capsys.readouterr().out.startswith("ERRO:")
+
+
+def test_bloco_melhorado_sem_a_lista_do_que_saiu_e_falha(trabalho_exemplo, dir_skill, capsys):
+    (trabalho_exemplo / "anterior").mkdir()
+    (trabalho_exemplo / "anterior" / "a2-1.html").write_text("<h2>x</h2>", encoding="utf-8")
+    assert main([str(trabalho_exemplo), str(dir_skill), "1"]) == 1
+    assert "FALHA: a2-1: bloco melhorado sem anterior\\saiu-a2-1.md" in capsys.readouterr().out
+    (trabalho_exemplo / "anterior" / "saiu-a2-1.md").write_text("- Nada.\n", encoding="utf-8")
+    assert main([str(trabalho_exemplo), str(dir_skill), "1"]) == 0

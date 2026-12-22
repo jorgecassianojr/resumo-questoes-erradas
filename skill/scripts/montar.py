@@ -4,9 +4,9 @@ Uso: python montar.py <dir_trabalho> <dir_skill>
 
 Lê `config.json`, `plano.json`, `questoes.json`, `fragmentos/*.html` e, se houver,
 `divergencias.json` de <dir_trabalho>, confere cobertura e blocos, gera capa, mapa, sumário,
-títulos de parte e de tema, a Véspera da prova e o anexo de divergências, reescreve o contador
-e o título do cartão de cada bloco a partir do plano e do tipo, aplica a marca de negação e
-grava `resumo.html` na mesma pasta.
+títulos de parte e de tema, a Véspera da prova e o anexo de divergências, reescreve o número e o
+título de cada bloco (do plano) e o título do cartão (do tipo), aplica a marca de negação e
+grava `resumo.html` na mesma pasta. O documento não mostra quantos erros ou dúvidas há.
 O contrato do HTML gerado está no anexo de `referencia/guia-componentes.md`.
 """
 import json
@@ -33,9 +33,6 @@ class Resultado(NamedTuple):
 
 class _Textos(NamedTuple):
     """O que muda entre o resumo de erradas e o de dúvidas."""
-    singular: str
-    plural: str
-    classe_arm: str
     nome_parte: str
     verbo: str
     cartao: str
@@ -43,10 +40,10 @@ class _Textos(NamedTuple):
 
 
 _TEXTOS = {
-    "erradas": _Textos("armadilha", "armadilhas", "e", "Do erro à regra", "errou",
+    "erradas": _Textos("Do erro à regra", "errou",
                        "Do erro à regra: armadilhas, tabelas, “Não confunda”, conexos e matadores.",
                        "Onde você errou"),
-    "duvidas": _Textos("dúvida", "dúvidas", "d", "Da dúvida à regra", "hesitou",
+    "duvidas": _Textos("Da dúvida à regra", "hesitou",
                        "Da dúvida à regra: dúvidas, tabelas, “Não confunda”, conexos e matadores.",
                        "Onde você hesitou"),
 }
@@ -131,17 +128,12 @@ def aplicar_negacao(html: str) -> str:
     return str(sopa) if alterado else html
 
 
-def _reescrever_rotulos(html: str, itens: int, textos: _Textos) -> str:
-    """O contador (`div.tag`) e o título do cartão (`.erro-card > .t`) vêm do plano e do tipo do
-    resumo: nunca divergem de `itens` nem do tipo, escreva o redator o que escrever."""
+def _reescrever_rotulos(html: str, assunto: dict, textos: _Textos) -> str:
+    """O `h2` (número e título) vem do plano e o título do cartão (`.erro-card > .t`), do tipo do resumo: o número
+    muda quando entra assunto novo, e o bloco intacto não é reescrito."""
     sopa = _sopa(html)
-    tag = sopa.find("div", class_="tag")
-    titulos = sopa.select("div.erro-card > div.t")
-    if tag is None and not titulos:
-        return html
-    if tag is not None:
-        tag.string = f"{_contar(itens, textos.singular, textos.plural)} neste assunto"
-    for titulo in titulos:
+    sopa.find("h2").string = f"{assunto['num']} {assunto['titulo']}"
+    for titulo in sopa.select("div.erro-card > div.t"):
         titulo.string = textos.titulo_cartao
     return str(sopa)
 
@@ -156,12 +148,6 @@ def coletar_matadores(blocos: dict[str, str]) -> dict[str, list[str]]:
 
 def _contar(n: int, singular: str, plural: str) -> str:
     return f"{n} {singular if n == 1 else plural}"
-
-
-def _peso(itens: int) -> str:
-    if itens >= 3:
-        return '<span class="peso p3">●●●</span>'
-    return '<span class="peso p2">●●</span>' if itens == 2 else '<span class="peso">●</span>'
 
 
 def _assuntos(plano: dict):
@@ -195,22 +181,19 @@ def render_capa_cartoes(plano: dict, config: dict, n_matadores: int) -> str:
     return "\n".join(cartoes)
 
 
-def _cartao_do_mapa(assunto: dict, textos: _Textos) -> str:
-    n = assunto["itens"]
+def _cartao_do_mapa(assunto: dict) -> str:
     return (f'<a href="#{escape(assunto["id"])}"><span class="n">{escape(assunto["num"])}</span><span>'
-            f'<b>{escape(assunto["titulo"])} {_peso(n)}</b><small>{escape(assunto["resumo"])}</small><br>'
-            f'<span class="arm {textos.classe_arm}">{_contar(n, textos.singular, textos.plural)}</span></span></a>')
+            f'<b>{escape(assunto["titulo"])}</b><small>{escape(assunto["resumo"])}</small></span></a>')
 
 
-def render_mapa(plano: dict, config: dict) -> str:
-    textos = _TEXTOS[config["tipo"]]
+def render_mapa(plano: dict) -> str:
     varias = len(plano["disciplinas"]) > 1
     saida = []
     for disciplina in plano["disciplinas"]:
         if varias:
             saida.append(f'<div class="mapa-disciplina {_cor(disciplina)}">{escape(disciplina["nome"])}</div>')
         for tema in disciplina["temas"]:
-            cartoes = "\n".join(_cartao_do_mapa(a, textos) for a in tema["assuntos"])
+            cartoes = "\n".join(_cartao_do_mapa(a) for a in tema["assuntos"])
             saida.append(f'<div class="mapa-tema">{escape(tema["nome"])}</div>\n'
                          f'<div class="mapa {_cor(disciplina)}">\n{cartoes}\n</div>')
     return "\n".join(saida)
@@ -297,10 +280,6 @@ def render_divergencias(plano: dict, divergencias: list[dict]) -> str:
                      '  <thead><tr><th>Onde</th><th>O que diz</th><th>O que vale</th><th>Fonte</th></tr></thead>\n'
                      '  <tbody>\n' + "\n".join(linhas) + '\n  </tbody>\n</table>\n</div>')
     return "\n".join(saida)
-
-
-def nome_arquivo_final(export: dict) -> str:
-    return f"Resumo {Path(export['arquivo']).stem} (Claude).html"
 
 
 # --- leitura das entradas e montagem -----------------------------------------------------------
@@ -397,8 +376,8 @@ def _montar(dir_trabalho: Path, dir_skill: Path) -> Resultado:
         raise MontagemError("questões sem cobertura em nenhum data-q: " + ", ".join(sem_cobertura))
 
     tipo, textos = config["tipo"], _TEXTOS[config["tipo"]]
-    itens_por_id = {a["id"]: a["itens"] for a in _assuntos(plano)}
-    blocos = {id_: aplicar_negacao(_reescrever_rotulos(remover_data_q(html), itens_por_id[id_], textos))
+    por_id = {a["id"]: a for a in _assuntos(plano)}
+    blocos = {id_: aplicar_negacao(_reescrever_rotulos(remover_data_q(html), por_id[id_], textos))
               for id_, html in blocos.items()}
     matadores = coletar_matadores(blocos)
     n_matadores = sum(len(itens) for itens in matadores.values())
@@ -412,7 +391,7 @@ def _montar(dir_trabalho: Path, dir_skill: Path) -> Resultado:
         "DOC_ID": escape(config["doc_id"]),
         "CAPA_CARTOES": render_capa_cartoes(plano, config, n_matadores),
         "N_MATADORES": str(n_matadores),
-        "MAPA": render_mapa(plano, config),
+        "MAPA": render_mapa(plano),
         "TOC": render_toc(plano, com_anexo=bool(divergencias)),
         "ASSUNTOS": render_assuntos(plano, blocos, tipo),
         "VESPERA": render_vespera(plano, matadores),
@@ -421,7 +400,7 @@ def _montar(dir_trabalho: Path, dir_skill: Path) -> Resultado:
     template = (dir_skill / "referencia" / "template.html").read_text(encoding="utf-8")
     saida = dir_trabalho / "resumo.html"
     saida.write_text(_preencher(template, campos), encoding="utf-8")
-    return Resultado(saida, len(itens_por_id), n_matadores, len(divergencias))
+    return Resultado(saida, len(por_id), n_matadores, len(divergencias))
 
 
 def montar(dir_trabalho: Path, dir_skill: Path) -> Path:

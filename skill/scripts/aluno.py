@@ -1,20 +1,27 @@
-"""Aluno simulado: prepara o que um agente-aluno lê e resolve, às cegas, antes do revisor (Etapa 5.5 do SKILL.md).
+"""Estudante: prepara o que um agente lê e resolve só pelo resumo, antes do revisor (Etapa 5.5 do SKILL.md).
 
-    python aluno.py preparar <DIR_TRABALHO>
-    python aluno.py corrigir <DIR_TRABALHO>
+    python aluno.py preparar <DIR_TRABALHO> [--reteste <id>…]
+    python aluno.py corrigir <DIR_TRABALHO> [--reteste]
 
-`preparar` grava em `<DIR_TRABALHO>\\aluno\\`:
-- `resumo.md`: o `resumo.html` montado só com os blocos de assunto, sem os cartões "Onde você errou", os riscados,
-  as etiquetas de contagem e os pesos; a Véspera da prova e o anexo de divergências ficam de fora;
-- `prova-1.md`, `prova-2.md`…: as questões do `questoes.json` só com enunciado e alternativas (nunca gabarito,
-  comentário ou resposta do aluno), em até `QUESTOES_POR_PROVA` questões por prova, equilibradas;
+Quem está em teste é o resumo. Por isso o estudante trabalha numa pasta à parte (`estudante-<aleatório>`, ao lado do
+diretório de trabalho), que só tem o que ele pode ver; o endereço dela fica em `aluno\\pasta.txt`.
+
+`preparar` grava na pasta do estudante:
+- `resumo.md`: os blocos dos temas atingidos nesta atualização (assunto com `grupo` diferente de 0 no plano), sem os
+  cartões "Onde você errou" e sem os riscados, que entregam a resposta;
+- `prova-1.md`, `prova-2.md`…: todas as questões, antigas e novas, dos assuntos atingidos, só com enunciado e
+  alternativas (nunca gabarito, comentário ou resposta do aluno), em até `QUESTOES_POR_PROVA` por prova, equilibradas;
+- `imagens\\`: as imagens que os enunciados citam.
+E em `<DIR_TRABALHO>\\aluno\\`:
 - `provas.json`: `{"1": ["E2", "E3"], "2": […]}`, os ids de cada prova (o `corrigir` lê daqui, nunca do `.md`);
 - `fora.json`: `[{"id": "E7", "motivo": "…"}]`, as questões que ficam fora da prova e da nota.
-Apaga as provas, as respostas (`respostas-K.json`) e as falhas de uma preparação anterior.
+Preparar de novo começa outra pasta e apaga a anterior, com as respostas e o resultado dela.
 
-`corrigir` lê `aluno\\respostas-K.json` de cada prova do `provas.json` cujo `prova-K.md` ainda existe (a prova
-desistida, apagada, não conta), compara com o gabarito do `questoes.json` e grava `aluno\\falhas.json`;
-`falhas_do_lote` devolve o texto das falhas de um lote de revisão (campo do prompt do revisor).
+`corrigir` lê `respostas-K.json` de cada prova do `provas.json` cujo `prova-K.md` ainda existe (a prova desistida,
+apagada, não conta), confere cada resposta (certa, com o trecho citado existindo mesmo no `resumo.md`) e grava
+`aluno\\falhas.json` e `aluno\\acertos.json`; `falhas_do_lote` e `acertos_do_lote` devolvem o texto do prompt do revisor.
+
+O reteste repete só as questões dadas, com o resumo corrigido, e guarda tudo em `aluno\\reteste\\`.
 
 Imagens. No Markdown, a referência `![…](imagens/NOME)` fica no texto do campo (enunciado, alternativa ou
 comentário) e `imagens_locais` lista os arquivos na ordem da primeira aparição de cada NOME no texto da questão,
@@ -30,6 +37,8 @@ from __future__ import annotations
 import json
 import math
 import re
+import secrets
+import shutil
 import sys
 from pathlib import Path
 
@@ -48,16 +57,21 @@ MOTIVO_IMAGEM_SEM_ORIGEM = "imagem sem origem conhecida"
 MOTIVO_IMAGEM_INDISPONIVEL = "imagem do enunciado indisponível"
 MOTIVO_ME_SEM_ALTERNATIVAS = "múltipla escolha sem alternativas para escolher"
 
-SUPORTES = ("sim", "parcial", "nao")
+SUPORTES = ("sim", "nao")
 SEM_FALHAS = "nenhuma"
-SEM_ALUNO = "nenhuma (o aluno simulado não rodou)"
+SEM_ALUNO = "nenhuma (o estudante não rodou)"
+
+NAO_DECIDE = "o resumo não decide"
+ERRADA = "resposta errada"
+SEM_TRECHO = "resposta sem trecho do resumo"
+TRECHO_INEXISTENTE = "o trecho citado não existe no resumo ou é curto demais"
 
 # Referência de imagem no texto: grupo 1 = nome do arquivo salvo; grupo 2 = URL da imagem omitida.
 _REFERENCIA = re.compile(f"{_IMAGEM_LOCAL.pattern}|\\[?{_IMAGEM_OMITIDA.pattern}")
 _PECAS_DE_BLOCO = {"p", "ul", "ol", "table", "div", "h2", "h3", "h4", "details"}
 _PECAS_DA_CELULA = {"p", "ul", "ol", "li", "div"}
 # O que entregaria o item, tirado da sopa inteira antes de percorrer (esteja onde estiver: li, td, article…).
-_FORA_DO_RESUMO = ".erro-card, s.trocado, .tag, .peso"
+_FORA_DO_RESUMO = ".erro-card, s.trocado"
 
 
 # --- resumo.html → resumo.md -------------------------------------------------------------------
@@ -152,14 +166,37 @@ def _blocos(nos, saida: list[str]) -> None:
             saida.append(_limpo(no))
 
 
-def resumo_sem_cartoes(html: str) -> str:
-    """O Markdown dos blocos de assunto do `resumo.html`, cada um aberto por `## [id] título`, com os títulos de
-    tema (`# …`), sem cartões, riscados, etiquetas, pesos, Véspera da prova e anexo de divergências."""
+def _so_os_assuntos(principal: Tag, ids: set[str]) -> None:
+    """Tira de `main` os blocos dos outros assuntos e os títulos de tema que ficam sem nenhum."""
+    fica, titulo_de_tema = True, None
+    for no in list(principal.children):
+        if not isinstance(no, Tag):
+            continue
+        classes = no.get("class", [])
+        if "parte-titulo" in classes:
+            fica = True
+        elif "tema-titulo" in classes:
+            fica, titulo_de_tema = True, no
+        elif no.name == "h2" and no.get("id") != "mapa":
+            fica = no.get("id") in ids
+            if titulo_de_tema is not None:
+                if not fica:
+                    titulo_de_tema.decompose()
+                titulo_de_tema = None
+        if not fica:
+            no.decompose()
+
+
+def resumo_sem_cartoes(html: str, ids: set[str] | None = None) -> str:
+    """O Markdown dos blocos de assunto do `resumo.html` (só os de `ids`, se vier), cada um aberto por
+    `## [id] título`, com os títulos de tema (`# …`), sem cartões, riscados, Véspera da prova e anexo."""
     principal = BeautifulSoup(html, "html.parser").select_one("main.conteudo")
     if principal is None:
         raise ValueError("o resumo.html não tem main.conteudo")
     for no in principal.select(_FORA_DO_RESUMO):
         no.decompose()
+    if ids is not None:
+        _so_os_assuntos(principal, ids)
     dentro, saida = False, []
     for no in principal.children:
         if not isinstance(no, Tag):
@@ -228,8 +265,8 @@ def motivo_fora(questao: dict, formato_export: str, diagnostico: dict | None) ->
 
 # --- provas --------------------------------------------------------------------------------------
 
-def _com_caminhos(texto: str, questao: dict, diagnostico: dict | None, trab: Path) -> str:
-    """O texto com cada referência de imagem trocada pelo caminho absoluto do arquivo."""
+def _com_caminhos(texto: str, questao: dict, diagnostico: dict | None, trab: Path, pasta: Path) -> str:
+    """O texto com cada referência de imagem trocada pelo caminho da cópia dela em `<pasta>\\imagens`."""
     nomes = list(dict.fromkeys(_IMAGEM_LOCAL.findall(f"{_textos_do_enunciado(questao)}\n{questao.get('comentario', '')}")))
     locais = questao.get("imagens_locais", [])
     baixadas = {i["url"]: i["arquivo"] for i in (diagnostico or {}).get("imagens", []) if i.get("arquivo")}
@@ -237,17 +274,20 @@ def _com_caminhos(texto: str, questao: dict, diagnostico: dict | None, trab: Pat
     def trocar(achado: re.Match) -> str:
         nome, url = achado.group(1), achado.group(2)
         relativo = locais[nomes.index(nome)] if nome else baixadas[url]
-        return f"[imagem: {trab / relativo}]"
+        copia = pasta / "imagens" / Path(relativo).name
+        copia.parent.mkdir(exist_ok=True)
+        shutil.copyfile(trab / relativo, copia)
+        return f"[imagem: {copia}]"
     return _REFERENCIA.sub(trocar, texto)
 
 
-def _questao_da_prova(questao: dict, diagnostico: dict | None, trab: Path) -> str:
+def _questao_da_prova(questao: dict, diagnostico: dict | None, trab: Path, pasta: Path) -> str:
     ce = questao.get("formato") == "CE"
     linhas = [f"## {questao['id']} · {'C/E' if ce else 'ME'}", "",
-              _com_caminhos(questao.get("enunciado", ""), questao, diagnostico, trab)]
+              _com_caminhos(questao.get("enunciado", ""), questao, diagnostico, trab, pasta)]
     if not ce:
         linhas.append("")
-        linhas.extend(f"- {a['letra']}) {_com_caminhos(a.get('texto', ''), questao, diagnostico, trab)}"
+        linhas.extend(f"- {a['letra']}) {_com_caminhos(a.get('texto', ''), questao, diagnostico, trab, pasta)}"
                       for a in questao.get("alternativas", []))
     return "\n".join(linhas)
 
@@ -267,42 +307,73 @@ def _repartir(itens: list, por_prova: int) -> list[list]:
 
 
 def _diagnosticos(trab: Path) -> dict[str, dict]:
+    """Os da base do banco e, por cima, os dos lotes desta atualização."""
     registros = {}
-    for arquivo in sorted((trab / "diagnostico").glob("*.json")):
-        for registro in json.loads(arquivo.read_text(encoding="utf-8")):
-            registros[registro["id"]] = registro
+    for arquivo in [trab / "diagnostico" / "base.json", *sorted((trab / "diagnostico").glob("lote-*.json"))]:
+        if arquivo.is_file():
+            for registro in json.loads(arquivo.read_text(encoding="utf-8")):
+                registros[registro["id"]] = registro
     return registros
 
 
-def preparar(trab: Path) -> dict:
-    """Grava `aluno\\resumo.md`, `aluno\\prova-K.md` e `aluno\\fora.json`; devolve o que imprimir."""
+def _gravar(caminho: Path, dados) -> None:
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _registro(trab: Path, reteste: bool) -> Path:
+    return trab / "aluno" / "reteste" if reteste else trab / "aluno"
+
+
+def pasta_do_estudante(trab: Path, reteste: bool = False) -> Path:
+    """A pasta à parte da prova (ou do reteste) preparada para este diretório de trabalho."""
+    return Path((_registro(trab, reteste) / "pasta.txt").read_text(encoding="utf-8").strip())
+
+
+def _pasta_nova(trab: Path, registro: Path) -> Path:
+    if (registro / "pasta.txt").is_file():
+        shutil.rmtree(Path((registro / "pasta.txt").read_text(encoding="utf-8").strip()), ignore_errors=True)
+    for velho in ("provas.json", "fora.json", "falhas.json", "acertos.json"):
+        (registro / velho).unlink(missing_ok=True)
+    pasta = trab.resolve().parent / f"estudante-{secrets.token_hex(4)}"
+    pasta.mkdir()
+    registro.mkdir(parents=True, exist_ok=True)
+    (registro / "pasta.txt").write_text(str(pasta), encoding="utf-8")
+    return pasta
+
+
+def preparar(trab: Path, reteste: list[str] | None = None) -> dict:
+    """Prepara a pasta do estudante e o registro em `aluno\\`; devolve o que imprimir."""
     dados = json.loads((trab / "questoes.json").read_text(encoding="utf-8"))
-    formato_export = dados["export"]["formato_export"]
-    resumo = resumo_sem_cartoes((trab / "resumo.html").read_text(encoding="utf-8"))
+    plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
+    temas = [t for d in plano["disciplinas"] for t in d["temas"] if any(a["grupo"] for a in t["assuntos"])]
+    da_prova = {q for t in temas for a in t["assuntos"] if a["grupo"] for q in a["questoes"]}
+    if reteste is not None:
+        if estranhas := sorted(set(reteste) - da_prova):
+            raise ValueError(f"não são questões dos assuntos atingidos: {', '.join(estranhas)}")
+        da_prova = set(reteste)
+    resumo = resumo_sem_cartoes((trab / "resumo.html").read_text(encoding="utf-8"),
+                                {a["id"] for t in temas for a in t["assuntos"]})
     diagnosticos = _diagnosticos(trab)
 
     na_prova, fora = [], []
-    for questao in dados["questoes"]:
-        motivo = motivo_fora(questao, formato_export, diagnosticos.get(questao["id"]))
+    for questao in (q for q in dados["questoes"] if q["id"] in da_prova):
+        formato = questao.get("formato_export") or dados["export"]["formato_export"]
+        motivo = motivo_fora(questao, formato, diagnosticos.get(questao["id"]))
         if motivo:
             fora.append({"id": questao["id"], "motivo": motivo})
         else:
             na_prova.append(questao)
 
-    pasta = trab / "aluno"
-    pasta.mkdir(exist_ok=True)
-    for velha in [*pasta.glob("prova-*.md"), *pasta.glob("respostas-*.json"), pasta / "falhas.json",
-                  pasta / "provas.json"]:
-        velha.unlink(missing_ok=True)
+    registro = _registro(trab, reteste is not None)
+    pasta = _pasta_nova(trab, registro)
     (pasta / "resumo.md").write_text(resumo, encoding="utf-8")
     provas = _repartir(na_prova, QUESTOES_POR_PROVA)
     for k, fatia in enumerate(provas, 1):
-        corpo = "\n\n".join(_questao_da_prova(q, diagnosticos.get(q["id"]), trab) for q in fatia)
+        corpo = "\n\n".join(_questao_da_prova(q, diagnosticos.get(q["id"]), trab, pasta) for q in fatia)
         (pasta / f"prova-{k}.md").write_text(f"# Prova {k}\n\n{corpo}\n", encoding="utf-8")
-    ids_por_prova = {str(k): [q["id"] for q in fatia] for k, fatia in enumerate(provas, 1)}
-    (pasta / "provas.json").write_text(json.dumps(ids_por_prova, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (pasta / "fora.json").write_text(json.dumps(fora, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"provas": len(provas), "na_prova": len(na_prova), "fora": fora,
+    _gravar(registro / "provas.json", {str(k): [q["id"] for q in fatia] for k, fatia in enumerate(provas, 1)})
+    _gravar(registro / "fora.json", fora)
+    return {"provas": len(provas), "na_prova": len(na_prova), "fora": fora, "pasta": pasta,
             "linhas": resumo.count("\n"), "caracteres": len(resumo)}
 
 
@@ -357,7 +428,7 @@ def _respostas_da_prova(pasta: Path, k: int, ids: list[str]) -> dict[str, dict]:
         raise CorrecaoError(f"{rotulo} falta {', '.join(faltando)}")
     for i in ids:
         if por_id[i].get("suporte") not in SUPORTES:
-            raise CorrecaoError(f"{rotulo} {i}: suporte \"{por_id[i].get('suporte')}\" (use sim, parcial ou nao)")
+            raise CorrecaoError(f"{rotulo} {i}: suporte \"{por_id[i].get('suporte')}\" (use sim ou nao)")
     return por_id
 
 
@@ -373,16 +444,51 @@ def _blocos_do_plano(trab: Path) -> dict[str, list[str]]:
     return blocos
 
 
-def corrigir(trab: Path) -> dict:
-    """Corrige as respostas do aluno e grava `aluno\\falhas.json`: a questão errada, ou certa com suporte
-    `nao`/`parcial`, é falha. Devolve `na_prova`, `certas_com_suporte`, `falhas` e `fora`."""
-    pasta = trab / "aluno"
+def _palavras(texto: str) -> str:
+    """O texto só com letras e números, para comparar sem depender de marcação, pontuação ou caixa."""
+    return " " + " ".join(re.findall(r"\w+", texto.lower().replace("_", " "))) + " "
+
+
+def trecho_existe(trecho: str, resumo: str) -> bool:
+    """Os pedaços do trecho (separados por reticências) estão num mesmo bloco do resumo, na ordem e com as mesmas
+    palavras. Trecho curto demais não decide nada: são pelo menos 4 palavras, e 2 em cada pedaço."""
+    pedacos = [p for p in map(_palavras, re.split(r"\[?(?:…|\.\.\.)\]?", trecho)) if p.strip()]
+    if sum(len(p.split()) for p in pedacos) < 4 or any(len(p.split()) < 2 for p in pedacos):
+        return False
+    for bloco in map(_palavras, re.split(r"^(?=## \[)", resumo, flags=re.MULTILINE)):
+        posicao = 0
+        for pedaco in pedacos:
+            achado = bloco.find(pedaco, posicao)
+            if achado < 0:
+                break
+            posicao = achado + len(pedaco) - 1
+        else:
+            return True
+    return False
+
+
+def _defeito(resposta: str, r: dict, questao: dict, resumo: str) -> str | None:
+    """Por que a resposta não prova que o resumo decide a questão; `None` se prova."""
+    if r["suporte"] == "nao" or not resposta:
+        return NAO_DECIDE
+    if resposta != questao["gabarito"]:
+        return ERRADA
+    if not _uma_linha(r.get("trecho")):
+        return SEM_TRECHO
+    return None if trecho_existe(str(r["trecho"]), resumo) else TRECHO_INEXISTENTE
+
+
+def corrigir(trab: Path, reteste: bool = False) -> dict:
+    """Corrige as respostas e grava `falhas.json` e `acertos.json`. Só é acerto a resposta certa, com um trecho que
+    existe mesmo no resumo. Devolve `na_prova`, `certas_com_suporte`, `falhas` e `fora`."""
+    registro, pasta = _registro(trab, reteste), pasta_do_estudante(trab, reteste)
     gabaritos = {q["id"]: q for q in json.loads((trab / "questoes.json").read_text(encoding="utf-8"))["questoes"]}
     blocos = _blocos_do_plano(trab)
-    fora = json.loads((pasta / "fora.json").read_text(encoding="utf-8"))
-    provas = json.loads((pasta / "provas.json").read_text(encoding="utf-8"))
+    fora = json.loads((registro / "fora.json").read_text(encoding="utf-8"))
+    provas = json.loads((registro / "provas.json").read_text(encoding="utf-8"))
+    resumo = (pasta / "resumo.md").read_text(encoding="utf-8")
 
-    na_prova, certas, falhas = 0, 0, []
+    acertos, falhas = [], []
     for k in sorted(provas, key=int):
         if not (pasta / f"prova-{k}.md").is_file():    # prova desistida, apagada pelo orquestrador
             continue
@@ -390,19 +496,20 @@ def corrigir(trab: Path) -> dict:
         respostas = _respostas_da_prova(pasta, int(k), ids)
         for id_ in ids:
             questao, r = gabaritos[id_], respostas[id_]
-            na_prova += 1
             resposta = normalizar_resposta(r.get("resposta", ""), questao["formato"])
             if resposta and resposta not in _opcoes(questao):
                 raise CorrecaoError(f"prova {k}: {id_}: resposta \"{str(r.get('resposta')).strip()}\" fora das opções")
-            if resposta == questao["gabarito"] and r["suporte"] == "sim":
-                certas += 1
-                continue
-            falhas.append({"id": id_, "formato": questao["formato"], "resposta": resposta,
-                           "gabarito": questao["gabarito"], "suporte": r["suporte"], "bloco": r.get("bloco", ""),
-                           "trecho": r.get("trecho", ""), "falta": r.get("falta", ""),
-                           "blocos": blocos.get(id_, [])})
-    (pasta / "falhas.json").write_text(json.dumps(falhas, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"na_prova": na_prova, "certas_com_suporte": certas, "falhas": falhas, "fora": fora}
+            defeito = _defeito(resposta, r, questao, resumo)
+            dados = {"id": id_, "formato": questao["formato"], "resposta": resposta, "gabarito": questao["gabarito"],
+                     "bloco": r.get("bloco", ""), "trecho": r.get("trecho", ""), "como": r.get("como", ""),
+                     "blocos": blocos.get(id_, [])}
+            if defeito:
+                falhas.append({**dados, "defeito": defeito, "falta": r.get("falta", "")})
+            else:
+                acertos.append(dados)
+    _gravar(registro / "falhas.json", falhas)
+    _gravar(registro / "acertos.json", acertos)
+    return {"na_prova": len(acertos) + len(falhas), "certas_com_suporte": len(acertos), "falhas": falhas, "fora": fora}
 
 
 def _uma_linha(valor) -> str:
@@ -410,45 +517,64 @@ def _uma_linha(valor) -> str:
     return " ".join(str(valor or "").split())
 
 
+def _citacao(f: dict) -> str:
+    trecho, bloco, como = (_uma_linha(f[c]) or "—" for c in ("trecho", "bloco", "como"))
+    return f"trecho citado: {trecho} (bloco {bloco}) · como decide: {como}"
+
+
 def _linha_da_falha(f: dict) -> str:
-    trecho, bloco, falta = (_uma_linha(f[c]) for c in ("trecho", "bloco", "falta"))
-    return (f"- {f['id']} ({'C/E' if f['formato'] == 'CE' else 'ME'}) · respondeu {f['resposta'] or 'nada'}, "
-            f"gabarito {f['gabarito']} · suporte {f['suporte']} · trecho citado: {trecho or '—'} "
-            f"(bloco {bloco or '—'}) · faltou: {falta or '—'}")
+    return (f"- {f['id']} ({'C/E' if f['formato'] == 'CE' else 'ME'}) · {f['defeito']} · respondeu "
+            f"{f['resposta'] or 'nada'}, gabarito {f['gabarito']} · {_citacao(f)} · faltou: {_uma_linha(f['falta']) or '—'}")
+
+
+def _linha_do_acerto(f: dict) -> str:
+    return f"- {f['id']} · respondeu {f['resposta']} (certo) · {_citacao(f)}"
+
+
+def _do_lote(trab: Path, arquivo: str, blocos_do_lote: str, linha) -> str:
+    caminho = trab / "aluno" / arquivo
+    if not caminho.is_file():
+        return SEM_ALUNO
+    do_lote = [f for f in json.loads(caminho.read_text(encoding="utf-8"))
+               if any(re.search(rf"(?<![\w-]){re.escape(b)}(?![\w-])", blocos_do_lote) for b in f["blocos"])]
+    return "\n".join(linha(f) for f in do_lote) or SEM_FALHAS
 
 
 def falhas_do_lote(trab: Path, blocos_do_lote: str) -> str:
-    """O texto das falhas do aluno cujos blocos aparecem (palavra inteira) em `blocos_do_lote`, uma por linha."""
-    arquivo = trab / "aluno" / "falhas.json"
-    if not arquivo.is_file():
-        return SEM_ALUNO
-    do_lote = [f for f in json.loads(arquivo.read_text(encoding="utf-8"))
-               if any(re.search(rf"(?<![\w-]){re.escape(b)}(?![\w-])", blocos_do_lote) for b in f["blocos"])]
-    return "\n".join(_linha_da_falha(f) for f in do_lote) or SEM_FALHAS
+    """As falhas cujos blocos aparecem (palavra inteira) em `blocos_do_lote`, uma por linha."""
+    return _do_lote(trab, "falhas.json", blocos_do_lote, _linha_da_falha)
+
+
+def acertos_do_lote(trab: Path, blocos_do_lote: str) -> str:
+    """Os acertos dos blocos do lote, com o trecho e a explicação que o revisor confere."""
+    return _do_lote(trab, "acertos.json", blocos_do_lote, _linha_do_acerto)
 
 
 # --- linha de comando ----------------------------------------------------------------------------
 
 def _cmd_preparar(args: list[str]) -> int:
-    if len(args) != 1:
-        print("uso: python aluno.py preparar <DIR_TRABALHO>")
+    if not args or (len(args) > 1 and (args[1] != "--reteste" or len(args) == 2)):
+        print("uso: python aluno.py preparar <DIR_TRABALHO> [--reteste <id>…]")
         return 1
-    resultado = preparar(Path(args[0]))
+    resultado = preparar(Path(args[0]), args[2:] or None)
     print(f"{resultado['na_prova']} questões em {resultado['provas']} prova(s); "
           f"{len(resultado['fora'])} fora da prova")
     for f in resultado["fora"]:
         print(f"FORA: {f['id']} — {f['motivo']}")
-    print(f"aluno\\resumo.md: {resultado['linhas']} linhas, {resultado['caracteres']} caracteres")
+    print(f"resumo.md: {resultado['linhas']} linhas, {resultado['caracteres']} caracteres")
+    print(f"pasta do estudante: {resultado['pasta']}")
     return 0
 
 
 def _cmd_corrigir(args: list[str]) -> int:
-    if len(args) != 1:
-        print("uso: python aluno.py corrigir <DIR_TRABALHO>")
+    if len(args) not in (1, 2) or args[1:] not in ([], ["--reteste"]):
+        print("uso: python aluno.py corrigir <DIR_TRABALHO> [--reteste]")
         return 1
-    resultado = corrigir(Path(args[0]))
-    print(f"{resultado['na_prova']} questões na prova, {resultado['certas_com_suporte']} certas com suporte, "
-          f"{len(resultado['falhas'])} falha(s), {len(resultado['fora'])} fora da prova")
+    resultado = corrigir(Path(args[0]), len(args) == 2)
+    print(f"{resultado['na_prova']} questões na prova: o resumo decide {resultado['certas_com_suporte']} e não decide "
+          f"{len(resultado['falhas'])}; {len(resultado['fora'])} fora da prova")
+    for f in resultado["falhas"]:
+        print(_linha_da_falha(f))
     for f in resultado["fora"]:
         print(f"FORA: {f['id']} — {f['motivo']}")
     return 0

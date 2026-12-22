@@ -1,4 +1,6 @@
 """Testes do `limpar.py`: a limpeza depois da entrega só apaga o que a skill criou na pasta temporária."""
+import json
+import os
 from pathlib import Path
 
 import pytest
@@ -21,6 +23,7 @@ def _execucao(base: Path, nome: str) -> Path:
 @pytest.fixture
 def cenario(tmp_path):
     anterior = _execucao(tmp_path, "20261101-0900-antigo")
+    os.utime(anterior, (1_000_000, 1_000_000))
     atual = _execucao(tmp_path, "20261118-1014-atual")
     entregue = tmp_path / "export" / "Resumo X (Claude).html"
     entregue.parent.mkdir()
@@ -89,3 +92,26 @@ def test_cli_informa_o_que_liberou_e_o_erro(cenario, capsys):
     assert main([str(atual)]) == 1 and "uso:" in capsys.readouterr().out
     assert main([str(atual), str(entregue.with_name("nao-existe.html"))]) == 1
     assert "ERRO:" in capsys.readouterr().out
+
+
+def test_atualizacao_nao_publicada_e_a_pasta_do_estudante_dela_ficam(cenario, capsys):
+    anterior, atual, entregue = cenario
+    aberta = _execucao(anterior.parents[1], "20261110-0900-aberta")
+    for trab, publicada in ((anterior, "2026-11-01"), (atual, "2026-11-18"), (aberta, None)):
+        (trab / "atualizacao.json").write_text(json.dumps({"publicada": publicada}), encoding="utf-8")
+        pasta = trab.parent / f"estudante-{trab.name}"
+        pasta.mkdir()
+        (trab / "aluno").mkdir()
+        (trab / "aluno" / "pasta.txt").write_text(str(pasta), encoding="utf-8")
+    assert main([str(atual), str(entregue)]) == 0
+    assert sorted(p.name for p in atual.parent.iterdir()) == sorted([atual.name, aberta.name, f"estudante-{aberta.name}"])
+    assert f"MANTIDA: {aberta}" in capsys.readouterr().out
+    assert main([str(aberta), str(entregue)]) == 1                       # a desta execução ainda não foi publicada
+
+
+def test_execucao_de_outra_conversa_que_acabou_de_comecar_fica(cenario):
+    _, atual, entregue = cenario
+    nova = atual.parent / "20261118-1100-nova"
+    nova.mkdir()
+    limpar(atual, entregue)
+    assert nova.is_dir()

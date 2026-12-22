@@ -17,6 +17,11 @@
               "peso": 3,
               "questoes": ["E2", "E3", "E4"],
               "itens": 3,
+              "itens_lista": [
+                {"q": ["E2"], "texto": "Armadilha — sanção e veto são atos políticos, não de controle"},
+                {"q": ["E3"], "texto": "Armadilha — a certidão não se revoga"},
+                {"q": ["E4"], "texto": "Armadilha — ato que já exauriu os efeitos não se revoga"}
+              ],
               "grupo": 1
             },
             {
@@ -27,6 +32,7 @@
               "peso": 1,
               "questoes": ["E13"],
               "itens": 1,
+              "itens_lista": [{"q": ["E13"], "texto": "Armadilha — termo inicial com efeitos patrimoniais contínuos"}],
               "grupo": 1
             }
           ]

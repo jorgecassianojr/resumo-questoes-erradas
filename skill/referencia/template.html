@@ -103,9 +103,6 @@ a{color:var(--acc)}
 .conteudo h4{font-size:.98rem;margin:1.2rem 0 .35rem}
 .conteudo h4.fechar{color:var(--acc)}
 .conteudo p{margin:.5rem 0}
-.peso{font-size:.72em;letter-spacing:.06em;vertical-align:middle;margin-left:.35rem;color:var(--ink-3);font-weight:600}
-.peso.p3{color:var(--erro)} .peso.p2{color:var(--at)}
-.tag{font-size:.74rem;color:var(--ink-3);font-weight:600;margin:-.5rem 0 .6rem .95rem}
 p.definicao{font-size:1.02rem;padding:.7rem 1rem;border:1px solid var(--acc-bd);background:var(--acc-bg);border-radius:10px;margin:.5rem 0 1rem}
 .bullets{margin:.4rem 0 .9rem;padding-left:1.2rem}
 .bullets li{margin:.3rem 0;padding-left:.15rem}
@@ -195,9 +192,6 @@ mark{background:#fff0a0;color:inherit;border-radius:2px;padding:0 .1em}
 .mapa .n{font-weight:800;color:var(--acc);font-size:.82rem;min-width:2.2rem}
 .mapa b{display:block;font-size:.9rem}
 .mapa small{color:var(--ink-3);font-size:.76rem}
-.arm{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.05rem .4rem;margin-top:.3rem;margin-right:.25rem}
-.arm.e{background:#fbe9e9;color:var(--erro);border:1px solid #ecc4c4}
-.arm.d{background:#fff4dc;color:var(--at);border:1px solid var(--at-bd)}
 
 /* ---------- VÉSPERA DA PROVA (gerada pelo montar.py) ---------- */
 /* numeração contínua: o contador nasce no título da véspera e passa por todas as listas */
@@ -317,7 +311,7 @@ body.essencial .conteudo > .parte-titulo.vespera ~ .tabela-scroll{display:block}
   .checklist li.feito strong{color:inherit}
   .conteudo > .marcado{background:none;box-shadow:none;border-left:3px solid #bbb;padding-left:.4rem}
   .conteudo > .marcado::after{display:none}
-  .matadores,.chip,.arm,.porque,.porque b,.parte-titulo,.erro-card li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .matadores,.chip,.porque,.porque b,.parte-titulo,.erro-card li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit;text-decoration:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -383,7 +377,7 @@ body.essencial .conteudo > .parte-titulo.vespera ~ .tabela-scroll{display:block}
 <main class="conteudo">
 
 <h2 id="mapa">Mapa dos assuntos</h2>
-<p class="definicao">Os assuntos vêm em ordem didática, agrupados por tema. O peso mostra quantos pontos de cada assunto pegaram você: <span class="peso p3">●●●</span> três ou mais, <span class="peso p2">●●</span> dois, <span class="peso">●</span> um.</p>
+<p class="definicao">Os assuntos vêm em ordem didática, agrupados por tema.</p>
 {{MAPA}}
 
 {{ASSUNTOS}}
@@ -572,7 +566,7 @@ body.essencial .conteudo > .parte-titulo.vespera ~ .tabela-scroll{display:block}
 
     function norm(c){ return c.normalize ? c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase() : c.toLowerCase(); }
     function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-    function textoLimpo(el){ var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.peso'), function(x){ x.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
+    function textoLimpo(el){ return el.textContent.replace(/\s+/g,' ').trim(); }
 
     // unidades pesquisáveis: o que vem depois de cada título de parte (fora capa, mapa e os próprios títulos).
     // O escopo de cada unidade é o data-escopo do título de parte anterior ("assuntos" ou "vespera").
@@ -772,16 +766,18 @@ body.essencial .conteudo > .parte-titulo.vespera ~ .tabela-scroll{display:block}
   window.addEventListener('scroll', atualizarAtual, {passive:true}); atualizarAtual();
 
   /* ---------- checklist da véspera ---------- */
-  // todos os itens de todas as listas, na ordem do documento: o progresso é salvo pelo índice do item
+  // o progresso é salvo pelo texto do item: assunto novo no meio ou matador reescrito não troca a marca de lugar
   var itensCl = Array.prototype.slice.call(document.querySelectorAll('.checklist li'));
+  var chaveCl = function(li){ return (li.textContent||'').replace(/\s+/g,' ').trim(); };
   var clStatus = document.getElementById('clStatus');
   var feitos = {}; try{ feitos = JSON.parse(get('checklist')||'{}') || {}; }catch(e){ feitos = {}; }
   var pintar = function(){
     var n = 0;
-    itensCl.forEach(function(li,i){ var f = !!feitos[i]; li.classList.toggle('feito', f); if(f) n++; });
+    itensCl.forEach(function(li){ var f = !!feitos[chaveCl(li)]; li.classList.toggle('feito', f); if(f) n++; });
     clStatus.textContent = n+' de '+itensCl.length+' dominados';
   };
-  itensCl.forEach(function(li,i){ li.addEventListener('click', function(){
+  itensCl.forEach(function(li){ li.addEventListener('click', function(){
+    var i = chaveCl(li);
     if(modoMarcar) return;
     if(window.getSelection && String(window.getSelection()).length>0) return;
     feitos[i] = !feitos[i]; if(!feitos[i]) delete feitos[i];

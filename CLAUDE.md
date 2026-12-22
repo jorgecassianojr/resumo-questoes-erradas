@@ -1,12 +1,12 @@
 # CLAUDE.md — projeto `resumo-questoes-erradas`
 
-Skill do Claude Code que transforma **um export do TEC Concursos** (questões erradas ou, em export separado, com dúvida) num **HTML de revisão consolidado por assunto**: cada bloco vai "do erro à regra" e o documento fecha com a "Véspera da prova" em checklist.
+Skill do Claude Code que mantém o **banco de resumos** do usuário: por disciplina, um resumo de **Erros** e um de **Dúvidas**, em HTML, que melhoram a cada caderno exportado do TEC Concursos. Cada bloco vai "do erro à regra" e o documento fecha com a "Véspera da prova" em checklist.
 
-**A especificação é `docs/2026-10-24-resumo-questoes-erradas-design.md` e ela manda.** Antes de mudar qualquer coisa, leia a seção correspondente. Toda mudança de comportamento ou visual também atualiza o design (e a §13, "Quem decidiu o quê", dizendo se foi pedido do usuário).
+**A especificação é `docs/2026-10-24-resumo-questoes-erradas-design.md`; no que toca ao banco, manda `docs/superpowers/specs/2026-12-22-banco-de-resumos-design.md`** (a §0 da primeira lista o que mudou). Antes de mudar qualquer coisa, leia a seção correspondente. Toda mudança de comportamento ou visual também atualiza o design (e a §13, "Quem decidiu o quê", dizendo se foi pedido do usuário).
 
 ## Estado atual
 
-- Skill pronta e em uso real desde 2026-10-28 (40+ resumos, todos com 0 falhas).
+- Skill em uso real desde 2026-10-28 (40+ resumos avulsos). Desde 2026-12-22, banco definitivo por disciplina, que começou do zero.
 - **Diário de usos e mudanças:** `docs/historico.md`. A cada uso real ou mudança, acrescente uma linha lá (não aqui) e registre os números e achados no design §14. Os usos de 2026-11-26 a 2026-12-12 ainda não estão no §14.
 - **Próximo passo e pendências abertas:** seção "Em aberto" do `docs/historico.md`. Leia antes de começar trabalho novo e atualize-a ao resolver ou achar uma pendência.
 
@@ -14,10 +14,14 @@ Skill do Claude Code que transforma **um export do TEC Concursos** (questões er
 
 | Caminho | O quê |
 |---|---|
+| `00-resumos-finais/` | O banco: `{Disciplina}/{Disciplina} - Erros.html` e `- Dúvidas.html`; `_base` é da skill. Fora do Git. **Só o `banco.py publicar` grava aqui; nunca mexer à mão.** Cópia no Google Drive. |
+| `01-…/` | Cadernos que o usuário põe para entrar no banco (fora do Git, só leitura) |
 | `docs/mockups/*.html` | Modelos visuais aprovados (não sobrescrever sem pedido; modelo novo = arquivo novo) |
 | `docs/sugestoes-extensao.md` | O que no export limita o resumo e o que pedir à extensão. Atualizar a cada uso real. |
 | `skill/` | Fonte da skill (`SKILL.md`, `referencia/`, `scripts/`). **Edite sempre aqui.** |
 | `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas` | Instalação: junção para `skill/` (`mklink /J "C:\Users\Jorge\.claude\skills\resumo-questoes-erradas" "C:\Claude-Code\resumo-questoes-erradas\skill"`) |
+| `skill/banco.json` | Pastas do banco, dos cadernos e da cópia de segurança |
+| `skill/agentes/estudante-resumo.md` | Fonte do agente do estudante (só Read e Write); a Etapa 0.4.2 o instala em `C:\Users\Jorge\.claude\agents\` |
 | `skill/preferencias.json` | Modelo e esforço de cada agente no último resumo; `"conversa"` = herdar |
 | `skill/memoria.json` | Memória entre execuções (defeitos das pastas, decisões do aluno). Commit de tempos em tempos. |
 | `amostras/legado/` e `amostras/ti/` | Cópias de exports reais do usuário. **Não mover nem apagar.** |
@@ -33,7 +37,7 @@ Skill do Claude Code que transforma **um export do TEC Concursos** (questões er
 
 ## Regras do produto que não podem quebrar
 
-1. **Um bloco por assunto** (Modelo A, "Do erro à regra"), nunca questão a questão. **Um resumo por arquivo:** erradas e dúvidas nunca juntas.
+1. **Um bloco por assunto** (Modelo A, "Do erro à regra"), nunca questão a questão. **Um caderno por execução; erros e dúvidas nunca juntos.** Só os assuntos atingidos são reescritos, e o documento não conta erros nem dúvidas.
 2. **Nada de texto corrido:** bullets, tabelas e boxes; nada que não ajude a acertar a questão.
 3. **Marcas de leitura** (design §6.4): `<s class="trocado">` + `<span class="certo">(…)</span>`; negações em vermelho (pelo `montar.py`); exceção com `.excecao`; "Por quê" em azul.
 4. **Sem limite de páginas e qualidade uniforme:** o último bloco tão fundo quanto o primeiro. Arquivo grande = mais agentes em paralelo, nunca agentes escrevendo mais.
@@ -42,7 +46,8 @@ Skill do Claude Code que transforma **um export do TEC Concursos** (questões er
 7. **Impessoal:** sem banca, órgão, ano, número de questão, plataforma, "professor", "gabarito", "enunciado", autores como fonte ou dados pessoais. Única exceção: o anexo "Divergências apontadas" (design §6.7).
 8. **Pastas consultadas são somente leitura** (vault e pasta de leis inclusive).
 9. **Modelo e esforço:** o usuário escolhe os de cada agente no início. "Da conversa" = omitir `model` no `Agent` e passar `effort` com o esforço da conversa. Fora do escolhido, só com nova aprovação.
-10. **Template fixo durante a execução:** agentes escrevem só fragmentos HTML com o vocabulário do `guia-componentes.md`, nunca CSS ou JS.
+10. **O estudante testa o resumo, não a si mesmo:** só o resumo, sem consulta e sem o que já sabe; nada na pasta ou no prompt dele diz onde estão as respostas.
+11. **Template fixo durante a execução:** agentes escrevem só fragmentos HTML com o vocabulário do `guia-componentes.md`, nunca CSS ou JS.
 
 ## Como atualizar o projeto
 

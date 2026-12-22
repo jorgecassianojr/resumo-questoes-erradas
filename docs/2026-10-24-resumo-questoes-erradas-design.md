@@ -7,6 +7,22 @@
 
 ---
 
+## 0. Desde 2026-12-22: banco de resumos
+
+A skill deixou de gerar um resumo por export e passou a manter um **banco definitivo**: por disciplina, um resumo de Erros e um de Dúvidas, que melhoram a cada caderno (pedido do usuário). A especificação dessa mudança é `docs/superpowers/specs/2026-12-22-banco-de-resumos-design.md`; **onde ela e este documento divergirem, ela manda**. O que mudou aqui:
+
+| Seção | Antes | Agora |
+|---|---|---|
+| §4.2, §6.1 | um resumo por export, gravado ao lado dele | um caderno por execução, que entra no resumo indicado pelo usuário, em `00-resumos-finais\{Disciplina}\{Disciplina} - Erros.html` ou `- Dúvidas.html`; erros e dúvidas continuam separados; não há mais modo avulso |
+| §6.2, §6.3 | contador, bolinhas de peso e etiquetas do mapa | o documento não conta erros nem dúvidas; o peso é medida interna; "Não confunda" é obrigatório em todo bloco |
+| §7, Etapa 0 | `questoes.json` direto do export | `banco.py abrir` junta a base e o caderno: novas, reabertas, repetidas e pendentes |
+| §7, Etapa 2 | plano do zero | encaixe no plano existente; `banco.py plano` dá ids permanentes, números e grupos; só os assuntos atingidos são trabalhados |
+| §7, Etapas 3, 4 e 6 | dossiê e bloco do zero | partem do dossiê e do bloco atuais; o redator declara o que retirou (`anterior\saiu-{id}.md`) e o revisor compara (critério 7) |
+| §7, Etapa 5.5 | aluno simulado com palpite e suporte "parcial" | **estudante**: pasta à parte, agente só com Read e Write, trecho citado conferido por script, "o resumo não decide" sem palpite, questões antigas e novas dos assuntos atingidos, um reteste |
+| §7, Etapa 7 | cópia para a pasta do export | `banco.py publicar`: troca de uma vez, 5 versões guardadas, cópia no Google Drive; bloco reprovado mantém o anterior (`reverter`) |
+| §9 | — | `banco.py` (novo); `aluno.py`, `limpar.py`, `conferir.py` e `verificar.py` ajustados |
+
+
 ## 1. Intenção e porquê
 
 O usuário estuda para concurso, a prova está chegando e ele **nunca revisou os erros**. Ele exporta do TEC Concursos o caderno com as questões que errou (e, num export separado, as que acertou com dúvida). A skill transforma esses exports em **um HTML de revisão consolidado por assunto**, focado exatamente no ponto em que ele errou ou hesitou, mais o mínimo de assunto conexo necessário para acertar da próxima vez.
@@ -28,7 +44,7 @@ O problema que ela resolve não é falta de conteúdo: é material que o aluno *
 - Não é livro didático nem aula em texto corrido (isso é o `livro-didatico-erros`).
 - **Não há limite de páginas, nem mínimo nem máximo.** O tamanho sai do conteúdo; o foco é qualidade.
 - Só aceita o export da extensão do usuário (TEC Concursos), em **HTML ou Markdown**. Outras plataformas e PDFs de questões estão fora de escopo.
-- **Nunca junta arquivos.** Cada export gera o seu próprio resumo: um para erros, outro para dúvidas. Juntar faria perder o foco do conteúdo.
+- **Nunca junta erros e dúvidas**, nem dois cadernos na mesma execução. Juntar faria perder o foco do conteúdo.
 - Nunca escreve, altera ou apaga nada nas pastas consultadas.
 
 **Anti-metas** (se acontecer, falhou, mesmo funcionando)
@@ -253,8 +269,8 @@ Quando a lei mudou depois da prova (ex.: Lei 14.230/2021 na improbidade):
 ### 6.1 Arquivo
 
 - **Um HTML só**, qualquer que seja o tamanho, autocontido (CSS e JS inline), funciona offline. Um arquivo único faz busca, % lido e marcador valerem para o material inteiro **[escolha do designer; o usuário pode pedir divisão]**.
-- **Nome:** `Resumo {nome do export sem extensão, intacto} (Claude).html` — um export, um resumo.
-- **Local:** a mesma pasta do export **[escolha do designer]**.
+- **Nome e local** (desde 2026-12-22): `00-resumos-finais\{Disciplina}\{Disciplina} - Erros.html` ou `- Dúvidas.html`.
+- Antes, era `Resumo {nome do export} (Claude).html`, na pasta do export.
 - Sem limite de páginas. O `verificar.py` só **informa** as páginas A4.
 
 ### 6.2 Anatomia do documento (ordem fixa) — ver `docs/mockups/documento-aprovado.html`
@@ -262,7 +278,7 @@ Quando a lei mudou depois da prova (ex.: Lei 14.230/2021 na improbidade):
 1. **Barra superior** (herdada): ☰ sumário, título + subtítulo curto, **% lido**, filete de progresso, **Buscar**, **Ir ao marcador**, **Marcar aqui**, **Só o essencial**, **PDF A4**.
    - **Só o essencial** (pedido do usuário, 2026-11-11; botão e tecla `E`; modelo em `docs/mockups/documento-modo-essencial.html`): esconde, nos blocos, a definição, as tabelas, "Não confunda", "Números que caem" e "Para fechar o assunto", e deixa o título, o cartão, a "Regra que decide", o "Ponto de atenção" e os matadores. O mapa, a véspera e o anexo não mudam. O arquivo continua completo: outro clique mostra tudo. A escolha fica salva por documento, o lugar da leitura é mantido ao trocar, e o marcador, a retomada e a busca voltam ao modo completo quando apontam para um trecho escondido. Com o modo ligado, o PDF A4 imprime só o essencial.
 2. **Capa:** disciplina no alto, título **"Revisão dos Erros"** (erradas) ou **"Revisão das Dúvidas"** (dúvidas) **[escolha do designer]**, subtítulo de uma frase, dois cartões (**Assuntos · N blocos** e **Véspera da prova · N matadores**; com várias disciplinas, um cartão por disciplina + véspera), legenda **"Como ler as marcas"** (uma vez só, aqui) e dicas de atalho. Sem dados do aluno, logo ou banca.
-3. **Mapa dos assuntos:** `p.definicao` explicando a ordem e os pesos; assuntos **agrupados por tema** (rótulo de tema com linha); um cartão por assunto com número, título, peso, resumo de uma linha e etiquetas **"N armadilhas"** (vermelho) / **"N dúvidas"** (âmbar).
+3. **Mapa dos assuntos:** `p.definicao` explicando a ordem; assuntos **agrupados por tema** (rótulo de tema com linha); um cartão por assunto com número, título e resumo de uma linha. Sem pesos nem contagens (pedido do usuário, 2026-12-22).
 4. **Assuntos** (parte verde, "Do erro à regra"): os blocos, agrupados pelos mesmos temas, em ordem didática (do conceito base para os derivados), **não** na ordem do arquivo. Numeração `tema.assunto` (1.1, 1.2, 2.1…).
 5. **Véspera da prova** (parte âmbar): **todos** os bulletpoints matadores de todos os blocos, agrupados por assunto (rótulo "2.1 · título"), numeração contínua, clicáveis para marcar "dominado", progresso salvo, rodapé "X de N dominados" + "Limpar marcações". **Gerada automaticamente pelo `montar.py`** a partir dos `.matadores` de cada bloco, para nunca divergir do conteúdo **[escolha do designer]**.
 6. **Anexo · Divergências apontadas** (parte violeta, só quando há divergência): §6.7.
@@ -276,8 +292,8 @@ Ordem fixa dos componentes:
 
 | # | Componente | HTML (classe) | Conteúdo |
 |---|---|---|---|
-| 1 | Título | `h2 id="a{tema}-{n}"` | "2.1 Título do assunto" + `span.peso` |
-| 2 | Contador | `div.tag` | "3 armadilhas neste assunto" / "2 dúvidas neste assunto" (um resumo é de um tipo só); o `montar.py` reescreve o texto a partir do `itens` do plano e do tipo **[ruling da construção]** |
+| 1 | Título | `h2 id="a{tema}-{n}"` | "2.1 Título do assunto", reescrito pelo `montar.py` a partir do plano |
+| 2 | — | — | Era o contador (`div.tag`), retirado em 2026-12-22 a pedido do usuário |
 | 3 | Definição | `p.definicao` | Uma frase: o que é o assunto |
 | 4 | Onde você errou | `div.erro-card > ol > li` | Um `li` por item (§4.3): etiqueta (`chip erro` "Armadilha", `chip duvida` âmbar "Dúvida" ou `chip regra` roxa "Regra mudou") + afirmação com trecho riscado e correto entre parênteses; abaixo, `p.porque`. Título do cartão: "Onde você errou" (erradas) ou "Onde você hesitou" (dúvidas) **[escolha do designer]**, reescrito pelo `montar.py` a partir do tipo **[ruling da construção]**. Num resumo de erradas os itens são "Armadilha" ou "Regra mudou"; num de dúvidas, "Dúvida" ou "Regra mudou"; o chip do outro tipo no cartão é falha na verificação. |
 | 5 | Regra que decide | `div.box.box-regra` | O critério que resolve as questões do bloco; quando o assunto é lei, o texto **literal verificado** entre aspas, com `<mark>` nas palavras decisivas |
@@ -289,13 +305,13 @@ Ordem fixa dos componentes:
 | 11 | Para fechar o assunto | `h4` + `ul.bullets` | Assuntos conexos **necessários** para acertar, curtos |
 | 12 | ⚡ Bulletpoints matadores | `div.matadores > ul > li` | `<strong>Conceito</strong>: afirmação` em uma linha; só afirmações completas, nunca perguntas |
 
-**Escala pelo peso** **[escolha do designer, aceita pelo usuário]**. Peso = número de itens (armadilhas + dúvidas) do bloco: **●●● = 3 ou mais**, **●● = 2**, **● = 1**.
+**Escala pelo peso** **[escolha do designer, aceita pelo usuário]**. Peso = número de itens (armadilhas + dúvidas) do bloco: **●●● = 3 ou mais**, **●● = 2**, **● = 1**. Desde 2026-12-22 é medida interna: não aparece no documento, e o guia fala em peso 1, 2 e 3.
 
 | Peso | Mínimo obrigatório |
 |---|---|
-| ● | 1–5, pelo menos uma tabela (explicativa ou comparativa), matadores (≥2). Demais só se houver confusão real ou conexo necessário. |
-| ●● | ● + "Não confunda" + "Para fechar o assunto"; matadores ≥3 |
-| ●●● | Todos os componentes 1–7, 10, 11; matadores ≥4 |
+| ● | 1, 3 a 5, pelo menos uma tabela (explicativa ou comparativa), "Não confunda", matadores (≥2) |
+| ●● | ● + "Para fechar o assunto"; matadores ≥3 |
+| ●●● | Todos os componentes 1, 3 a 7, 10, 11; matadores ≥4 |
 
 Os componentes 8 e 9 entram em qualquer peso quando o conteúdo pede.
 
@@ -359,9 +375,9 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 | 3 · Pesquisa | 1 agente por grupo de assuntos, em paralelo | Diagnóstico do grupo + pastas + web | `dossies\{assunto}.md` |
 | 4 · Redação | 1 agente a cada ~5 assuntos, em paralelo | Diagnóstico + comentário das questões + dossiês + guia | `fragmentos\grupo-N.html` |
 | 5 · Montagem | `montar.py` + `verificar.py` | Fragmentos + plano | `resumo.html` + relatório |
-| 5.5 · Aluno simulado | `aluno.py` + 1 agente por prova (até 40 questões), em paralelo | `resumo.html` sem os cartões (`aluno\resumo.md`) + enunciados e alternativas (`aluno\prova-K.md`) | `aluno\falhas.json` |
+| 5.5 · Estudante | `aluno.py` + 1 agente `estudante-resumo` por prova (até 40 questões), em paralelo | na pasta à parte dele: `resumo.md` (temas atingidos, sem os cartões) e `prova-K.md` | `aluno\falhas.json`, `aluno\acertos.json` |
 | 6 · Revisão | 1 revisor a cada ~10 blocos, em paralelo | HTML + questões com o comentário + diagnóstico + dossiês + bloco de referência + falhas do aluno simulado dos blocos do lote | `revisao\lote-N.md` |
-| 7 · Entrega | Orquestrador | — | HTML na pasta do export + mensagem |
+| 7 · Publicação e entrega | Orquestrador + `banco.py publicar` | `resumo.html` verificado | resumo e base do banco, cópia no Drive + mensagem |
 
 ### Etapa 0 — Preparar
 1. Descobrir modelo e esforço da conversa e ler a escolha do último resumo em `preferencias.json` (§11).
@@ -400,7 +416,9 @@ Diagrama aprovado: `docs/mockups/orquestracao-aprovada.html`. Um **orquestrador*
 ### Etapa 5 — Montagem e verificação (scripts) — §9
 O orquestrador **abre e olha** os screenshots antes de seguir.
 
-### Etapa 5.5 — Aluno simulado (paralelo)
+### Etapa 5.5 — Aluno simulado, hoje "estudante" (paralelo)
+**Reescrita em 2026-12-22:** vale a §8 da especificação do banco; o texto abaixo registra o desenho original.
+
 Pedido do usuário, 2026-12-12 (§13); desenho em `docs/superpowers/specs/2026-12-12-aluno-simulado-e-conferir-design.md`. Roda depois de a Etapa 5 dar `0 falha(s)` e antes da revisão, em todo resumo, qualquer que seja o tamanho **[escolha do Claude]** (no export pequeno custa uma chamada barata). As questões do export já são a prova: um agente lê o resumo **sem os cartões** (sem os itens do erro) e as resolve às cegas. Se ele não decide a questão pela regra, pelas tabelas, pelo "Não confunda" e pelos matadores, o bloco ensina o item e não a regra: é um bloco raso. Antes nada media isso: o revisor julgava a profundidade comparando com o bloco de referência e quase nunca reprovava (0 ou 1 reprovação por resumo).
 1. **Prova** (`aluno.py preparar`). Grava `aluno\resumo.md`, as provas `aluno\prova-K.md`, `aluno\provas.json` (os ids de cada prova, que o `corrigir` lê) e `aluno\fora.json`, e apaga as provas, as respostas e as falhas de uma preparação anterior.
    - `resumo.md`: o `resumo.html` montado, só com os blocos de assunto, cada um aberto pelo id e pelo título (`[a2-1] 2.1 …`), com os títulos de tema. Fica de fora: o `div.erro-card` inteiro, qualquer outro `s.trocado` (fica o `.certo`, sem os parênteses), `div.tag` e o peso (tirados da página inteira, estejam onde estiverem), capa, mapa, sumário, Véspera da prova e o anexo "Divergências apontadas" (que nomeia as questões). Tabelas viram linhas legíveis (lista ou parágrafo dentro da célula vira `x; y`); comentário HTML é pulado; `<sup>` vira `^x` ou `^(…)`, `<sub>` vira `_x` ou `_(…)` e `<br>` vira espaço **[ruling da construção]**. Sem teto e sem repartir por tema (repartir diria ao aluno onde procurar, e a medição perderia o sentido); o `preparar` imprime as linhas e os caracteres, e o prompt manda ler em fatias, guardando as faixas lidas.
@@ -424,7 +442,7 @@ Pedido do usuário, 2026-12-12 (§13); desenho em `docs/superpowers/specs/2026-1
 - Depois das rodadas, o orquestrador faz uma passada **entre blocos**: informação repetida em vários blocos (fica no de maior impacto) e contradições.
 
 ### Etapa 7 — Entrega
-- Copiar `resumo.html` para a pasta do export com o nome da §6.1.
+- `banco.py publicar` (§0; antes, cópia para a pasta do export).
 - **Limpeza (pedido do usuário, 2026-11-18):** depois da entrega e da memória, o `limpar.py` apaga os diretórios de trabalho das execuções anteriores e, no desta, o que não serve para ajustar ou remontar o resumo (§9). Até então o diretório de trabalho ficava em `%TEMP%`, para depuração, e a pasta chegou a 45 execuções e 287 MB.
 - Mensagem curta: assuntos e temas; nº de itens por tipo; páginas A4 medidas (informativo); agentes usados por etapa com modelo · esforço (inclusive o aluno simulado); o que o revisor apontou e foi corrigido; o aluno simulado (questões na prova, certas com suporte, falhas e o que o revisor fez delas: buracos corrigidos, erros do aluno e esperados; prova desistida como pendência); pendências; alertas de gabarito tratados; divergências apontadas (quantas, por tipo; a lista está no anexo); o que no export limitou o diagnóstico, com a sugestão para a extensão (registrada em `docs/sugestoes-extensao.md`); lembrete de que busca (`/`), marcador (`M`), retomada e checklist funcionam no arquivo aberto no navegador (não em janela anônima) e que **PDF A4** imprime paginado.
 
@@ -509,8 +527,8 @@ Export (ou as partes de um export Markdown) → `questoes.json` (§4.1, §8). Ig
 2. **Checa cobertura:** todo id de `questoes.json` aparece num `data-q`. Falha se faltar.
 3. Insere títulos de parte (por disciplina, se várias) e de tema; ordena os blocos conforme o plano.
 4. Aplica `.neg` automaticamente (§6.4).
-5. Reescreve, em cada bloco, o contador (`div.tag`, a partir do `itens` e do tipo) e o título do cartão (`.erro-card > .t`, a partir do tipo) **[ruling da construção]**.
-6. Gera capa, mapa (com etiquetas de armadilhas/dúvidas), sumário lateral por tema e a **Véspera da prova** a partir dos `.matadores`. A barra superior (`MARCA_SUB`) mostra "{disciplina(s)} · {config.marca_sub}" **[ruling da construção]**.
+5. Reescreve, em cada bloco, o número e o título do `h2` (a partir do plano) e o título do cartão (`.erro-card > .t`, a partir do tipo) **[ruling da construção]**.
+6. Gera capa, mapa, sumário lateral por tema e a **Véspera da prova** a partir dos `.matadores`. A barra superior (`MARCA_SUB`) mostra "{disciplina(s)} · {config.marca_sub}" **[ruling da construção]**.
 7. Remove `data-q`. Preenche o template. Falha se sobrar placeholder.
 8. Com `divergencias.json` (opcional), gera o anexo "Divergências apontadas" (§6.7) e o link dele no sumário; item sem algum campo ou com assunto fora do plano é erro.
 
@@ -534,6 +552,9 @@ Pedido do usuário (2026-12-12; Etapa 5.5, §7). Dois subcomandos: `preparar <DI
 ### `gerar_prompt.py`
 Pedido do usuário (2026-11-12), depois de um uso real em que o orquestrador gerou os prompts por script. `python gerar_prompt.py <Agente> <DIR_TRABALHO> <DIR_SKILL> <N> [CAMPO=valor | CAMPO=@arquivo]…` copia o bloco de quatro crases da seção `## Agente: <Agente>` de `prompts-agentes.md`, troca os campos entre chaves, grava `prompts\<agente>-<N>.txt` no diretório de trabalho e imprime a ordem de uma linha que vai no `prompt` do `Agent`. Preenche sozinho `DIR_TRABALHO`, `DIR_SKILL`, `N`, `TIPO` (do `questoes.json`), `IDS_DO_LOTE` (do `entrada\lote-N.json`), `ASSUNTOS_DO_GRUPO` (do `plano.md`), `PASTAS` e `LEIS` (as pastas fixas que existem), `REPROVACAO` ("nenhuma (primeira redação)") e `RODADA` ("1"); `BLOCOS_DO_LOTE` e `BLOCO_REFERENCIA` são sempre passados. Campo que sobrar sem valor é `ERRO:` (saída 1). Motivo: a cópia sai idêntica por construção e o orquestrador deixa de redigitar cerca de 20 prompts de 9 a 14 mil caracteres por resumo; no uso de 2026-11-12 a qualidade foi igual à dos usos anteriores (0 falhas, 0 reprovações). Desde 2026-12-12 também gera o prompt do "Aluno simulado" (campos `DIR_TRABALHO`, `DIR_SKILL`, `N`) e preenche `FALHAS_DO_ALUNO` do revisor a partir de `aluno\falhas.json` e de `BLOCOS_DO_LOTE` (`nenhuma` sem falhas; `nenhuma (o aluno simulado não rodou)` sem o arquivo). Os campos sem valor são procurados no bloco antes da troca, e a troca é uma passada só: o valor inserido (texto do aluno com `${HOME}` ou `{{NOME}}`) nunca é lido de novo como campo. Testes em `testes/test_gerar_prompt.py`.
 
+### `banco.py`
+Pedido do usuário (2026-12-22). O banco de resumos: `listar`, `abrir`, `plano`, `notas`, `reverter` e `publicar` (o cabeçalho do arquivo descreve cada um; pastas em `banco.json`; `--config` troca as pastas nos testes). Nada em `00-resumos-finais` muda antes do `publicar`.
+
 ### `limpar.py`
 Pedido do usuário (2026-11-18): "após cada criação de resumo limpar tudo o que não for mais necessário para as próximas sessões (arquivos criados, exemplos etc) e que não interfiram no projeto nem na qualidade das saídas". `python limpar.py <DIR_TRABALHO> <arquivo final entregue>` só age dentro de `%TEMP%\resumo-questoes-erradas`: apaga inteiros os diretórios das execuções anteriores e, no desta, tudo menos `questoes.json`, `config.json`, `plano.json`, `plano.md`, `divergencias.json`, `resumo.html`, `fragmentos`, `diagnostico`, `revisao` e `dossies\*.md` (o que permite um ajuste pedido depois da entrega; a execução seguinte apaga). Recusa (`ERRO:`, saída 1) se o resumo entregue não existe, se ele está dentro do diretório de trabalho ou se a pasta não é um diretório de trabalho da skill. Escolha do orquestrador: manter o mínimo da última execução em vez de apagar tudo, para o pedido de mudança que chega logo depois da entrega. A pasta `aluno\` não está na lista do que fica e sai na limpeza (confirmado em teste, desde 2026-12-12).
 
@@ -552,6 +573,7 @@ Pedido do usuário (2026-11-18): "após cada criação de resumo limpar tudo o q
 4. Bloco **abaixo do mínimo do peso** ou visivelmente mais raso que o bloco de referência, inclusive quando deixa de fora o que o comentário das questões ensina, ou o que o dossiê sugere nos "Acréscimos para o bloco" e em "Das pastas" (vault, pastas, web), e ajuda a acertar (desde 2026-11-11; o que cabe em uma ou duas frases é ajuste).
 5. **Texto corrido** ou conteúdo desnecessário em escala (padrão, não ocorrência isolada).
 6. **Buraco revelado pelo aluno simulado** (desde 2026-12-12): questão que o aluno, lendo o resumo sem os cartões, não decidiu ou errou, e cuja regra decisiva não está no bloco fora do cartão. O revisor recebe as falhas em `{FALHAS_DO_ALUNO}` e dá o veredito de cada uma (buraco, erro do aluno, esperado) na seção `## ALUNO SIMULADO`; falha do aluno nunca reprova sozinha, e o que cabe em uma ou duas frases é ajuste. Na ME basta o bloco permitir achar a alternativa certa (§7, Etapa 5.5).
+7. **Conteúdo útil do bloco anterior que sumiu sem justificativa** (desde 2026-12-22, só em bloco melhorado).
 
 **Ajuste** (o orquestrador corrige):
 - Termo proibido; exceção sem `.excecao`; "Por quê" ausente ou longo; matador que é pergunta ou tem mais de uma linha; tabela comparativa com menos de 3 linhas; informação repetida entre blocos; preâmbulo; conexo que não ajuda a acertar a questão; "Ponto de atenção" faltando onde houve alerta de gabarito.
@@ -638,6 +660,9 @@ O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de 
 - **Regra fora do cartão no prompt de redação (pedido do usuário, 2026-12-12):** sugestão da revisão final do aluno simulado, aprovada pelo usuário: o prompt de redação diz que a regra que resolve cada questão aparece também fora do cartão (regra que decide, tabela, "Não confunda" ou matador), porque o resumo é testado lido sem os cartões; na múltipla escolha, a regra deixa achar a alternativa certa; o texto do bloco não menciona o teste.
 - **Resumo de passagem e subagente enxuto (pedido do usuário, 2026-12-17):** "quando eu estiver usando essa skill e os créditos forem acabar ou o limite da sessão for encerrar [...] faça um handoff [...] para os subagentes saberem de onde precisam recomeçar" (§7). A troca do `general-purpose` pelo `subagente-enxuto` já estava na cópia de trabalho e foi registrada no mesmo dia; a linha `Retomada:` acrescentada ao prompt gerado é a única exceção à cópia literal.
 - **Leitor do schema 2 (2026-10-29):** (1) os campos que já existiam mantêm fonte e significado: `disciplina` e `assunto_tec` são a matéria e a **folha** do assunto nos dois formatos (no `.md` v2, o último trecho de `assunto`), e `resposta_aluno`/`resposta_origem` seguem das etiquetas (nas erradas, o erro marcado); a ficha traz a **última** resolução e entra só nos campos novos. (2) Nomes dos campos novos: `resposta_ultima`, `historico`, `assunto_caminho`, `comentario_situacao` e, internamente, `imagens_arquivo`. (3) Imagem salva que não está ao lado do `.md` → `AVISO:` no stderr, fica fora de `imagens_locais` e não vira `imagens_remotas` (não há URL). (4) `historico` fora dos formatos conhecidos e `tec-export-schema` diferente de 2 falham com mensagem clara, como a etiqueta desconhecida. (5) `reincidente` = `erros >= 2`.
+- **Banco de resumos (pedido do usuário, 2026-12-22).** Dele: um resumo de Erros e um de Dúvidas por disciplina, melhorados a cada caderno; ele indica em qual cada caderno entra; começar do zero; não contabilizar erros ou dúvidas; foco no que o assunto cobrou e no que pode confundir; reescrever só os assuntos atingidos (opção recomendada por mim, aceita); subagente estudante no Sonnet, esforço médio, que usa só o resumo, sem trapacear, sem consulta externa e sem o que já sabe ("não é ele que está sendo testado, é o conteúdo do resumo"). Aprovado por ele no desenho: cópia de segurança em `00.3-Banco de Resumos (cópia)`, no Drive.
+- **Rulings da construção do banco (2026-12-22; nenhum foi pedido do usuário):** (1) ids de questão e de assunto permanentes, nunca reaproveitados; (2) a questão reaparece só se o gabarito mudou ou o aluno errou ou hesitou de novo; (3) bloco intacto idêntico, com retoque limitado a uma ou duas frases (`--retocado`); (4) o `publicar` exige o laudo do `verificar.py` com o hash do `resumo.html`; (5) o prompt do estudante fica na pasta dele e não cita o diretório de trabalho; (6) resposta certa com trecho que não existe no resumo conta como falha; (7) pasta dos cadernos renomeada é achada pelo prefixo `01-`, se houver uma só; (8) no anexo, a questão é citada só pelo número do TEC.
+- **Correções da revisão independente do banco (2026-12-22; nenhuma foi pedido do usuário):** (1) pasta de disciplina renomeada para a `abrir` e vira pergunta (`PASTA RENOMEADA`), em vez de recomeçar do zero; (2) o `plano` recusa o que faz um assunto do resumo sumir ou mudar de tema, e dois assuntos com o mesmo título; mudar o `resumo` do assunto o torna atingido; (3) o trecho do estudante tem pelo menos 4 palavras (2 por pedaço), com os pedaços na ordem e no mesmo bloco: antes, "de" era aceito; (4) questão reaberta que está em dois assuntos volta nos dois ou em nenhum; (5) a figura baixada pelo diagnóstico acompanha a questão pendente; a ficha dela é atualizada quando a questão reaparece igual; (6) a publicação que caiu antes de anotar é reconhecida na repetição, e versão antiga presa por outro programa não derruba a publicação já feita; (7) a limpeza poupa a execução com menos de um dia que ainda não abriu a atualização.
 
 ## 14. Riscos e pontos em aberto
 
@@ -924,3 +949,8 @@ O plano é mostrado e a execução segue, sem pausa de aprovação. Comandos de 
   - **Imagens e provas fora da nota:** quantas questões saem da prova por imagem sem origem, por contagem de imagens que não casa ou por `regra_mudou`; se o HTML legado com imagem remota (prova com a questão, sem a imagem) gera falha falsa.
   - **ME na prova:** vem com as alternativas que o export traz (em geral duas: a certa e a mais marcada errada; decisão do aluno de 2026-11-11); ver se duas alternativas deixam a prova fácil demais (ME com menos de duas fica fora).
   - **`conferir.py --todos` na 4.2:** se o orquestrador o roda de fato (nos usos de Economia, CASP e AFO a conferência não foi rodada por ele).
+- **Ensaio do banco (2026-12-22): 2 cadernos de 3 questões C/E de Direito Administrativo, tirados da amostra de 14 (HTML legado), em banco e cópia temporários; agentes no Sonnet, por economia.** Caderno A: 2 assuntos novos, 6 páginas. Caderno B: 1 questão repetida (reconhecida e deixada de fora), 1 que melhorou um bloco e 1 que criou assunto; 9 páginas. `verificar.py` com 0 falhas e 0 avisos nas duas; 0 reprovações; 3 ajustes do revisor em cada uma.
+  - **Bloco intacto:** idêntico byte a byte depois da segunda publicação, só com o número novo (1.2 → 1.3) na montagem. Versão anterior guardada e cópia igual ao banco.
+  - **Bloco melhorado:** saiu como um texto só; o redator tirou do bloco antigo um exemplo que contradizia a regra nova (a certidão como ato administrativo) e registrou o motivo em `saiu-a1-1.md`.
+  - **Estudante:** 3 de 3 e 4 de 4, com todos os trechos conferidos; 22 a 24 mil tokens e cerca de 15 segundos por prova. **Contraprova:** com um resumo sem as regras de duas das quatro questões, ele respondeu "o resumo não decide" exatamente nas duas. É amostra pequena; não houve falha real, então o caminho da falha ao reteste só foi testado pelo pytest.
+  - **Fontes:** os portais do STF e do STJ recusaram o `baixar_texto.py` (403 e verificação anti-robô); súmulas e temas entraram em paráfrase, sem aspas.

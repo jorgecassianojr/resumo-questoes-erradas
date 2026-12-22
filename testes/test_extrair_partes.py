@@ -12,7 +12,6 @@ from pathlib import Path
 import pytest
 
 from extrair_tec import preparar
-from montar import nome_arquivo_final
 
 SCRIPT = Path(__file__).resolve().parent.parent / "skill" / "scripts" / "extrair_tec.py"
 TEC_IDS = [str(9000101 + i) for i in range(6)]
@@ -42,11 +41,6 @@ def test_partes_juntas_viram_um_export_na_ordem_das_partes(partes):
     assert export["arquivo"] == f"{partes['base']}.md"
     assert export["partes"] == [p.name for p in partes["partes"]] and export["partes_faltando"] == []
     assert export["titulo"] == partes["base"]  # o título do frontmatter é o título base, sem " — parte i de n"
-
-
-def test_nome_do_resumo_de_um_export_em_partes(partes):
-    export = preparar(partes["partes"])["export"]
-    assert nome_arquivo_final(export) == f"Resumo {partes['base']} (Claude).html"
 
 
 def test_cli_junta_as_partes(partes, tmp_path):

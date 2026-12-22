@@ -7,6 +7,7 @@ busca, marcador, retomada, checklist, impressão, rede e console. Grava em `<pas
 telas de 375, 820 e 1440 px, as telas de perto (`perto-*.png`) e o `resumo.pdf` (A4); a contagem de páginas só informa.
 Saída: linhas `FALHA: …`, `AVISO: …` e `OK: …`, e por fim `RESULTADO: …`. Código 1 se houver falha.
 """
+import hashlib
 import json
 import os
 import re
@@ -284,8 +285,10 @@ def gravar_tela(sessao: Sessao, pasta: Path, largura: int, altura: int, paginas:
 
 
 def bloco_para_olhar(plano: dict) -> str | None:
-    """Id do bloco das telas de perto: o primeiro de peso 3; sem nenhum, o de mais itens."""
+    """Id do bloco das telas de perto, entre os escritos nesta atualização (grupo diferente de 0), se houver: o
+    primeiro de peso 3; sem nenhum, o de mais itens."""
     assuntos = [a for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]]
+    assuntos = [a for a in assuntos if a.get("grupo") != 0] or assuntos
     if not assuntos:
         return None
     return next((a["id"] for a in assuntos if a["peso"] == 3), max(assuntos, key=lambda a: a["itens"])["id"])
@@ -370,14 +373,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         texto = html.read_text(encoding="utf-8")
         plano = json.loads(caminho_plano.read_text(encoding="utf-8"))
-        relatorio = checar(texto, plano)
+        config = caminho_plano.with_name("config.json")
+        tipo = json.loads(config.read_text(encoding="utf-8"))["tipo"] if config.is_file() else None
+        relatorio = checar(texto, plano, tipo)
         pasta = html.parent / "_verif"
         pasta.mkdir(exist_ok=True)
     except (ValueError, OSError) as erro:  # JSON ilegível é ValueError
         print(f"ERRO: {erro}", file=sys.stderr)
         return 1
     except KeyError as erro:
-        print(f"ERRO: campo ausente em plano.json: {erro}", file=sys.stderr)
+        print(f"ERRO: campo ausente em plano.json ou config.json: {erro}", file=sys.stderr)
         return 1
 
     relato = Relato()
@@ -390,6 +395,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as erro:  # navegador que não abre: reprova com o motivo em vez de sumir com o relatório
         relato.falha(f"navegador — {type(erro).__name__}: {_primeira_linha(erro)}")
         paginas = 0
+    # o banco.py só publica o resumo.html que passou por aqui
+    (pasta / "resultado.json").write_text(json.dumps(
+        {"sha256": hashlib.sha256(html.read_bytes()).hexdigest(), "falhas": relato.falhas}), encoding="utf-8")
     print(f"RESULTADO: {relato.falhas} falha(s), {relato.avisos} aviso(s), {paginas} página(s) A4")
     return 1 if relato.falhas else 0
 

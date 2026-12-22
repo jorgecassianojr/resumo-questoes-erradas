@@ -36,7 +36,7 @@ TERMOS_DE_AVISO = ("comentário",)
 PREAMBULOS = ("como vimos", "é importante ressaltar", "vale destacar", "cabe lembrar", "vale lembrar")
 
 MINIMOS_POR_PESO = {
-    1: {"definicao": 1, "erro_card": 1, "box_regra": 1, "tabelas": 1, "matadores": 2},
+    1: {"definicao": 1, "erro_card": 1, "box_regra": 1, "tabelas": 1, "box_nc": 1, "matadores": 2},
     2: {"definicao": 1, "erro_card": 1, "box_regra": 1, "tabelas": 1, "box_nc": 1, "fechar": 1, "matadores": 3},
     3: {"definicao": 1, "erro_card": 1, "box_regra": 1, "tab_exp": 1, "tab_comp": 1, "box_nc": 1, "fechar": 1, "matadores": 4},
 }
@@ -57,7 +57,7 @@ _SELETORES_DO_BLOCO = {
     "matadores": ".matadores > ul > li",
 }
 # elementos que o JS do marcador e a busca esperam como filhos diretos de main.conteudo
-_SELETOR_CONTEUDO = ("h2, h4, .tag, .definicao, .erro-card, .box, .tabela-scroll, .matadores, .bullets, "
+_SELETOR_CONTEUDO = ("h2, h4, .definicao, .erro-card, .box, .tabela-scroll, .matadores, .bullets, "
                      ".parte-titulo, .tema-titulo, .vgrupo, .checklist, .mapa, .mapa-tema")
 # aninhados por natureza (ul.bullets dentro de box, por exemplo): ficam fora dessa conferência
 _CONTEINERES = {"box", "matadores", "erro-card", "tabela-scroll", "mapa"}
@@ -336,6 +336,11 @@ def _falhas_do_cartao(bid: str, frag: BeautifulSoup, itens: int) -> list[str]:
     return falhas
 
 
+def _falhas_de_contagem(bid: str, frag: BeautifulSoup) -> list[str]:
+    """O documento não conta erros nem dúvidas (pedido do usuário, 2026-12-22)."""
+    return [f"{bid}: {_nome(el)} no bloco: o resumo não mostra contagem nem peso" for el in frag.select("div.tag, span.peso, span.arm")]
+
+
 def _falhas_de_trocado(bid: str, frag: BeautifulSoup) -> list[str]:
     """Todo `s.trocado` é seguido, só com espaço no meio, de `span.certo`."""
     falhas = []
@@ -356,14 +361,6 @@ def _falhas_de_matadores(bid: str, frag: BeautifulSoup) -> list[str]:
 # chip que não pode aparecer no cartão de cada tipo de resumo (guia-componentes.md, seção 2)
 _CHIP_DO_OUTRO_TIPO = {"erradas": "duvida", "duvidas": "erro"}
 _NOME_DO_TIPO = {"erradas": "erradas", "duvidas": "dúvidas"}
-_TIPO_PELA_ETIQUETA_DO_MAPA = {"e": "erradas", "d": "duvidas"}
-
-
-def _tipo_do_documento(sopa: BeautifulSoup) -> str | None:
-    """O tipo do resumo montado, pelas etiquetas do mapa (`span.arm.e` / `span.arm.d`, do config.json)."""
-    achados = {_TIPO_PELA_ETIQUETA_DO_MAPA[c] for arm in sopa.select(".mapa span.arm")
-               for c in arm.get("class", []) if c in _TIPO_PELA_ETIQUETA_DO_MAPA}
-    return achados.pop() if len(achados) == 1 else None
 
 
 def _falhas_de_chips(bid: str, frag: BeautifulSoup, tipo: str | None) -> list[str]:
@@ -446,15 +443,13 @@ def _avisos_de_densidade(medidas: list[tuple[str, int, int]]) -> list[str]:
 # --- ponto de entrada -----------------------------------------------------------------------------------------
 
 def checar(html: str, plano: dict, tipo: str | None = None) -> Relatorio:
-    """`tipo` ("erradas" | "duvidas") vem do config.json; sem ele, sai do mapa do resumo montado (num
-    fragmento solto, sem mapa nem tipo, os chips do cartão não são conferidos)."""
+    """`tipo` ("erradas" | "duvidas") vem do config.json; sem ele, os chips do cartão não são conferidos."""
     if tipo is not None and tipo not in _CHIP_DO_OUTRO_TIPO:
         raise ValueError(f'tipo deve ser "erradas" ou "duvidas", veio {tipo!r}')
     sopa = BeautifulSoup(html, "html.parser")
     conteudo = sopa.select_one("main.conteudo")
     if conteudo is None:
         return Relatorio(falhas=["main.conteudo ausente: o HTML não segue o template"])
-    tipo = tipo or _tipo_do_documento(sopa)
     assuntos = _assuntos(plano)
     regioes = _regioes(conteudo)
     capa = sopa.select_one(".capa")
@@ -473,7 +468,7 @@ def checar(html: str, plano: dict, tipo: str | None = None) -> Relatorio:
     for bid, frag in _blocos(regioes, assuntos).items():
         itens = assuntos[bid]["itens"]
         relatorio.falhas += [*_falhas_de_minimos(bid, frag, itens), *_falhas_do_cartao(bid, frag, itens),
-                             *_falhas_de_trocado(bid, frag), *_falhas_de_matadores(bid, frag),
+                             *_falhas_de_contagem(bid, frag), *_falhas_de_trocado(bid, frag), *_falhas_de_matadores(bid, frag),
                              *_falhas_de_chips(bid, frag, tipo), *_falhas_de_marcacao(bid, frag)]
         relatorio.avisos += [*_avisos_do_bloco(bid, frag), *_avisos_de_regra_mudou(bid, frag)]
         medidas.append((bid, _comprimento(frag), itens))

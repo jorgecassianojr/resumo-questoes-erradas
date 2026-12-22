@@ -4,7 +4,8 @@
 
 Confere `fragmentos\\grupo-N.html` contra o `plano.json` (h2 do plano, itens = plano, mínimos do peso, termos
 proibidos, "Por quê", riscado → correto, chips do tipo do `config.json`, matador sem "?") e, em cima disso:
-o `data-q` de toda questão do grupo, nenhum `data-q` de fora dele e nenhum `span.neg` escrito à mão.
+o `data-q` de toda questão do grupo, nenhum `data-q` de fora dele, nenhum `span.neg` escrito à mão e,
+nos blocos melhorados (os que têm `anterior\\{id}.html`), a lista do que saiu (`anterior\\saiu-{id}.md`).
 
 Imprime `FALHA: …` e `AVISO: …` e fecha com `N falha(s), M aviso(s)`. Com `--todos`, confere cada
 `fragmentos\\grupo-*.html` em ordem numérica (`grupo N:` antes das linhas), acusa o grupo do plano sem fragmento
@@ -38,6 +39,9 @@ def conferir_grupo(trab: Path, dir_skill: Path, grupo: int) -> tuple[list[str], 
     falhas += [f"{q}: questão do grupo sem data-q" for q in sorted(previstas - citadas)]
     falhas += [f"{q}: data-q de questão de fora do grupo" for q in sorted(citadas - previstas)]
     falhas += ["span.neg escrito à mão (a montagem marca a negação)"] if 'class="neg"' in fragmento else []
+    falhas += [f"{a['id']}: bloco melhorado sem anterior\\saiu-{a['id']}.md (o que saiu do bloco e por quê)"
+               for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]
+               if (trab / "anterior" / f"{a['id']}.html").is_file() and not (trab / "anterior" / f"saiu-{a['id']}.md").is_file()]
     return falhas, list(relatorio.avisos)
 
 
@@ -52,7 +56,8 @@ def _grupos_dos_fragmentos(trab: Path) -> list[int]:
 
 def _grupos_do_plano(trab: Path) -> set[int]:
     plano = json.loads((trab / "plano.json").read_text(encoding="utf-8"))
-    return {a["grupo"] for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]}
+    # grupo 0: assunto intacto, que vem da base do banco e não tem fragmento de redator
+    return {a["grupo"] for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]} - {0}
 
 
 def main(argv: list[str] | None = None) -> int:

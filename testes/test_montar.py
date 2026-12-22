@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 from montar import (
     MontagemError, aplicar_negacao, checar_cobertura, coletar_matadores, main, montar,
-    nome_arquivo_final, remover_data_q, render_assuntos, render_capa_cartoes, render_divergencias,
+    remover_data_q, render_assuntos, render_capa_cartoes, render_divergencias,
     render_mapa, render_toc, render_vespera, separar_blocos,
 )
 
@@ -58,8 +58,7 @@ def _bloco_minimo(assunto, ids_questoes, n_matadores):
     matadores = "".join(
         f'<li><strong>Conceito {i}</strong>: afirmação do {assunto["id"]}.</li>' for i in range(n_matadores))
     return (
-        f'<h2 id="{assunto["id"]}">{assunto["num"]} {assunto["titulo"]} <span class="peso p3">●●●</span></h2>\n'
-        f'<div class="tag">{len(ids_questoes)} armadilhas neste assunto</div>\n'
+        f'<h2 id="{assunto["id"]}">{assunto["num"]} {assunto["titulo"]}</h2>\n'
         f'<p class="definicao">Definição do {assunto["id"]}.</p>\n'
         f'<div class="erro-card"><div class="t">Onde você errou</div><ol>{itens}</ol></div>\n'
         f'<div class="matadores"><div class="t">⚡ Bulletpoints matadores</div><ul>{matadores}</ul></div>\n')
@@ -223,7 +222,7 @@ def test_montar_exemplo(trabalho_exemplo, dir_skill):
     vesp = html[html.index('id="parte-vespera"'):]
     frag = (trabalho_exemplo / "fragmentos/grupo-1.html").read_text(encoding="utf-8")
     assert vesp.count("<li") == sum(len(v) for v in coletar_matadores(separar_blocos(frag)).values())
-    assert 'class="neg"' in html and "3 armadilhas" in html and "Revisão dos Erros" in html
+    assert 'class="neg"' in html and "Revisão dos Erros" in html
 
 
 def test_montar_grava_resumo_html_na_pasta_de_trabalho(trabalho_exemplo, dir_skill):
@@ -236,10 +235,6 @@ def test_montar_duvidas_usa_rotulos_de_duvida(trabalho_exemplo, dir_skill):
     c.update(tipo="duvidas", titulo="Revisão das Dúvidas")
     (trabalho_exemplo / "config.json").write_text(json.dumps(c), encoding="utf-8")
     html = montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
-    assert "3 dúvidas" in html and "3 armadilhas" not in html
-    sopa = _sopa(html)
-    assert [e.get_text() for e in sopa.select(".mapa .arm.d")] == ["3 dúvidas", "1 dúvida"]
-    assert not sopa.select(".mapa .arm.e")
     assert "Da dúvida à regra" in html and "hesitou" in html
 
 
@@ -347,9 +342,20 @@ def test_vespera_vem_dos_matadores_ja_com_negacao(trabalho_exemplo, dir_skill):
         "2.2 · Prazo para anular: cinco anos e o primeiro pagamento"]
 
 
-def test_contador_do_bloco_segue_o_plano_e_o_tipo(trabalho_exemplo, dir_skill):
+def test_numero_e_titulo_do_bloco_vem_do_plano(trabalho_exemplo, dir_skill):
+    # entrou um tema antes: o bloco intacto muda de número sem ser reescrito
+    plano = _json(trabalho_exemplo / "plano.json")
+    plano["disciplinas"][0]["temas"][0]["assuntos"][0].update(num="7.1", titulo="Título <novo>")
+    _gravar_json(trabalho_exemplo / "plano.json", plano)
     sopa = _sopa(montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8"))
-    assert [t.get_text() for t in sopa.select("div.tag")] == ["3 armadilhas neste assunto", "1 armadilha neste assunto"]
+    assert sopa.select_one("h2#a2-1").get_text() == "7.1 Título <novo>"
+
+
+def test_documento_nao_conta_erros_nem_mostra_peso(trabalho_exemplo, dir_skill):
+    sopa = _sopa(montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8"))
+    assert not sopa.select(".tag, .peso, .arm")
+    texto = sopa.select_one("body").get_text(" ")
+    assert "●" not in texto and "3 armadilhas" not in texto and "neste assunto" not in texto
 
 
 def test_titulo_do_cartao_segue_o_tipo(trabalho_exemplo, dir_skill):
@@ -465,24 +471,20 @@ def test_textos_do_config_e_do_plano_entram_com_escape(trabalho_exemplo, dir_ski
 
 # --- funções de render, isoladas --------------------------------------------------------------
 
-def test_render_mapa_agrupa_por_tema_com_peso_e_etiqueta(plano_exemplo, config_exemplo):
-    h = render_mapa(plano_exemplo, config_exemplo)
+def test_render_mapa_agrupa_por_tema(plano_exemplo):
+    h = render_mapa(plano_exemplo)
     assert '<div class="mapa-tema">Atos administrativos</div>' in h and '<div class="mapa cor-1">' in h
-    assert ('<a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga '
-            '<span class="peso p3">●●●</span></b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small><br>'
-            '<span class="arm e">3 armadilhas</span></span></a>') in h
-    assert '<span class="peso">●</span></b>' in h and '<span class="arm e">1 armadilha</span>' in h
+    assert ('<a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga</b>'
+            '<small>Ato propriamente dito, ato político e atos irrevogáveis.</small></span></a>') in h
     assert "mapa-disciplina" not in h
 
 
-def test_render_mapa_peso_dois_e_varias_disciplinas(plano_exemplo, config_exemplo):
+def test_render_mapa_varias_disciplinas(plano_exemplo):
     plano = json.loads(json.dumps(plano_exemplo))
-    plano["disciplinas"][0]["temas"][0]["assuntos"][1]["itens"] = 2
     segunda = json.loads(json.dumps(plano["disciplinas"][0]))
     segunda.update(nome="Direito Constitucional", cor=2)
     plano["disciplinas"].append(segunda)
-    h = render_mapa(plano, config_exemplo)
-    assert '<span class="peso p2">●●</span>' in h and '<span class="arm e">2 armadilhas</span>' in h
+    h = render_mapa(plano)
     assert '<div class="mapa-disciplina cor-2">Direito Constitucional</div>' in h and '<div class="mapa cor-2">' in h
 
 
@@ -586,15 +588,7 @@ def test_cli_conta_as_divergencias(trabalho_exemplo, dir_skill, capsys):
     assert capsys.readouterr().out.strip().endswith("| 8 matadores | 2 divergências")
 
 
-# --- nome do arquivo e linha de comando -------------------------------------------------------------
-
-def test_nome_arquivo_final_preserva_nome_do_export():
-    ex = {"arquivo": "Revisão Erradas TI - DES 01_ 01_07_2026 a 23_10_2026(Caderno filtrado + comentários).md"}
-    assert nome_arquivo_final(ex) == "Resumo Revisão Erradas TI - DES 01_ 01_07_2026 a 23_10_2026(Caderno filtrado + comentários) (Claude).html"
-
-
-def test_nome_arquivo_final_de_export_html():
-    assert nome_arquivo_final({"arquivo": "Revisão Dúvidas x.v2.html"}) == "Resumo Revisão Dúvidas x.v2 (Claude).html"
+# --- linha de comando -------------------------------------------------------------
 
 
 def test_cli_imprime_resumo_da_montagem(trabalho_exemplo, dir_skill, capsys):
