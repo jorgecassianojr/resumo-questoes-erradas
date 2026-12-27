@@ -6,8 +6,8 @@ Skill do Claude Code que mantém o **banco de resumos** do usuário: por discipl
 
 ## Estado atual
 
-- Skill em uso real desde 2026-10-28 (40+ resumos avulsos). Desde 2026-12-22, banco definitivo por disciplina, que começou do zero.
-- **Diário de usos e mudanças:** `docs/historico.md`. A cada uso real ou mudança, acrescente uma linha lá (não aqui) e registre os números e achados no design §14. Os usos de 2026-11-26 a 2026-12-12 ainda não estão no §14.
+- Skill em uso real. O banco por disciplina começou do zero: os resumos avulsos não estão nele.
+- **Diário de usos e mudanças:** `docs/historico.md`. A cada uso real ou mudança, acrescente uma linha lá (não aqui) e registre os números e achados no design §14.
 - **Próximo passo e pendências abertas:** seção "Em aberto" do `docs/historico.md`. Leia antes de começar trabalho novo e atualize-a ao resolver ou achar uma pendência.
 
 ## Onde está cada coisa
@@ -34,7 +34,7 @@ Skill do Claude Code que mantém o **banco de resumos** do usuário: por discipl
 **Referências externas (somente leitura):**
 - Vault Obsidian: `D:\Google Drive\03-Inteligência Artificial (IA)\Obsidian - Material Concursos`.
 - Pasta de leis: `D:\Google Drive\03-Inteligência Artificial (IA)\04-Leis Seca` (`.md` preferidos, depois PDF).
-- Skills de origem: `livro-didatico-erros` (`C:\Users\Jorge\.claude\skills\livro-didatico-erros\`) e `resumo-material-pdf` (em `C:\Users\Jorge\.claude\skills\synced\…\resumo-material-pdf\`, escrita para o claude.ai: os caminhos `/home/claude` e `/mnt/user-data` não existem aqui).
+- Skill de origem: `livro-didatico-erros` (`C:\Users\Jorge\.claude\skills\livro-didatico-erros\`).
 
 ## Regras do produto que não podem quebrar
 
@@ -62,7 +62,7 @@ Skill do Claude Code que mantém o **banco de resumos** do usuário: por discipl
 | Formato do export mudou | `scripts/extrair_tec.py` + regenerar `amostras/` + teste com o export novo + design §4.1 |
 | Pastas fixas | Só `skill/pastas-fixas.json` |
 
-**Teste obrigatório após qualquer mudança:** `python -m pytest testes -q` sem falhas (inclui os testes `lento`, no Chromium; o da extensão é pulado sem `node`). Mudança de comportamento: rodar a skill completa sobre `amostras/` (no mínimo a amostra de 14 questões), `verificar.py` sem FALHAS e **olhar** os screenshots em `_verif/`. Mudança de escala: testar também com um export grande. Tamanhos de lote e limiares são estimativas: o aprendido vai para o design §14.
+**Testes, na medida da mudança:** troca de texto ou rótulo pede só o teste afetado (nos textos da skill e neste arquivo, `testes/test_skill_docs.py`). Mudança de comportamento ou de várias partes pede `python -m pytest testes -q` sem falhas (inclui os testes `lento`, no Chromium; o da extensão é pulado sem `node`). Mudança de comportamento pede ainda rodar a skill completa sobre `amostras/` (no mínimo a amostra de 14 questões), `verificar.py` sem FALHAS e **olhar** os screenshots em `_verif/`. Mudança de escala: testar também com um export grande. Tamanhos de lote e limiares são estimativas: o aprendido vai para o design §14.
 
 ## Convenções
 

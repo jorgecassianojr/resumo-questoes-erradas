@@ -59,7 +59,7 @@ O foco continua sendo o erro ou a dúvida: ensinar o que o assunto cobrou, a reg
       dossies\{id}.md     a pesquisa de cada assunto
       blocos\{id}.html    o bloco de cada assunto, como o redator escreveu
       imagens\            as imagens de questões que a prova do estudante usa
-01-cadernos-erros-duvidas-tec\            ← o usuário põe os exports aqui
+01-…\                                     ← o usuário põe os exports aqui (hoje `01-questoes\`)
 ```
 
 - `_base` é o que torna o banco possível: hoje esse material fica numa pasta temporária que a execução seguinte apaga. **[proposta]**
