@@ -34,7 +34,7 @@ A ordem é fixa. Os componentes 7 e 8 só entram quando o conteúdo pede; o que 
 ### 1 · Título
 
 ```html
-<h2 id="a2-1">2.1 Ato administrativo: o que é, o que não é e o que não se revoga</h2>
+<h2 id="a2-1">2.1 Atos Administrativos: o que é, o que não é e o que não se revoga</h2>
 ```
 
 - Número e título exatamente como no plano (`num` e `titulo`).
@@ -241,10 +241,10 @@ Com várias disciplinas, o `<b>` de cada cartão traz o nome da disciplina no lu
 **Mapa** (por tema, na ordem do plano):
 
 ```html
-<div class="mapa-tema">Atos administrativos</div>
+<div class="mapa-tema">Atos Administrativos</div>
 <div class="mapa cor-1">
-  <a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga</b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small></span></a>
-  <a href="#a2-2"><span class="n">2.2</span><span><b>Prazo para anular: cinco anos e o primeiro pagamento</b><small>Decadência de cinco anos e o termo inicial nos efeitos contínuos.</small></span></a>
+  <a href="#a2-1"><span class="n">2.1</span><span><b>Atos Administrativos: o que é, o que não é e o que não se revoga</b><small>Ato propriamente dito, ato político e atos irrevogáveis.</small></span></a>
+  <a href="#a2-2"><span class="n">2.2</span><span><b>Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento</b><small>Decadência de cinco anos e o termo inicial nos efeitos contínuos.</small></span></a>
 </div>
 ```
 
@@ -255,10 +255,10 @@ Com várias disciplinas, o `<b>` de cada cartão traz o nome da disciplina no lu
 ```html
 <div class="toc-grupo cor-1">
   <div class="parte">Assuntos</div>
-  <div class="toc-tema">2 · Atos administrativos</div>
+  <div class="toc-tema">2 · Atos Administrativos</div>
   <ul>
-    <li><a href="#a2-1">2.1 Ato administrativo: o que é, o que não é e o que não se revoga</a></li>
-    <li><a href="#a2-2">2.2 Prazo para anular: cinco anos e o primeiro pagamento</a></li>
+    <li><a href="#a2-1">2.1 Atos Administrativos: o que é, o que não é e o que não se revoga</a></li>
+    <li><a href="#a2-2">2.2 Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento</a></li>
   </ul>
 </div>
 <div class="toc-grupo vespera">
@@ -273,7 +273,7 @@ Com várias disciplinas, um grupo por disciplina, com o nome dela no `div.parte`
 
 ```html
 <div class="parte-titulo cor-1" id="parte-d1" data-escopo="assuntos"><span class="num">Assuntos</span><span class="nome">Do erro à regra</span><span class="desc">Os 2 blocos, cada um do ponto em que você errou até a regra que decide a questão.</span></div>
-<div class="tema-titulo" id="tema-2"><span class="num">2</span> Atos administrativos</div>
+<div class="tema-titulo" id="tema-2"><span class="num">2</span> Atos Administrativos</div>
 <h2 id="a2-1">…</h2>
 ```
 
@@ -283,11 +283,11 @@ Com várias disciplinas, `span.num` traz o nome da disciplina. Nas dúvidas, o n
 
 ```html
 <div class="parte-titulo vespera" id="parte-vespera" data-escopo="vespera"><span class="num">Fechamento</span><span class="nome">Véspera da prova</span><span class="desc">Todos os matadores, agrupados por assunto. Clique para marcar o que você já domina; o progresso fica salvo.</span></div>
-<div class="vgrupo">2.1 · Ato administrativo: o que é, o que não é e o que não se revoga</div>
+<div class="vgrupo">2.1 · Atos Administrativos: o que é, o que não é e o que não se revoga</div>
 <ul class="checklist">
   <li><strong>Sanção e veto</strong>: atos políticos, <span class="neg">nunca</span> atos administrativos de controle.</li>
 </ul>
-<div class="vgrupo">2.2 · Prazo para anular: cinco anos e o primeiro pagamento</div>
+<div class="vgrupo">2.2 · Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento</div>
 <ul class="checklist">
   <li><strong>Decadência</strong>: cinco anos para anular ato que favoreceu o destinatário, <span class="excecao">salvo comprovada má-fé</span>.</li>
 </ul>
@@ -299,7 +299,7 @@ O template numera os itens de 1 a N sem reiniciar entre os grupos, salva o progr
 
 ```html
 <div class="parte-titulo anexo" id="parte-divergencias" data-escopo="anexo"><span class="num">Anexo</span><span class="nome">Divergências apontadas</span><span class="desc">Onde o seu material ou a explicação de uma questão diz algo diferente da fonte. Vale sempre o que os blocos ensinam; corrija o material por esta lista.</span></div>
-<div class="vgrupo">2.2 · Prazo para anular: cinco anos e o primeiro pagamento</div>
+<div class="vgrupo">2.2 · Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento</div>
 <div class="tabela-scroll">
 <table class="tab tab-div">
   <thead><tr><th>Onde</th><th>O que diz</th><th>O que vale</th><th>Fonte</th></tr></thead>

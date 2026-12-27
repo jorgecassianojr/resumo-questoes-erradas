@@ -1,6 +1,7 @@
 """Testes do `banco.py`: abrir, planejar, reverter e publicar, sempre num banco temporário."""
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from datetime import datetime, timedelta
@@ -37,8 +38,8 @@ def item(*ids, texto="o ponto"):
     return {"q": list(ids), "texto": texto}
 
 
-def assunto(titulo, *itens, id=None):
-    return {"id": id, "titulo": titulo, "resumo": f"Resumo de {titulo}.", "itens_lista": list(itens)}
+def assunto(titulo, *itens, id=None, tec="fora da árvore: teste"):
+    return {"id": id, "tec": tec, "titulo": titulo, "resumo": f"Resumo de {titulo}.", "itens_lista": list(itens)}
 
 
 def bloco(a, marca=""):
@@ -241,6 +242,74 @@ def test_grupos_respeitam_os_limites(bc):
     plano = bc.planejar(trab, ("Atos", [assunto(f"A{q['id']}", item(q["id"])) for q in qs]))
     assert [a["grupo"] for a in b.assuntos_do(plano)] == [1] * 5 + [2] * 5 + [3] * 2
     assert len(ler(trab / "diagnostico" / "grupo-1.json")) == 5
+
+
+# --- nomes da árvore do TEC ----------------------------------------------------------------------------------
+
+ATOS = "Direito Administrativo (Doutrina e Leis Federais) › Atos Administrativos"
+DESFAZIMENTO = f"{ATOS} › Desfazimento do Ato Administrativo (Anulação, Revogação, Cassação, Caducidade, Contraposição)"
+
+
+def _planejar_um(bc, tema, titulo, tec):
+    trab, _ = bc.abrir([questao(1)])
+    bc.diagnosticar(trab)
+    return bc.planejar(trab, (tema, [assunto(titulo, item("E1"), tec=tec)]))
+
+
+@pytest.mark.parametrize("titulo, tec", [
+    ("Desfazimento do Ato Administrativo", DESFAZIMENTO),                                 # sem o que está entre parênteses
+    (DESFAZIMENTO.rpartition(" › ")[2], DESFAZIMENTO),                                    # nome inteiro
+    ("Desfazimento do Ato Administrativo: prazo de cinco anos", DESFAZIMENTO),            # com o recorte do bloco
+    ("Atos Administrativos: o que não se revoga", ATOS),                                  # nível de cima, para o que cruza vários
+    ("Nome livre", "fora da árvore: assunto que o site não tem")])
+def test_nome_do_tec_aceito(bc, titulo, tec):
+    assert b.assuntos_do(_planejar_um(bc, "Atos Administrativos", titulo, tec))[0]["tec"] == tec
+
+
+@pytest.mark.parametrize("tema, titulo, tec, erro", [
+    ("Atos Administrativos", "Revogação", "", "sem tec"),
+    ("Atos Administrativos", "Revogação", "fora da árvore: ", "diga qual é o assunto"),
+    ("Atos Administrativos", "Revogação", f"{ATOS} › Desfazimento do Ato", "não está na árvore do TEC; parecidos: " + DESFAZIMENTO.replace("(", r"\(").replace(")", r"\)")),
+    ("Atos Administrativos", "Revogação", ATOS.split(" › ")[0], "não está na árvore do TEC"),
+    ("Atos administrativos", "Desfazimento do Ato Administrativo", DESFAZIMENTO, 'o tema "Atos administrativos" não é um nível do caminho'),
+    ("Atos Administrativos", "Prazo para anular", DESFAZIMENTO, "o título começa pelo nome do assunto no TEC"),
+    ("Atos Administrativos", "Desfazimento do Ato Administrativo e mais", DESFAZIMENTO, "o título começa pelo nome"),
+    ("Atos Administrativos", "Tópicos Mesclados de Atos Administrativos", f"{ATOS} › Tópicos Mesclados de Atos Administrativos", "nó genérico")])
+def test_nome_do_tec_recusado(bc, tema, titulo, tec, erro):
+    with pytest.raises(b.BancoError, match=erro):
+        _planejar_um(bc, tema, titulo, tec)
+
+
+def test_titulo_de_lei_aceita_so_o_numero(bc):
+    lei = next(c for c in b.caminhos_do_tec() if c.endswith("Lei Estadual nº 6.555/2004 - IPVA (AL)"))
+    _planejar_um(bc, lei.split(" › ")[1], "Lei Estadual nº 6.555/2004: base de cálculo", lei)
+
+
+def test_assunto_ja_publicado_nao_trava_se_o_site_mudar_o_nome(com_resumo):
+    """A árvore é atualizada de tempos em tempos; o assunto que já está no resumo fica como está."""
+    base = ler(com_resumo.base / "plano.json")
+    for a in b.assuntos_do(base):
+        a["tec"] = f"{ATOS} › Nome que o site já trocou"
+    gravar(com_resumo.base / "plano.json", base)
+    trab, _ = com_resumo.abrir([questao(4)])
+    com_resumo.diagnosticar(trab)
+    com_resumo.planejar(trab, ("Atos", [*velhos(com_resumo), assunto("Outro", item("E4"))]))
+
+
+def test_arvore_e_mapa_das_disciplinas():
+    """Todo arquivo da árvore é lido, e todo ramo citado no mapa existe no arquivo citado antes dele."""
+    caminhos = b.caminhos_do_tec()
+    materias = {c.split(" › ")[0] for c in caminhos}
+    arquivos = [f for f in b.ARVORE.glob("*.md") if f.name != "README.md"]
+    assert len(arquivos) == len(materias) >= 44 and len(caminhos) > 6500
+    mapa = (b.ARVORE / "README.md").read_text(encoding="utf-8")
+    linhas = [l for l in mapa.splitlines() if l.startswith("| ") and "](" in l]
+    assert len(linhas) == 25
+    for linha in linhas:
+        for arquivo, ramos in re.findall(r"\]\(([\w-]+\.md)\)([^\[]*)", linha):
+            materia = (b.ARVORE / arquivo).read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+            for ramo in re.findall(r"`([^`]+)`", ramos):
+                assert f"{materia} › {ramo}" in caminhos, (linha.split("|")[1], ramo)
 
 
 # --- segunda atualização -------------------------------------------------------------------------------------

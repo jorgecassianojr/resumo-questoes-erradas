@@ -28,7 +28,7 @@ import sys
 import tempfile
 import unicodedata
 from datetime import datetime
-from difflib import SequenceMatcher
+from difflib import SequenceMatcher, get_close_matches
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -49,6 +49,8 @@ MAX_ITENS_POR_GRUPO = 15
 VERSOES_GUARDADAS = 5
 SEMELHANCA_DO_RETOQUE = 0.9
 IMAGENS = "entrada/imagens"
+ARVORE = DIR_SKILL / "referencia" / "arvore-tec"
+FORA_DA_ARVORE = "fora da árvore:"
 
 
 class BancoError(Exception):
@@ -355,6 +357,58 @@ def _plano_da_base(trab: Path) -> dict:
     return _ler(arquivo) if arquivo.is_file() else {"disciplinas": []}
 
 
+def caminhos_do_tec() -> set[str]:
+    """Todos os caminhos "Matéria › … › assunto" da árvore do TEC (`referencia/arvore-tec/`)."""
+    caminhos = set()
+    for arquivo in ARVORE.glob("*.md"):
+        pilha = []
+        for linha in arquivo.read_text(encoding="utf-8").splitlines() if arquivo.name != "README.md" else ():
+            if linha.startswith("# "):
+                pilha = [linha[2:]]
+            elif no := re.match(r"( *)- (.+) \(\d+\)$", linha):
+                pilha = [*pilha[:len(no[1]) // 2 + 1], no[2]]
+                caminhos.add(" › ".join(pilha))
+    return caminhos
+
+
+def _parecidos(caminho: str, caminhos: set[str]) -> str:
+    """Até três caminhos da mesma matéria (se ela existe) com nome de assunto parecido, para a mensagem de erro."""
+    folha = lambda c: c.rpartition(" › ")[2]
+    candidatos = sorted(c for c in caminhos if c.startswith(caminho.split(" › ")[0] + " › ")) or sorted(caminhos)
+    achados = [c for c in candidatos if folha(caminho).lower() in folha(c).lower()]
+    nomes = [] if achados else get_close_matches(folha(caminho), {folha(c) for c in candidatos}, 3)
+    return "; ".join((achados or [c for c in candidatos if folha(c) in nomes])[:3])
+
+
+def _problemas_de_nome(plano: dict, da_base: dict) -> list[str]:
+    """Tema e título com os nomes do TEC. O assunto que já está no resumo com o mesmo título não é cobrado de novo:
+    o site pode ter mudado o nome depois."""
+    antes = {a["id"]: (a.get("tec"), a["titulo"]) for a in assuntos_do(da_base)}
+    caminhos, problemas = caminhos_do_tec(), []
+    for tema, a in ((t, a) for d in plano["disciplinas"] for t in d["temas"] for a in t["assuntos"]):
+        rotulo, tec, titulo = a.get("id") or a.get("titulo", "?"), str(a.get("tec") or "").strip(), str(a.get("titulo") or "").strip()
+        if a.get("id") in antes and antes[a["id"]] == (a.get("tec"), a.get("titulo")):
+            continue
+        if not tec:
+            problemas.append(f"{rotulo}: sem tec (o caminho do assunto na árvore do TEC)")
+        elif tec.startswith(FORA_DA_ARVORE):
+            problemas += [] if tec.removeprefix(FORA_DA_ARVORE).strip() else [f'{rotulo}: "{FORA_DA_ARVORE}": diga qual é o assunto']
+        elif tec not in caminhos:
+            problemas.append(f'{rotulo}: "{tec}" não está na árvore do TEC; parecidos: {_parecidos(tec, caminhos) or "nenhum"}')
+        else:
+            _, *niveis = tec.split(" › ")
+            nome = niveis[-1]
+            aceitos = {nome, re.sub(r"\s*\([^()]*\)", "", nome), nome.split(" - ")[0]}
+            if re.match(r"sem classificação|(tópicos|questões|temas|assuntos) mesclad", nome, re.IGNORECASE):
+                problemas.append(f'{rotulo}: "{nome}" é nó genérico; use o assunto que o conteúdo indica ou o nível de cima')
+            if tema["nome"] not in niveis:
+                problemas.append(f'{rotulo}: o tema "{tema["nome"]}" não é um nível do caminho do TEC: {" › ".join(niveis)}')
+            if titulo and not any(titulo == n or titulo.startswith(f"{n}: ") for n in aceitos):
+                problemas.append(f'{rotulo}: o título começa pelo nome do assunto no TEC ("{min(aceitos, key=len)}"), '
+                                 'com ": " antes do recorte, se houver')
+    return problemas
+
+
 def _numerar(plano: dict, usados: set[str]) -> None:
     """Números visíveis pela ordem do documento; id só para o assunto que ainda não tem, sem reaproveitar nenhum."""
     num_tema = 0
@@ -456,6 +510,7 @@ def conferir_plano(trab: Path) -> dict:
     diagnosticos, anterior = _diagnosticos(trab), {a["id"]: a for a in assuntos_do(_plano_da_base(trab))}
     problemas = _problemas_do_plano(plano, questoes, diagnosticos, config)
     problemas += _mudancas_proibidas(plano, _plano_da_base(trab))
+    problemas += _problemas_de_nome(plano, _plano_da_base(trab))
     if problemas:
         raise BancoError("\n".join(problemas))
     _numerar(plano, set(atualizacao["registro"]["ids_de_assunto"]))

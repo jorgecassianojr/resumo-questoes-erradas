@@ -253,9 +253,10 @@ for d in ler(trab / "plano.json")["disciplinas"]:
     for t in d["temas"]:
         print(f'{d["nome"]} › {t["num"]} {t["nome"]}')
         for x in t["assuntos"]:
-            print(f'  {x["id"]} | {x["num"]} {x["titulo"]}')
+            print(f'  {x["id"]} | {x["num"]} {x["titulo"]} | {x["tec"]}')
             for item in x["itens_lista"]:
                 print(f'      {" ".join(item["q"])} — {item["texto"]}')
+questoes = {q["id"]: q for q in ler(trab / "questoes.json")["questoes"]}
 registros = {r["id"]: r for f in [trab / "diagnostico" / "base.json", *sorted((trab / "diagnostico").glob("lote-*.json"))] for r in ler(f)}
 motivos = {r["id"]: r["motivo"] for r in a["reabertas"]}
 encaixar = [*a["diagnosticar"], *(i for i in a["retomadas"] if i not in a["diagnosticar"])]
@@ -264,21 +265,30 @@ print("sem diagnóstico:", [i for i in a["diagnosticar"] if i not in feitos] or 
 for r in sorted((registros[i] for i in encaixar if i in registros), key=lambda r: (r["disciplina"], r["tema"], r["assunto"])):
     alerta = (r.get("alerta_gabarito") or {}).get("tipo", "")
     print(f'{r["id"]} | {r["tema"]} › {r["assunto"]} | {len(r["itens"])} ({"/".join(i["tipo"] for i in r["itens"])}) | {r["ponto_cobrado"]} | {alerta} {r.get("observacoes", "")} {motivos.get(r["id"], "")}')
+    q = questoes[r["id"]]
+    print("    TEC:", q.get("assunto_caminho") or f'{q["disciplina"]} › … › {q["assunto_tec"]}')
 EOF
 ```
 
 **2.2 Encaixe.** Cada questão entra num assunto que já existe ou cria um novo, no tema certo e na **ordem didática** (do conceito base para os derivados). O mesmo assunto nunca aparece em dois lugares, ainda que o caderno o chame de outro nome. Várias matérias: cada uma é uma parte. Não renomeie, não reordene os itens nem mexa em assunto que não recebeu questão: qualquer mudança nele o torna "atingido". Assunto que já está no resumo não sai, não se junta a outro e não muda de tema (o comando 2.5 recusa).
+
+**Nomes do TEC** (regra do usuário: o mapa do resumo fala a língua do site). Todo assunto leva em `tec` o caminho dele na árvore, copiado sem mudar nada:
+- O ponto de partida é a linha `TEC:` do comando 2.1. Caminho com `…` (export sem ficha), assunto que não bate com o que a questão cobrou de verdade, ou nó genérico ("Tópicos Mesclados", "Questões Mescladas", "Sem Classificação"): ache o nó certo em `referencia/arvore-tec/README.md` (o mapa de cada disciplina para os arquivos da árvore) e no arquivo da matéria. Vale o conteúdo, não a etiqueta.
+- **Tema:** o nome exato de um nível desse caminho, normalmente o primeiro abaixo da matéria (`Atos Administrativos`). Desça um nível quando o primeiro for grande demais para um tema só (o Estado, na legislação estadual; a lei complementar, na Reforma Tributária).
+- **Título do assunto:** o nome do nó, inteiro ou sem o que vem entre parênteses; em lei, basta o número. Se o mesmo nó der mais de um bloco, ou se o bloco pegar só uma parte dele, acrescente o recorte: `Desfazimento do Ato Administrativo: prazo de cinco anos`. Bloco que cruza vários nós fica no nível de cima.
+- A árvore dá o nome, não o tamanho do bloco: continue juntando o que se estuda junto e dividindo o que passa de 8 itens. Assunto que o site não tem: `"tec": "fora da árvore: <assunto>"`, com tema e título livres.
 
 **2.3 Um item por confusão, não por questão.** Questão que pega o mesmo ponto de um item que já existe entra nele (`"q": ["E3", "E21"]`), sem item novo; é o que evita que o bloco inche. Só vira item novo a confusão nova. Mais de 8 itens distintos num assunto: divida em dois (a parte principal fica com o id; a outra entra com `"id": null`). Questão reaberta fica no item dela, ajustado se o erro agora é outro.
 
 **2.4 Grave** o encaixe em `{DIR_TRABALHO}\plano.json` (por script seu, num `.py`, quando forem muitas mudanças) e, em `config.json`, o `marca_sub`: três palavras-chave do resumo separadas por ` · `. No plano, você só cuida disto; ids, números, contagens, cor e grupos quem põe é o comando:
 
 ```json
-{"doc_id": "…como está…", "disciplinas": [{"nome": "Direito Administrativo", "temas": [{"nome": "Atos administrativos", "assuntos": [
-  {"id": "a1-1", "titulo": "…como está…", "resumo": "Uma linha.", "itens_lista": [
+{"doc_id": "…como está…", "disciplinas": [{"nome": "Direito Administrativo", "temas": [{"nome": "Atos Administrativos", "assuntos": [
+  {"id": "a1-1", "tec": "…como está…", "titulo": "…como está…", "resumo": "Uma linha.", "itens_lista": [
     {"q": ["E2", "E16"], "texto": "Armadilha — sanção e veto são atos políticos, não de controle"},
     {"q": ["E17"], "texto": "Armadilha — a certidão não se revoga"}]},
-  {"id": null, "titulo": "Prazo para anular: cinco anos e o primeiro pagamento", "resumo": "Uma linha.", "itens_lista": [
+  {"id": null, "tec": "Direito Administrativo (Doutrina e Leis Federais) › Atos Administrativos › Desfazimento do Ato Administrativo (Anulação, Revogação, Cassação, Caducidade, Contraposição)",
+   "titulo": "Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento", "resumo": "Uma linha.", "itens_lista": [
     {"q": ["E18"], "texto": "Armadilha — termo inicial com efeitos patrimoniais contínuos"}]}]}]}]}
 ```
 
@@ -288,7 +298,7 @@ EOF
 python "{DIR_SKILL}\scripts\banco.py" plano "{DIR_TRABALHO}"
 ```
 
-Confere que toda questão está em algum item e tem diagnóstico, dá os ids permanentes e os números, descobre os assuntos **atingidos** e os reparte em grupos (até 5 assuntos e ~15 itens; assunto intacto fica no grupo 0). Grava `plano.json`, `plano.md` (o que os agentes leem), `diagnostico\grupo-N.json`, `entrada\grupo-N.json`, `anterior\{id}.html` (o bloco atual de cada assunto a melhorar) e `fragmentos\intacto-{id}.html`. `ERRO:` lista os problemas: corrija e rode de novo. Rode-o outra vez sempre que mexer no plano.
+Confere que toda questão está em algum item e tem diagnóstico e que tema e título seguem a árvore do TEC, dá os ids permanentes e os números, descobre os assuntos **atingidos** e os reparte em grupos (até 5 assuntos e ~15 itens; assunto intacto fica no grupo 0). Grava `plano.json`, `plano.md` (o que os agentes leem), `diagnostico\grupo-N.json`, `entrada\grupo-N.json`, `anterior\{id}.html` (o bloco atual de cada assunto a melhorar) e `fragmentos\intacto-{id}.html`. `ERRO:` lista os problemas: corrija e rode de novo. Rode-o outra vez sempre que mexer no plano.
 
 **2.6 Mostre o plano** ao usuário: os assuntos novos e os que vão melhorar (com o que entra em cada um), quantos ficam intactos, os alertas de gabarito ("Regra mudou": o que mudou, e que o resumo ensina a regra atual), as lacunas (questão sem comentário, imagem que não abriu) e a estimativa de agentes, e **siga direto para a Etapa 3**, sem esperar aprovação. Pedido de mudança que chegar depois: ajuste o plano, rode o 2.5 de novo e refaça só os agentes dos assuntos afetados.
 

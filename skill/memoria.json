@@ -164,8 +164,8 @@
     {
       "onde": "Obsidian · TI/Fase de preparação de dados no CRISP-DM.md",
       "diz": "a preparação consome de 50% a 80% do esforço do projeto (outras notas do vault dizem 50% a 70%)",
-      "vale": "o guia não fixa percentual; o seguro é dizer que a preparação costuma ser a fase mais trabalhosa",
-      "fonte": "conhecimento consolidado",
+      "vale": "o guia do fabricante traz a estimativa de 50% a 70% do tempo e do esforço; é estimativa, não percentual fixado pelo método",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), cap. 4 (visão geral)",
       "visto_em": "2026-11-12"
     },
     {
@@ -3247,6 +3247,384 @@
       "vale": "o STF restabeleceu a legitimidade ativa concorrente do Ministério Público e da pessoa jurídica interessada (inconstitucionalidade parcial sem redução de texto)",
       "fonte": "STF, ADIs 7042 e 7043 (conhecimento consolidado)",
       "visto_em": "2026-12-12"
+    },
+    {
+      "onde": "Obsidian · TI/Modelagem lógica de dados.md",
+      "diz": "o critério que separa lógico de físico é mudar ou não o significado dos dados",
+      "vale": "o critério resolve o índice, mas não a constraint (CHECK, UNIQUE), que muda o que o banco aceita e a própria nota põe no físico; ela é física por ser objeto declarado no SGBD",
+      "fonte": "documentação do Oracle, Data Warehousing Guide, projeto físico (restrições de integridade entre as estruturas físicas)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelagem lógica de dados e aspectos técnicos.md",
+      "diz": "conceitual, lógico e físico são os três níveis da arquitetura ANSI/SPARC",
+      "vale": "os níveis da ANSI/SPARC são externo, conceitual e interno; conceitual, lógico e físico são as fases do projeto",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelagem lógica de dados e aspectos técnicos.md",
+      "diz": "na tabela, \"tabelas\" só aparece como foco da modelagem física, e a lógica é \"independente de SGBD\" sem ressalva",
+      "vale": "tabelas e colunas já estão no modelo lógico, que independe do produto, mas depende do tipo de SGBD (relacional, por exemplo)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelagem lógica de dados e aspectos técnicos.md",
+      "diz": "restrições de integridade são do modelo lógico, com refinamento no físico",
+      "vale": "é classificação em uso, mas a cobrada põe as constraints no modelo físico; a nota precisa dessa ressalva",
+      "fonte": "documentação do Oracle, Data Warehousing Guide, projeto físico",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelo de entidade e relacionamento em banco de dados.md",
+      "diz": "a frase \"estrutura lógica geral do banco de dados\" é de Elmasri e Navathe",
+      "vale": "a definição é de Silberschatz, Korth e Sudarshan (Sistema de Banco de Dados); o conteúdo da nota está certo, só a autoria está trocada",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Data Modeling Cardinality Basics.md",
+      "diz": "a linha dupla é da \"notação original de Chen\", sem ressalva",
+      "vale": "a linha dupla não está no artigo original, que usa linhas simples com 1, N e M; ela veio da notação adotada depois nos livros, embora a posição cobrada a aceite como original",
+      "fonte": "artigo original do modelo entidade-relacionamento, seção 3.1, figuras 10 e 11",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Cardinalidade vs Participação ER Model.md",
+      "diz": "\"Total = 1..N (obrigatória); parcial = 0..N (opcional)\"",
+      "vale": "a participação só fixa o mínimo; total é mínimo 1 e parcial é mínimo 0, com qualquer máximo, como (1,1) e (0,1)",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Integridade referencial e exclusão em cascata em banco de dados.md",
+      "diz": "as ações referenciais do padrão SQL são três (CASCADE, SET NULL e RESTRICT/NO ACTION)",
+      "vale": "são cinco, com SET DEFAULT, e NO ACTION e RESTRICT são ações distintas",
+      "fonte": "documentação do PostgreSQL, seção 5.5.5 (Foreign Keys)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Restrição de unicidade em SGBD relacional.md",
+      "diz": "lista a chave estrangeira entre as \"três restrições de unicidade principais\"",
+      "vale": "de unicidade são só PRIMARY KEY e UNIQUE; a chave estrangeira é de integridade referencial e pode repetir valores, como a própria nota diz adiante",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Entidade fraca no modelo entidade-relacionamento.md",
+      "diz": "\"chave primária inclui chave de outra entidade\" aponta para entidade fraca, \"sem hesitar\"",
+      "vale": "a tabela associativa também tem chaves de outras entidades na chave primária; a marca da fraca é somar um identificador próprio (chave parcial) à chave da forte",
+      "fonte": "conhecimento consolidado (mapeamento de entidade fraca e de relacionamento N:M)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Cardinalidade 1n entre Gestor e Gasto.md",
+      "diz": "entidade associativa só é criada quando a relação é N:N",
+      "vale": "ela é exigida só no N:M, mas o 1:N também admite tabela própria, como alternativa pouco usada",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Relacionamento NN e tabelas associativas.md",
+      "diz": "na primeira parte, que situar o N:N no modelo lógico e a tabela associativa no físico está correto",
+      "vale": "pelo mapeamento usual, a tabela associativa já nasce no modelo lógico, como a própria nota corrige adiante; a posição cobrada naquele item aceita a redação porque a tabela nova é mesmo exigida",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Tabela 3ª Forma Normal Dependência Direta da Chave Primária.md",
+      "diz": "a 4FN exige \"3FN/BCNF\" e ausência de dependência multivalorada, como se qualquer uma das duas bastasse",
+      "vale": "a 4FN pressupõe a FNBC",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/SQL LEFT OUTER JOIN query.md",
+      "diz": "no trecho do topo, que OrderDate \"vai ser NULL para os registros que não possuem correspondente na tabela Customers\"",
+      "vale": "o NULL aparece para os clientes sem correspondente na tabela Orders; Customers é a tabela preservada (o resto da nota já diz isso)",
+      "fonte": "documentação do PostgreSQL, seção 7.2.1.1 (LEFT OUTER JOIN)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Álgebra relacional junção interna.md",
+      "diz": "no trecho do topo, \"Junção Interna é o INNER JOIN (interseção)\", sem ressalva",
+      "vale": "junção interna e interseção são operações diferentes: a interseção compara linhas inteiras de relações do mesmo tipo, e a junção liga linhas de tabelas quaisquer por uma condição; o termo só serve para o diagrama das chaves em comum",
+      "fonte": "documentação do PostgreSQL, seções 7.2.1.1 e 7.4; conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão SQL sobre GRANT SELECT.md",
+      "diz": "no trecho copiado do topo, que o comando garante que todos só poderão selecionar os dois campos, sem acesso a outras colunas",
+      "vale": "o GRANT só acrescenta permissão; quem já tinha SELECT na tabela inteira continua vendo as demais colunas (a resolução expandida da própria nota fala certo: as outras colunas só ficam fora dessa concessão)",
+      "fonte": "documentação oficial do PostgreSQL, comando GRANT (os privilégios recebidos se somam)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Identificar pagamentos abaixo da média individual.md",
+      "diz": "que a subconsulta correlacionada é a única estrutura clássica que compara a linha com o agregado do próprio grupo, e que uma subconsulta com GROUP BY sem correlação só pode ser usada com IN, ANY ou ALL",
+      "vale": "também resolve a subconsulta com GROUP BY no FROM, ligada por JOIN ao contribuinte, com a média de cada um; o resultado é o mesmo",
+      "fonte": "documentação oficial do PostgreSQL, expressões de tabela, subconsultas no FROM",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Identificar pagamentos abaixo da média individual.md",
+      "diz": "que AVG(valor) OVER (PARTITION BY id_contribuinte) é equivalente à subconsulta correlacionada para filtrar as linhas, sem avisar onde pode ser escrita",
+      "vale": "a função de janela não pode ir direto no WHERE, só na lista do SELECT e no ORDER BY; para filtrar por ela, calcula-se numa CTE ou subconsulta e filtra-se do lado de fora",
+      "fonte": "documentação oficial do PostgreSQL, funções de janela",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Teorema CAP em bancos distribuídos.md",
+      "diz": "na disponibilidade, a resposta não pode ser erro (texto e tabela \"Propriedades do CAP\")",
+      "vale": "pela posição cobrada, o aviso de que a operação não pôde ser concluída também é resposta; a demonstração formal exige só que todo pedido recebido por nó em funcionamento tenha resposta (a versão \"sem erro\" existe, mas é mais restrita)",
+      "fonte": "demonstração formal do teorema CAP (2002), seção sobre disponibilidade",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Banco NoSQL chave-valor para indicadores tributários.md",
+      "diz": "na hierarquia final, \"Coluna → análise de grandes volumes (Cassandra)\"",
+      "vale": "família de colunas serve a gravação intensa e leitura pela chave em grande volume distribuído; varredura analítica de histórico é papel do armazém de dados ou do banco colunar analítico",
+      "fonte": "documentação técnica da Microsoft sobre modelos de dados, seções de família de colunas e de escolha do modelo",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão NoSQL escalabilidade e modelo.md",
+      "diz": "na tabela \"Relacional × NoSQL\", as transações do NoSQL são atômicas no agregado e BASE entre agregados, sem ressalva (o texto da nota diz \"a maioria\")",
+      "vale": "é o usual, não regra: o MongoDB tem transações ACID entre vários documentos, e o DynamoDB, entre vários itens e tabelas",
+      "fonte": "documentação oficial do MongoDB (transações) e do Amazon DynamoDB (introdução)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelo snowflake vs. estrela.md",
+      "diz": "no trecho colado do topo, que o esquema estrela tem “maior número de ligações” e mais junções, e por isso precisa de mais espaço, e que o snowflake tem “menor número de ligações” e menos junções",
+      "vale": "é o contrário: o estrela tem menos junções (uma por dimensão) e o floco de neve tem mais (percorre as subtabelas); o espaço maior do estrela vem da redundância, não das junções, como o corpo da própria nota explica",
+      "fonte": "técnica de referência da modelagem dimensional, verbete sobre dimensão snowflake; documentação da Microsoft, “Understand star schema”, seção Snowflake dimensions",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Escolha de tecnologia para análise de grandes volumes de dados.md",
+      "diz": "Big Data é a infraestrutura (o “galpão” de servidores) que guarda e processa os dados",
+      "vale": "Big Data são os dados com aquelas características; a infraestrutura escalável é a resposta a eles",
+      "fonte": "NIST SP 1500-1r2, seção 3.1",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Big Data velocidade.md",
+      "diz": "no trecho colado do topo, que a qualidade dos dados está associada “ao valor ou veracidade”",
+      "vale": "qualidade e confiabilidade são veracidade; valor é a utilidade para o negócio, e a troca entre os dois já é cobrada como erro",
+      "fonte": "NIST SP 1500-1r2, seção 5.4.1 (veracidade) e definição de valor na lista de termos; conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Pilar Value do Big Data.md",
+      "diz": "num trecho, que o valor foi incorporado ao modelo pela IBM; noutro, que a IBM acrescentou a veracidade e o valor veio de formulações posteriores",
+      "vale": "a nota se contradiz; o acréscimo associado à IBM é o da veracidade (quatro Vs), e o valor completou os cinco depois",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Big Data premissa volume.md",
+      "diz": "põe o e-mail entre os dados não estruturados, enquanto a nota “Variedade em big data” o põe entre os semiestruturados",
+      "vale": "as duas classificações circulam, porque o cabeçalho tem campos definidos e o corpo é texto livre; as notas precisam da mesma ressalva",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão de mineração de dados.md",
+      "diz": "os outliers também são chamados de \"ruído, conforme o contexto\"",
+      "vale": "ruído é erro aleatório de medição e outlier é valor distante dos demais, que pode ser real; tratar os dois como sinônimos induz ao erro em item que os separe",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/CRISP-DM modelagem questão.md",
+      "diz": "validação cruzada e comparação da acurácia são da modelagem, sem avisar que a posição cobrada em outro item as põe na avaliação",
+      "vale": "certo pelo guia do método, mas a nota precisa ressalvar que, na posição cobrada, validação cruzada e métricas em dados não vistos são da avaliação",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), fases de modelagem e de avaliação",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão CRISP-DM etapa de avaliação.md",
+      "diz": "na parte expandida, que na modelagem se comparam modelos por acurácia, recall e validação cruzada e que a avaliação é só de negócio, sem ressalva",
+      "vale": "certo pelo guia do método, mas a nota precisa ressalvar que, na posição cobrada, validação cruzada e métricas em dados não vistos são da avaliação",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), fases de modelagem e de avaliação",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Etapa de coleta de dados em mineração de dados.md",
+      "diz": "a preparação consome de 60% a 80% do esforço do projeto, como dado de prova",
+      "vale": "as notas do vault trazem três faixas diferentes; a que tem fonte é a de 50% a 70%, como estimativa",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), cap. 4 (visão geral)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Etapa de coleta de dados em mineração de dados.md",
+      "diz": "coleta de dados é etapa de preparação, sem avisar que no CRISP-DM não é assim",
+      "vale": "vale para a sequência genérica daquela questão; no CRISP-DM, a coleta inicial é tarefa da compreensão dos dados",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), cap. 3",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Outliers em preparação de dados.md",
+      "diz": "outlier é sempre valor válido, do tipo e do domínio corretos",
+      "vale": "o outlier precisa ser comparável com os demais, mas pode vir de erro (250 anos, por exemplo) e até violar a faixa da coluna; o que o define é a distância",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Outliers em preparação de dados.md",
+      "diz": "na lista 5, 4, 3, 2, 9, 1, 0, o nove é um outlier",
+      "vale": "o exemplo é fraco: pelos critérios usuais (1,5 vez a distância entre os quartis; escore z acima de 3), o nove não chega a ser outlier; melhor um valor muito distante, como 90",
+      "fonte": "conhecimento consolidado (cálculo: limite superior de 9 a 11, conforme o método dos quartis; escore z perto de 2)",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Análise de sequência e mineração de dados.md",
+      "diz": "num trecho inicial, que a análise de sequência revela \"relações causais\"",
+      "vale": "ela revela ordem frequente no tempo; ordem não prova causa",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Mineração por padrão sequencial.md",
+      "diz": "o item também erra ao tratar os fatos como causa e consequência",
+      "vale": "na posição cobrada, o erro é só o \"sempre em momentos adjacentes\"; a ressalva sobre causa é correta na teoria, mas não é o que decide",
+      "fonte": "explicação da questão; conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Mineração por padrão sequencial.md",
+      "diz": "no destaque inicial, apresenta o padrão sequencial como método de \"longo prazo\", para achar tendências anuais de compra",
+      "vale": "o que define a técnica é a ordem entre os eventos, com qualquer intervalo; tendência por época do ano é análise de série temporal",
+      "fonte": "artigo original do algoritmo GSP (padrões sequenciais generalizados), introdução",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/FP-Growth vs Apriori.md",
+      "diz": "no destaque inicial, que o FP-Growth funciona \"economizando memória e processamento\", sem ressalva",
+      "vale": "ele economiza leituras e candidatos, mas a árvore fica na memória, e esse é o seu ponto fraco, como a própria nota reconhece depois",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão de mineração de dados.md",
+      "diz": "lista as anomalias entre as tarefas descritivas, no texto e na tabela, sem ressalva",
+      "vale": "é uma das duas classificações em uso; na cobrada para fraude nova, a detecção de anomalias é técnica à parte, e modelagem descritiva é só agrupamento",
+      "fonte": "justificativa oficial do item; conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Regressão linear em ML.md",
+      "diz": "no gatilho inicial, \"Não há rotulo >>> não supervisionado\" e \"Se houve treinamento ( tentativa e erro) >>> Por reforço\"",
+      "vale": "a falta de rótulo não basta, porque o reforço também não usa rótulo, e treinamento existe nos três paradigmas; o que identifica o reforço é a recompensa pela ação",
+      "fonte": "documentação oficial do Amazon SageMaker, diferenças entre os paradigmas de aprendizado; conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Classificação vs. regressão em ML.md",
+      "diz": "a Tabela 1 classifica a detecção de anomalias como tarefa \"descritiva\" (o texto só ressalva \"na maioria das abordagens\")",
+      "vale": "essa é uma das classificações em uso; na cobrada no item sobre fraudes novas, a detecção de anomalias é técnica à parte, e modelagem descritiva é só agrupamento",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Modelagem preditiva e intervenção do analista 1.md",
+      "diz": "a avaliação técnica do modelo (acurácia, erro) ocorre na fase de modelagem do CRISP-DM, e a fase de avaliação trata só do confronto com o negócio",
+      "vale": "é a divisão do guia do CRISP-DM, mas a posição cobrada na questão TEC 3172516 põe validação cruzada e métricas de desempenho na fase de avaliação; a nota precisa dessa ressalva para não induzir ao erro",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), fases de modelagem e de avaliação",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs e Python.md",
+      "diz": "o scikit-learn calcula o PCA pela decomposição em valores singulares, sem montar a matriz de covariância",
+      "vale": "desde a versão 1.5 há também o modo que monta a matriz de covariância e calcula os autovalores dela, e o modo automático o escolhe quando há menos de 1.000 variáveis e mais de 10 vezes mais registros do que variáveis",
+      "fonte": "documentação do scikit-learn, classe PCA, parâmetro svd_solver",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/AUC de modelos de regressão.md",
+      "diz": "no trecho copiado do topo, que a AUC \"é utilizada quando se tem classes desbalanceadas\" e que sua principal vantagem é escolher o melhor ponto de corte",
+      "vale": "ROC e AUC comparam bem os modelos com classes mais ou menos equilibradas; com classe muito rara, a curva precisão-revocação costuma informar melhor (a própria nota diz isso adiante); a AUC resume todos os pontos de corte, e quem ajuda a escolher um deles é a curva ROC",
+      "fonte": "Google Machine Learning Crash Course, Classification: ROC and AUC",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Métrica de desempenho em classificação de spam.md",
+      "diz": "no macete sobre a especificidade, que o denominador que \"começa por VP\" é o da revocação",
+      "vale": "o denominador da precisão também começa por VP; o que decide é a segunda parcela: VP + FN é revocação, VP + FP é precisão",
+      "fonte": "Google Machine Learning Crash Course, Classification: Accuracy, recall, precision, and related metrics",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Métrica de revocação em ML.md",
+      "diz": "na tabela 3, que \"taxa de acerto (hit rate)\" equivale a revocação",
+      "vale": "hit rate é, de fato, sinônimo de revocação, mas \"taxa de acerto\" em português costuma designar a acurácia, como na outra nota da mesma questão (\"taxa de acerto global\")",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs.md",
+      "diz": "chama de \"one-short learning\" o uso de um só exemplo",
+      "vale": "o termo é one-shot",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs.md",
+      "diz": "a cadeia de pensamento reduz drasticamente as alucinações",
+      "vale": "o ganho demonstrado é em tarefas de raciocínio (aritmética, senso comum e simbólico); não há garantia contra alucinação",
+      "fonte": "artigo que propôs a cadeia de pensamento (arXiv 2201.11903), resumo",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs.md",
+      "diz": "Common Crawl com mais de 50 bilhões de páginas e Wikipedia com cerca de 57 milhões, sem avisar que são números datados",
+      "vale": "são os da referência cobrada; hoje o Common Crawl declara mais de 300 bilhões e a Wikipedia em inglês tem 66,6 milhões, na mesma ordem de grandeza",
+      "fonte": "Common Crawl, página inicial; Wikipedia em inglês, página de estatísticas",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs e Python.md",
+      "diz": "a função interna só existe (ou só é visível) no escopo local da externa",
+      "vale": "o nome é local, mas a função pode ser devolvida pela externa e usada fora dela, que é o que permite closure e decorador",
+      "fonte": "Python, referência da linguagem, seção \"Function definitions\", nota ao programador",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre LLMs e Python.md",
+      "diz": "cita o AutoGen entre as bibliotecas típicas de orquestração, sem ressalva",
+      "vale": "o projeto foi arquivado e não recebe mais manutenção; a classificação continua certa",
+      "fonte": "Microsoft, página oficial do AutoGen, aviso de projeto arquivado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Fase de modelagem no CRISP-DM.md",
+      "diz": "se o item falar em métricas, a fase é modelagem, e a validação cruzada está no desenho do teste, sem ressalva",
+      "vale": "certo pelo guia do método, mas a nota precisa ressalvar que, na posição cobrada, validação cruzada e métricas em dados não vistos são da avaliação",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), fases de modelagem e de avaliação",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Etapa de avaliação no CRISP-DM.md",
+      "diz": "\"acurácia\" e \"comparar algoritmos\" indicam modelagem, e a avaliação é só de negócio, sem ressalva",
+      "vale": "certo pelo guia do método, mas a nota precisa ressalvar que, na posição cobrada, validação cruzada e métricas em dados não vistos são da avaliação",
+      "fonte": "guia CRISP-DM da IBM (SPSS Modeler 18.6), fases de modelagem e de avaliação",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Association rule learning em mineração de dados.md",
+      "diz": "põe \"ruído\" entre as palavras-gatilho de anomalia",
+      "vale": "ruído é erro aleatório na medição; anomalia é o valor discrepante, que pode ser legítimo",
+      "fonte": "conhecimento consolidado",
+      "visto_em": "2026-12-26"
+    },
+    {
+      "onde": "Obsidian · TI/Questão sobre threads em LLM.md",
+      "diz": "o serviço de agentes da Microsoft usa a mesma divisão (agent, thread, message, run), sem ressalva",
+      "vale": "isso vale para a versão clássica, já descontinuada e com retirada marcada para 31/3/2027",
+      "fonte": "Microsoft, documentação do Foundry Agent Service (clássico), página \"Threads, runs, and messages\"",
+      "visto_em": "2026-12-26"
     }
   ],
   "decisoes_do_aluno": [

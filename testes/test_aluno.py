@@ -49,7 +49,7 @@ def test_resumo_sem_cartoes_mantem_regra_tabela_e_matadores(trabalho_montado):
     md = resumo_sem_cartoes(_html(trabalho_montado))
     assert "Regra que decide" in md and "Bulletpoints matadores" in md and "|" in md  # tabela em linhas
     assert "Ato material | Reforma de prédio, limpeza de ruas | Não | Só executa" in md
-    assert "# 2 Atos administrativos" in md                                          # título de tema
+    assert "# 2 Atos Administrativos" in md                                          # título de tema
     assert "- **Vinculados**: não há juízo" in md                                    # lista
 
 

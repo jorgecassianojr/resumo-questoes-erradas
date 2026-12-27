@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import banco
 from gerar_prompt import bloco_do_agente
 from modelo_esforco import descobrir
 from test_montar import trabalho_exemplo  # noqa: F401  (fixture reaproveitada)
@@ -118,8 +119,29 @@ def test_exemplo_de_plano_do_skill_md_traz_o_que_o_comando_le(dir_skill):
     s = (dir_skill / "SKILL.md").read_text(encoding="utf-8")
     plano = json.loads(re.search(r"\*\*2\.4 Grave\*\*.*?```json\n(.*?)```", s, re.S).group(1))
     assuntos = plano["disciplinas"][0]["temas"][0]["assuntos"]
-    assert assuntos[1]["id"] is None and set(assuntos[0]) == {"id", "titulo", "resumo", "itens_lista"}
+    assert assuntos[1]["id"] is None and set(assuntos[0]) == {"id", "tec", "titulo", "resumo", "itens_lista"}
     assert set(assuntos[0]["itens_lista"][0]) == {"q", "texto"}
+    # o exemplo e o plano de referência seguem a própria regra dos nomes do TEC
+    plano["disciplinas"][0]["temas"][0]["assuntos"] = assuntos[1:]
+    exemplo = json.loads((dir_skill / "referencia/exemplos/plano-exemplo.json").read_text(encoding="utf-8"))
+    for p in (plano, exemplo):
+        assert banco._problemas_de_nome(p, {"disciplinas": []}) == []
+
+
+def test_retrato_do_plano_mostra_o_caminho_do_tec(dir_skill, tmp_path):
+    """O comando 2.1, rodado como está no SKILL.md, com uma questão com ficha e outra sem."""
+    caminho = "Direito Administrativo (Doutrina e Leis Federais) › Atos Administrativos"
+    questoes = [{"id": "E1", "disciplina": "X", "assunto_tec": "Y", "assunto_caminho": caminho},
+                {"id": "E2", "disciplina": "Direito Civil", "assunto_tec": "Dos Bens", "assunto_caminho": None}]
+    plano = json.loads((dir_skill / "referencia/exemplos/plano-exemplo.json").read_text(encoding="utf-8"))
+    (tmp_path / "diagnostico").mkdir()
+    for nome, dados in (("questoes.json", {"questoes": questoes}), ("plano.json", plano), ("diagnostico/base.json", []),
+                        ("atualizacao.json", {"diagnosticar": ["E1", "E2"], "retomadas": [], "reabertas": []}),
+                        ("diagnostico/lote-1.json", [_registro(dir_skill, i, "armadilha") for i in ("E1", "E2")])):
+        (tmp_path / nome).write_text(json.dumps(dados), encoding="utf-8")
+    saida = _rodar(_heredoc((dir_skill / "SKILL.md").read_text(encoding="utf-8"), "**2.1 Retrato:**"), tmp_path)
+    assert f"TEC: {caminho}" in saida.stdout and "TEC: Direito Civil › … › Dos Bens" in saida.stdout, saida.stderr
+    assert "| Direito Administrativo (Doutrina e Leis Federais) › Atos Administrativos › Desfazimento" in saida.stdout
 
 
 def test_o_resumo_nao_conta_erros(dir_skill):

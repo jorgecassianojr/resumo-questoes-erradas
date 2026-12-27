@@ -87,7 +87,7 @@ def test_gerar_diagnostico_tira_o_tipo_e_os_ids_do_diretorio_de_trabalho(trabalh
 
 def test_gerar_pesquisa_e_redacao_levam_os_assuntos_do_grupo(trabalho, dir_skill):
     pesquisa = gerar("Pesquisa", trabalho, dir_skill, "1").read_text(encoding="utf-8")
-    assert "- a2-1 · 2.1 Ato administrativo" in pesquisa and "{PASTAS}" not in pesquisa and "{LEIS}" not in pesquisa
+    assert "- a2-1 · 2.1 Atos Administrativos" in pesquisa and "{PASTAS}" not in pesquisa and "{LEIS}" not in pesquisa
     redacao = gerar("Redação", trabalho, dir_skill, "1").read_text(encoding="utf-8")
     assert "Reprovação a corrigir: nenhuma (primeira redação)" in redacao
     reescrita = gerar("Redação", trabalho, dir_skill, "1", {"REPROVACAO": "a2-2: critério 2", "ASSUNTOS_DO_GRUPO": "- a2-2 · x"})

@@ -89,7 +89,7 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 ## 3. Prioridade baixa
 
 - **Tempo gasto × tempo médio** (`resolucoes[].tempoResolucao`, `desempenhoGeral.tempoMedio`): muito rápido e errado sugere leitura apressada.
-- **Caminho completo do assunto** na árvore do TEC, não só "disciplina › assunto": ajuda a agrupar os temas do plano. **Feito na extensão em 2026-10-29 (schema 2):** o campo `assunto` da ficha (`Matéria › … › assunto`, de uma requisição a mais por caderno; sem o índice cai em `Matéria › assunto`). O `extrair_tec.py` o dá em `assunto_caminho`; `assunto_tec` continua a folha. **Falta usar:** o plano ainda agrupa os temas sem ele.
+- **Caminho completo do assunto** na árvore do TEC, não só "disciplina › assunto": ajuda a agrupar os temas do plano. **Feito na extensão em 2026-10-29 (schema 2):** o campo `assunto` da ficha (`Matéria › … › assunto`, de uma requisição a mais por caderno; sem o índice cai em `Matéria › assunto`). O `extrair_tec.py` o dá em `assunto_caminho`; `assunto_tec` continua a folha. **Em uso desde 2026-12-27:** o plano dá nome aos temas e aos assuntos por ele, conferido com a árvore em `skill/referencia/arvore-tec/`.
 
 ## 4. Estrutura do arquivo
 
@@ -174,3 +174,10 @@ Erradas TI - Ciência de Dados, 2ª revisão (2026-11-12, Markdown **schema 2** 
 - Em 3 questões de cálculo com resposta Certo (E12, E14, E15) nada diz em que passo da conta o aluno errou; o item supõe a armadilha mais comum. Uma linha anotada ao errar (seção 5) resolveria.
 - A ficha marcou o comentário da E4, da E5 e da E15 como possivelmente incompleto; nos três o trecho que decide estava inteiro (possível falso positivo do aviso de comentário cortado).
 - Três comentários com erro factual (E14, E21 e E2, E27): é dado do TEC, não da extensão. Nada novo a pedir à extensão.
+
+## Uso de 2026-12-26 (erradas de Banco de Dados e Ciência de Dados, 3ª revisão, 100 questões, schema 2 em 9 partes)
+
+- O export chegou completo (9 de 9 partes, 100 questões), com a resposta real em todas. O caderno junta duas matérias; virou dois resumos (45 e 55 questões, com numeração própria em cada um).
+- 4 questões com imagem só por link, em Ciência de Dados e IA (E3, E4, E36, E55). A da E3 está quebrada na origem (404). Nenhuma fez falta: o conteúdo veio do comentário ou da pesquisa.
+- 12 questões sem comentário (Banco de Dados: E2, E8, E10, E14, E21, E29, E43; Ciência de Dados e IA: E7, E11, E26, E27, E39): é dado do TEC, não da extensão. A pesquisa cobriu todas.
+- 7 comentários marcados como possivelmente cortados (5 e 2). Vale conferir se o aviso acerta: em CASP (2026-11-27) pareceu falso positivo.

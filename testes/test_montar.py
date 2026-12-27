@@ -308,7 +308,7 @@ def test_ordem_do_plano_entre_disciplinas_com_fragmentos_trocados(tmp_path, dir_
 
 def test_titulo_de_tema_tem_espaco_depois_do_num(trabalho_exemplo, dir_skill):
     html = montar(trabalho_exemplo, dir_skill).read_text(encoding="utf-8")
-    assert '<div class="tema-titulo" id="tema-2"><span class="num">2</span> Atos administrativos</div>' in html
+    assert '<div class="tema-titulo" id="tema-2"><span class="num">2</span> Atos Administrativos</div>' in html
 
 
 def test_marca_sub_leva_a_disciplina_antes_da_marca(trabalho_exemplo, dir_skill):
@@ -338,8 +338,8 @@ def test_vespera_vem_dos_matadores_ja_com_negacao(trabalho_exemplo, dir_skill):
     assert len(lis) == 8
     assert str(lis[0]).startswith("<li><strong>Sanção e veto</strong>: atos políticos, <span class=\"neg\">nunca</span> atos")
     assert [g.get_text() for g in sopa.select(".vgrupo")] == [
-        "2.1 · Ato administrativo: o que é, o que não é e o que não se revoga",
-        "2.2 · Prazo para anular: cinco anos e o primeiro pagamento"]
+        "2.1 · Atos Administrativos: o que é, o que não é e o que não se revoga",
+        "2.2 · Desfazimento do Ato Administrativo: prazo de cinco anos e o primeiro pagamento"]
 
 
 def test_numero_e_titulo_do_bloco_vem_do_plano(trabalho_exemplo, dir_skill):
@@ -473,8 +473,8 @@ def test_textos_do_config_e_do_plano_entram_com_escape(trabalho_exemplo, dir_ski
 
 def test_render_mapa_agrupa_por_tema(plano_exemplo):
     h = render_mapa(plano_exemplo)
-    assert '<div class="mapa-tema">Atos administrativos</div>' in h and '<div class="mapa cor-1">' in h
-    assert ('<a href="#a2-1"><span class="n">2.1</span><span><b>Ato administrativo: o que é, o que não é e o que não se revoga</b>'
+    assert '<div class="mapa-tema">Atos Administrativos</div>' in h and '<div class="mapa cor-1">' in h
+    assert ('<a href="#a2-1"><span class="n">2.1</span><span><b>Atos Administrativos: o que é, o que não é e o que não se revoga</b>'
             '<small>Ato propriamente dito, ato político e atos irrevogáveis.</small></span></a>') in h
     assert "mapa-disciplina" not in h
 
@@ -491,8 +491,8 @@ def test_render_mapa_varias_disciplinas(plano_exemplo):
 def test_render_toc_um_grupo_por_disciplina_mais_a_vespera(plano_exemplo):
     h = render_toc(plano_exemplo)
     assert '<div class="toc-grupo cor-1">' in h and '<div class="parte">Assuntos</div>' in h
-    assert '<div class="toc-tema">2 · Atos administrativos</div>' in h
-    assert '<li><a href="#a2-1">2.1 Ato administrativo: o que é, o que não é e o que não se revoga</a></li>' in h
+    assert '<div class="toc-tema">2 · Atos Administrativos</div>' in h
+    assert '<li><a href="#a2-1">2.1 Atos Administrativos: o que é, o que não é e o que não se revoga</a></li>' in h
     assert h.rstrip().endswith('<ul><li><a href="#parte-vespera">Todos os matadores</a></li></ul>\n</div>')
     plano = json.loads(json.dumps(plano_exemplo))
     plano["disciplinas"].append({**plano["disciplinas"][0], "nome": "Direito Constitucional", "cor": 2})
@@ -525,7 +525,7 @@ def test_render_vespera_agrupa_por_assunto_e_pula_assunto_sem_matadores(plano_ex
     h = render_vespera(plano_exemplo, {"a2-1": ["<strong>A</strong>: x.", "<strong>B</strong>: y."], "a2-2": []})
     assert ('<div class="parte-titulo vespera" id="parte-vespera" data-escopo="vespera"><span class="num">Fechamento</span>'
             '<span class="nome">Véspera da prova</span>') in h
-    assert h.count('class="vgrupo"') == 1 and "2.1 · Ato administrativo" in h
+    assert h.count('class="vgrupo"') == 1 and "2.1 · Atos Administrativos" in h
     assert h.count("<li>") == 2 and '<ul class="checklist">' in h
 
 
@@ -545,7 +545,7 @@ def test_render_divergencias_agrupa_por_assunto_na_ordem_do_plano_com_escape(pla
     h = render_divergencias(plano_exemplo, [DIVERGENCIA, outra])
     assert ('<div class="parte-titulo anexo" id="parte-divergencias" data-escopo="anexo"><span class="num">Anexo</span>'
             '<span class="nome">Divergências apontadas</span>') in h
-    assert h.index("2.1 · Ato administrativo") < h.index("2.2 · Prazo para anular")
+    assert h.index("2.1 · Atos Administrativos") < h.index("2.2 · Desfazimento do Ato Administrativo")
     assert h.count('class="vgrupo"') == 2 and h.count('<div class="tabela-scroll">') == 2
     assert "Comentário da questão Q3 &lt;b&gt;" in h and "A &amp; B" in h
     assert '<th scope="row">Vault · Direito Administrativo/Prazo de anulação.md</th>' in h

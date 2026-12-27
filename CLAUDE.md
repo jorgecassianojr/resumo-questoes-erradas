@@ -20,6 +20,7 @@ Skill do Claude Code que mantém o **banco de resumos** do usuário: por discipl
 | `docs/sugestoes-extensao.md` | O que no export limita o resumo e o que pedir à extensão. Atualizar a cada uso real. |
 | `skill/` | Fonte da skill (`SKILL.md`, `referencia/`, `scripts/`). **Edite sempre aqui.** |
 | `C:\Users\Jorge\.claude\skills\resumo-questoes-erradas` | Instalação: junção para `skill/` (`mklink /J "C:\Users\Jorge\.claude\skills\resumo-questoes-erradas" "C:\Claude-Code\resumo-questoes-erradas\skill"`) |
+| `skill/referencia/arvore-tec/` | Árvore de matérias e assuntos do TEC, que dá nome aos temas e assuntos dos resumos. O `README.md` de lá liga cada disciplina do banco aos ramos dela e diz como atualizar |
 | `skill/banco.json` | Pastas do banco, dos cadernos e da cópia de segurança |
 | `skill/agentes/estudante-resumo.md` | Fonte do agente do estudante (só Read e Write); a Etapa 0.4.2 o instala em `C:\Users\Jorge\.claude\agents\` |
 | `skill/preferencias.json` | Modelo e esforço de cada agente no último resumo; `"conversa"` = herdar |

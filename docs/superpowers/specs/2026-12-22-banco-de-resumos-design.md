@@ -111,6 +111,7 @@ Tudo acontece numa pasta de trabalho temporária. O banco só é tocado no últi
    - nada inédito e nada a reabrir: a skill avisa e encerra sem gastar agentes.
 3. **Diagnóstico** das inéditas e das que reabriram um assunto. Numa reaberta, vale a resposta de agora: se ele marcou outra alternativa, o erro é outro. O diagnóstico anterior vai junto, e o redator é avisado de que o bloco não bastou naquele ponto.
 4. **Plano.** O orquestrador encaixa cada questão num assunto existente ou cria um novo, na posição didática certa. Assunto **atingido** é o que recebeu questão ou foi reaberto. Os números visíveis (2.1, 2.2) são recalculados; os ids internos dos assuntos são permanentes.
+   - **Nomes do TEC:** tema e título de assunto seguem a árvore de matérias do site (design principal, §7, Etapa 2). **[usuário, 2026-12-27]**
    - **Um item por confusão, não por questão:** questões que pegam o mesmo ponto viram um item só. Quem une é o plano; o redator escreve exatamente os itens que o plano traz. É o que evita que o bloco inche.
    - **Bloco com mais de 8 itens distintos** é dividido em dois assuntos. **[proposta; número a calibrar]**
 5. **Pesquisa** só dos assuntos atingidos. O agente recebe o dossiê que já existe, confere se os textos de lei citados continuam vigentes e acrescenta o que falta.
